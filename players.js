@@ -1,307 +1,327 @@
-// players.js — Player Registry (root app)
-// RBAC: Admin → add + edit + delete | Manager → edit only | Fan → view only
+// players.js: Player Registry
+// RBAC: Admin adds, edits and deletes | TeamManager edits players on their own team | Fan views only
 
-const API = '';   // same-origin (Flask serves both)
+const { getUser, esc, toast } = window.CricketShell;
 
-let allPlayers   = [];
-let currentRole  = '';
-let teamNames    = [];
-
-/* ── Helpers ── */
-function getUser() {
-    try { return JSON.parse(localStorage.getItem('cricketUser')); }
-    catch { return null; }
-}
-function logout() {
-    localStorage.removeItem('cricketUser');
-    window.location.href = 'login.html';
-}
-function authHeaders(extra = {}) {
-    const u = getUser();
-    return { 'Content-Type': 'application/json', ...(u?.token ? { Authorization: `Bearer ${u.token}` } : {}), ...extra };
-}
-function showToast(msg, type = 'success') {
-    const c = document.getElementById('flash-container');
-    if (!c) return;
-    const d = document.createElement('div');
-    d.className = `flash flash-${type}`;
-    d.textContent = msg;
-    c.appendChild(d);
-    setTimeout(() => d.remove(), 3500);
-}
+let allPlayers  = [];
+let currentRole = '';
+let pendingDelete = null;
 
 const COUNTRY_CODE = {
     pakistan: 'pk', india: 'in', australia: 'au', england: 'gb-eng',
     'south africa': 'za', 'new zealand': 'nz', 'west indies': 'jm',
     'sri lanka': 'lk', bangladesh: 'bd', afghanistan: 'af'
 };
-function flagImg(nat) {
-    const code = COUNTRY_CODE[nat?.toLowerCase()] || 'xx';
-    return `<img src="https://flagcdn.com/24x18/${code}.png" alt="" onerror="this.style.display='none'">`;
-}
-
-const ROLE_CLASS = {
-    Batsman: 'batsman', Bowler: 'bowler',
-    AllRounder: 'allrounder', WicketKeeper: 'wicketkeeper'
-};
 const ROLE_LABEL = {
     Batsman: 'Batsman', Bowler: 'Bowler',
     AllRounder: 'All-Rounder', WicketKeeper: 'Keeper'
 };
 
+function authHeaders() {
+    const u = getUser();
+    return { 'Content-Type': 'application/json', ...(u?.token ? { Authorization: 'Bearer ' + u.token } : {}) };
+}
+
+function flagUrl(nat) {
+    const code = COUNTRY_CODE[(nat || '').toLowerCase()];
+    return code ? 'https://flagcdn.com/24x18/' + code + '.png' : '';
+}
+function flagImg(nat, cls) {
+    const url = flagUrl(nat);
+    return url ? '<img ' + (cls ? 'class="' + cls + '" ' : '') + 'src="' + url + '" alt="" width="20" height="15" onerror="this.remove()">' : '';
+}
+
+function isAdmin() { return getUser()?.role === 'Admin'; }
+function isManager() { const r = getUser()?.role; return r === 'TeamManager' || r === 'Manager'; }
+function canEdit(p) {
+    if (isAdmin()) return true;
+    const u = getUser();
+    return isManager() && !!u.managedTeam && u.managedTeam === p.teamName;
+}
+
+/* ── Modals ── */
+function openModal(id) {
+    const m = document.getElementById(id);
+    m.classList.add('active');
+    m.querySelector('input:not([type=hidden]), select, button.btn-d')?.focus();
+}
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+document.addEventListener('click', (e) => {
+    const closer = e.target.closest('[data-close]');
+    if (closer) { closeModal(closer.dataset.close); return; }
+    if (e.target.classList.contains('modal-overlay')) e.target.classList.remove('active');
+});
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
+});
+
+function showError(id, msg) {
+    const el = document.getElementById(id);
+    el.textContent = msg;
+    el.classList.toggle('show', !!msg);
+}
+
 /* ── Init ── */
-document.addEventListener('DOMContentLoaded', async () => {
-    const user = getUser();
-    if (!user) { window.location.href = 'login.html'; return; }
+document.addEventListener('DOMContentLoaded', () => {
+    if (isAdmin()) document.getElementById('add-player-btn').hidden = false;
 
-    // Set nav info
-    const nameEl   = document.getElementById('user-name-display');
-    const roleEl   = document.getElementById('user-role-display');
-    const avatarEl = document.getElementById('user-avatar');
-    if (nameEl)   nameEl.textContent   = user.fullname || user.email || 'User';
-    if (roleEl)   roleEl.textContent   = user.role || 'Fan';
-    if (avatarEl) avatarEl.textContent = (user.fullname || 'U')[0].toUpperCase();
+    document.getElementById('searchInput').addEventListener('input', applyFilters);
+    document.getElementById('countrySelect').addEventListener('change', applyFilters);
+    document.getElementById('role-filters').addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        currentRole = btn.dataset.role;
+        document.querySelectorAll('#role-filters .filter-btn').forEach(b => {
+            const on = b === btn;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-pressed', String(on));
+        });
+        applyFilters();
+    });
 
-    // Hide add button for non-admins
-    if (user.role !== 'Admin') {
-        document.getElementById('add-player-btn')?.remove();
-    }
+    document.getElementById('add-player-btn').addEventListener('click', openAddModal);
+    document.getElementById('add-player-form').addEventListener('submit', (e) => { e.preventDefault(); submitAdd(); });
+    document.getElementById('edit-player-form').addEventListener('submit', (e) => { e.preventDefault(); submitEdit(); });
+    document.getElementById('delete-confirm').addEventListener('click', confirmDelete);
 
-    await loadPlayers();
+    document.getElementById('players-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) {
+            if (e.target.closest('#clear-filters')) clearFilters();
+            if (e.target.closest('#retry-load')) loadPlayers();
+            return;
+        }
+        const p = allPlayers.find(x => x.playerID === btn.dataset.id);
+        if (!p) return;
+        if (btn.dataset.action === 'edit') openEditModal(p);
+        if (btn.dataset.action === 'delete') openDeleteModal(p);
+    });
+
+    loadPlayers();
 });
 
 /* ── Load ── */
 async function loadPlayers() {
+    const grid = document.getElementById('players-grid');
+    grid.innerHTML = '<div class="state"><div class="spinner" aria-hidden="true"></div><h3>Loading players</h3></div>';
     try {
-        const user = getUser();
-        const res  = await fetch(`${API}/api/players`, { headers: authHeaders() });
+        const res = await fetch('/api/players', { headers: authHeaders() });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         allPlayers = await res.json();
 
-        // Collect unique teams (preserve order)
-        teamNames = [...new Set(allPlayers.map(p => p.teamName).filter(Boolean))].sort();
-
-        // Populate team dropdown
-        const sel = document.getElementById('teamSelect');
-        if (sel && sel.options.length === 1) {
-            teamNames.forEach(t => {
-                const opt = document.createElement('option');
-                opt.value = t; opt.textContent = t;
-                sel.appendChild(opt);
-            });
-        }
+        const sel = document.getElementById('countrySelect');
+        const keep = sel.value;
+        const countries = [...new Set(allPlayers.map(p => p.playerNationality).filter(Boolean))].sort();
+        sel.innerHTML = '<option value="">All Countries</option>' +
+            countries.map(c => '<option value="' + esc(c) + '">' + esc(c) + '</option>').join('');
+        sel.value = countries.includes(keep) ? keep : '';
 
         applyFilters();
-    } catch (e) {
-        console.error(e);
-        document.getElementById('players-grid').innerHTML =
-            `<p style="color:var(--text-muted);text-align:center;padding:3rem;">Could not connect to server. Make sure app.py is running.</p>`;
+    } catch (err) {
+        console.error(err);
+        document.getElementById('player-count-label').textContent = 'Players could not be loaded.';
+        grid.innerHTML = '<div class="state"><h3>Could not load players</h3>' +
+            '<p>Check that the server is running (python app.py), then try again.</p>' +
+            '<button type="button" class="btn btn-p btn-sm" id="retry-load">Try again</button></div>';
     }
 }
 
 /* ── Filter ── */
+function clearFilters() {
+    document.getElementById('searchInput').value = '';
+    document.getElementById('countrySelect').value = '';
+    document.querySelector('#role-filters .filter-btn[data-role=""]').click();
+}
+
 function applyFilters() {
-    const search      = (document.getElementById('searchInput')?.value || '').toLowerCase();
-    const teamFilter  = document.getElementById('teamSelect')?.value || '';
+    const search  = document.getElementById('searchInput').value.trim().toLowerCase();
+    const country = document.getElementById('countrySelect').value;
 
     const grouped = {};
     let total = 0;
-
     allPlayers.forEach(p => {
         if (currentRole && p.playerRole !== currentRole) return;
-        if (search && !p.playerName.toLowerCase().includes(search)) return;
-        if (teamFilter && p.teamName !== teamFilter) return;
-        const t = p.teamName || 'No Team';
-        if (!grouped[t]) grouped[t] = [];
-        grouped[t].push(p);
+        if (search && !(p.playerName || '').toLowerCase().includes(search)) return;
+        if (country && p.playerNationality !== country) return;
+        const c = p.playerNationality || 'Unknown';
+        (grouped[c] = grouped[c] || []).push(p);
         total++;
     });
 
-    const label = document.getElementById('player-count-label');
-    if (label) label.textContent = `${total} player${total !== 1 ? 's' : ''} found`;
-
+    document.getElementById('player-count-label').textContent =
+        total + ' player' + (total !== 1 ? 's' : '') + ' found';
     renderPlayers(grouped);
 }
 
-function setRoleFilter(btn, role) {
-    currentRole = role;
-    document.querySelectorAll('#role-filters .filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    applyFilters();
+/* ── Render ── */
+function statsRow(p) {
+    const m = p.matchesPlayed || 0, r = p.runsScored || 0, w = p.wicketsTaken || 0;
+    if (!m && !r && !w) return '';
+    return '<div class="pc-stats">' +
+        '<div><div class="pc-stat-v">' + m + '</div><div class="pc-stat-l">Matches</div></div>' +
+        '<div><div class="pc-stat-v">' + r + '</div><div class="pc-stat-l">Runs</div></div>' +
+        '<div><div class="pc-stat-v">' + w + '</div><div class="pc-stat-l">Wickets</div></div>' +
+        '</div>';
 }
 
-/* ── Render ── */
+function playerCard(p) {
+    const pic = p.playerPic && p.playerPic !== 'undefined' && p.playerPic !== 'null' ? p.playerPic : 'dummy.png';
+    const label = ROLE_LABEL[p.playerRole] || p.playerRole || 'Player';
+
+    let actions = '';
+    if (canEdit(p)) actions += '<button type="button" class="btn btn-o btn-sm" data-action="edit" data-id="' + esc(p.playerID) + '" aria-label="Edit ' + esc(p.playerName) + '">Edit</button>';
+    if (isAdmin()) actions += '<button type="button" class="btn btn-d btn-sm" data-action="delete" data-id="' + esc(p.playerID) + '" aria-label="Delete ' + esc(p.playerName) + '">Delete</button>';
+
+    return '<article class="card player-card">' +
+        '<div class="pc-hero">' +
+            '<img class="pc-img' + (pic === 'dummy.png' ? ' is-fallback' : '') + '" src="' + esc(pic) + '" alt="' + esc(p.playerName) + '" loading="lazy" width="400" height="500" ' +
+                'onerror="this.onerror=null;this.src=\'dummy.png\';this.classList.add(\'is-fallback\')">' +
+            '<span class="pc-role">' + esc(label) + '</span>' +
+        '</div>' +
+        '<div class="pc-body">' +
+            '<div class="pc-name">' + esc(p.playerName) + '</div>' +
+            '<div class="pc-nat">' + flagImg(p.playerNationality) + esc(p.playerNationality || '') + '</div>' +
+            statsRow(p) +
+            (actions ? '<div class="pc-actions">' + actions + '</div>' : '') +
+        '</div>' +
+    '</article>';
+}
+
 function renderPlayers(grouped) {
     const grid = document.getElementById('players-grid');
-    const user = getUser();
+    const keys = Object.keys(grouped).sort();
 
-    if (!Object.keys(grouped).length) {
-        grid.innerHTML = `<div style="text-align:center;padding:4rem;color:var(--text-muted);">No players match your search.</div>`;
+    if (!keys.length) {
+        grid.innerHTML = allPlayers.length
+            ? '<div class="state"><h3>No players match your filters</h3><p>Try a different name, country or role.</p>' +
+              '<button type="button" class="btn btn-o btn-sm" id="clear-filters">Clear filters</button></div>'
+            : '<div class="state"><h3>No players in the registry yet</h3><p>Players will appear here once they are added.</p></div>';
         return;
     }
 
-    const canEdit   = user?.role === 'Admin' || user?.role === 'Manager' || user?.role === 'TeamManager';
-    const canDelete = user?.role === 'Admin';
-
-    let html = '';
-
-    Object.keys(grouped).sort().forEach(team => {
-        const players = grouped[team];
-        html += `
-        <div class="team-section">
-            <div class="team-section-header">
-                <h2 class="team-section-title">${team}</h2>
-                <span class="team-section-count">${players.length} players</span>
-            </div>
-            <div class="players-grid">
-        `;
-
-        players.forEach(p => {
-            const rc        = ROLE_CLASS[p.playerRole] || 'batsman';
-            const roleLabel = ROLE_LABEL[p.playerRole]  || p.playerRole;
-            const picSrc    = p.playerPic && p.playerPic !== 'undefined' && p.playerPic !== 'null'
-                              ? p.playerPic : 'dummy.png';
-            const safeName  = (p.playerName || '').replace(/'/g, "\\'");
-            const safeNat   = (p.playerNationality || '').replace(/'/g, "\\'");
-
-            let actionBtns = '';
-            if (canEdit) {
-                actionBtns += `<button class="pc-action-btn edit-btn" title="Edit player"
-                    onclick="openEditModal('${p.playerID}','${safeName}','${safeNat}','${p.playerRole}',${p.matchesPlayed||0},${p.runsScored||0},${p.wicketsTaken||0})">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                    Edit
-                </button>`;
-            }
-            if (canDelete) {
-                actionBtns += `<button class="pc-action-btn del-btn" title="Delete player"
-                    onclick="deletePlayer('${p.playerID}','${safeName}')">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
-                    Delete
-                </button>`;
-            }
-
-            html += `
-            <div class="player-card role-${rc}">
-                <div class="pc-hero">
-                    <img class="pc-hero-img" src="${picSrc}" alt="${p.playerName}"
-                         onerror="this.src='dummy.png'">
-                    <span class="pc-role-badge">${roleLabel}</span>
-                    <div class="pc-flag">
-                        ${flagImg(p.playerNationality)}
-                        ${p.playerNationality || ''}
-                    </div>
-                </div>
-                <div class="pc-body">
-                    <div class="pc-name">${p.playerName}</div>
-                    <div class="pc-telemetry">
-                        <div class="pc-stats-grid">
-                            <div class="pc-stat">
-                                <div class="pc-stat-label">Matches</div>
-                                <div class="pc-stat-value matches">${p.matchesPlayed || 0}</div>
-                            </div>
-                            <div class="pc-stat">
-                                <div class="pc-stat-label">Runs</div>
-                                <div class="pc-stat-value runs">${p.runsScored || 0}</div>
-                            </div>
-                            <div class="pc-stat">
-                                <div class="pc-stat-label">Wickets</div>
-                                <div class="pc-stat-value wickets">${p.wicketsTaken || 0}</div>
-                            </div>
-                        </div>
-                    </div>
-                    ${actionBtns ? `<div class="pc-actions-row">${actionBtns}</div>` : ''}
-                </div>
-            </div>`;
-        });
-
-        html += `</div></div>`;
-    });
-
-    grid.innerHTML = html;
+    grid.innerHTML = keys.map(c => {
+        const list = grouped[c];
+        return '<section class="group" aria-label="' + esc(c) + '">' +
+            '<div class="group-head">' + flagImg(c, 'group-flag') +
+                '<h2 class="group-title">' + esc(c) + '</h2>' +
+                '<span class="group-count">' + list.length + ' player' + (list.length !== 1 ? 's' : '') + '</span>' +
+            '</div>' +
+            '<div class="player-grid">' + list.map(playerCard).join('') + '</div>' +
+        '</section>';
+    }).join('');
 }
 
-/* ── Add Modal ── */
-function openAddModal() {
+/* ── Add ── */
+async function openAddModal() {
     document.getElementById('add-player-form').reset();
-    document.getElementById('addModal').style.display = 'flex';
+    showError('add-error', '');
+    openModal('addModal');
+    try {
+        const res = await fetch('/api/teams', { headers: authHeaders() });
+        if (res.ok) {
+            const teams = await res.json();
+            document.getElementById('add-team').innerHTML = '<option value="">No team</option>' +
+                teams.map(t => '<option value="' + esc(t.teamName) + '">' + esc(t.teamName) + '</option>').join('');
+        }
+    } catch { /* team list is optional; "No team" still works */ }
 }
-function closeAddModal() {
-    document.getElementById('addModal').style.display = 'none';
-}
+
 async function submitAdd() {
-    const user = getUser();
+    const name = document.getElementById('add-name').value.trim();
     const body = {
-        playerName:        document.getElementById('add-name').value.trim(),
+        playerName:        name,
         playerNationality: document.getElementById('add-nat').value.trim(),
-        teamName:          document.getElementById('add-team').value.trim(),
+        teamName:          document.getElementById('add-team').value || null,
         playerRole:        document.getElementById('add-role').value,
         playerDOB:         '1995-01-01',
-        playerPic:         `Players Pics/${document.getElementById('add-name').value.trim()}.png`
+        playerPic:         'Players Pics/' + name + '.png'
     };
+    const btn = document.getElementById('add-submit');
+    btn.disabled = true; btn.textContent = 'Adding...';
+    showError('add-error', '');
     try {
-        const res  = await fetch(`${API}/api/players`, {
-            method: 'POST', headers: authHeaders(), body: JSON.stringify(body)
-        });
-        const data = await res.json();
-        if (!res.ok) { showToast(data.error || 'Failed to add', 'error'); return; }
-        showToast(`${body.playerName} added!`);
-        closeAddModal();
+        const res  = await fetch('/api/players', { method: 'POST', headers: authHeaders(), body: JSON.stringify(body) });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) { showError('add-error', data.error || 'Could not add the player.'); return; }
+        toast(name + ' added.');
+        closeModal('addModal');
         await loadPlayers();
-    } catch { showToast('Server error.', 'error'); }
+    } catch {
+        showError('add-error', 'Could not reach the server.');
+    } finally {
+        btn.disabled = false; btn.textContent = 'Add Player';
+    }
 }
 
-/* ── Edit Modal ── */
-function openEditModal(pid, name, nat, role, matches, runs, wickets) {
-    document.getElementById('edit-pid').value     = pid;
-    document.getElementById('edit-name').value    = name;
-    document.getElementById('edit-nat').value     = nat;
-    document.getElementById('edit-role').value    = role;
-    document.getElementById('edit-matches').value = matches;
-    document.getElementById('edit-runs').value    = runs;
-    document.getElementById('edit-wickets').value = wickets;
-    document.getElementById('editModal').style.display = 'flex';
+/* ── Edit ── */
+function openEditModal(p) {
+    document.getElementById('edit-pid').value     = p.playerID;
+    document.getElementById('edit-name').value    = p.playerName || '';
+    document.getElementById('edit-nat').value     = p.playerNationality || '';
+    document.getElementById('edit-role').value    = p.playerRole || 'Batsman';
+    document.getElementById('edit-matches').value = p.matchesPlayed || 0;
+    document.getElementById('edit-runs').value    = p.runsScored || 0;
+    document.getElementById('edit-wickets').value = p.wicketsTaken || 0;
+    // Only the team manager endpoint saves these numbers.
+    document.getElementById('edit-stats').hidden  = !isManager();
+    showError('edit-error', '');
+    openModal('editModal');
 }
-function closeEditModal() {
-    document.getElementById('editModal').style.display = 'none';
-}
+
 async function submitEdit() {
     const pid  = document.getElementById('edit-pid').value;
     const body = {
         playerName:        document.getElementById('edit-name').value.trim(),
         playerNationality: document.getElementById('edit-nat').value.trim(),
-        playerRole:        document.getElementById('edit-role').value,
-        matchesPlayed:     parseInt(document.getElementById('edit-matches').value) || 0,
-        runsScored:        parseInt(document.getElementById('edit-runs').value)    || 0,
-        wicketsTaken:      parseInt(document.getElementById('edit-wickets').value) || 0,
+        playerRole:        document.getElementById('edit-role').value
     };
+    if (isManager()) {
+        body.matchesPlayed = parseInt(document.getElementById('edit-matches').value, 10) || 0;
+        body.runsScored    = parseInt(document.getElementById('edit-runs').value, 10) || 0;
+        body.wicketsTaken  = parseInt(document.getElementById('edit-wickets').value, 10) || 0;
+    }
+    const btn = document.getElementById('edit-submit');
+    btn.disabled = true; btn.textContent = 'Saving...';
+    showError('edit-error', '');
     try {
-        const res  = await fetch(`${API}/api/players/${encodeURIComponent(pid)}`, {
-            method: 'PUT', headers: authHeaders(), body: JSON.stringify(body)
-        });
-        const data = await res.json();
-        if (!res.ok) { showToast(data.error || 'Update failed', 'error'); return; }
-        showToast(`${body.playerName} updated!`);
-        closeEditModal();
+        const res  = await fetch('/api/players/' + encodeURIComponent(pid), { method: 'PUT', headers: authHeaders(), body: JSON.stringify(body) });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) { showError('edit-error', data.error || 'Update failed.'); return; }
+        toast(body.playerName + ' updated.');
+        closeModal('editModal');
         await loadPlayers();
-    } catch { showToast('Server error.', 'error'); }
+    } catch {
+        showError('edit-error', 'Could not reach the server.');
+    } finally {
+        btn.disabled = false; btn.textContent = 'Save Changes';
+    }
 }
 
 /* ── Delete ── */
-async function deletePlayer(pid, name) {
-    if (!confirm(`Delete "${name}"? This cannot be undone.`)) return;
-    try {
-        const res  = await fetch(`${API}/api/players/${encodeURIComponent(pid)}`, {
-            method: 'DELETE', headers: authHeaders()
-        });
-        const data = await res.json();
-        if (!res.ok) { showToast(data.error || 'Delete failed', 'error'); return; }
-        showToast(`${name} deleted.`);
-        await loadPlayers();
-    } catch { showToast('Server error.', 'error'); }
+function openDeleteModal(p) {
+    pendingDelete = p;
+    document.getElementById('delete-text').textContent = 'Delete "' + p.playerName + '"? This cannot be undone.';
+    openModal('deleteModal');
 }
 
-/* ── Close modals on overlay click ── */
-['addModal', 'editModal'].forEach(id => {
-    document.getElementById(id)?.addEventListener('click', function(e) {
-        if (e.target === this) this.style.display = 'none';
-    });
-});
+async function confirmDelete() {
+    if (!pendingDelete) return;
+    const p = pendingDelete;
+    const btn = document.getElementById('delete-confirm');
+    btn.disabled = true;
+    try {
+        const res  = await fetch('/api/players/' + encodeURIComponent(p.playerID), { method: 'DELETE', headers: authHeaders() });
+        const data = await res.json().catch(() => ({}));
+        closeModal('deleteModal');
+        if (!res.ok) { toast(data.error || 'Delete failed.', 'error'); return; }
+        toast(p.playerName + ' deleted.');
+        pendingDelete = null;
+        await loadPlayers();
+    } catch {
+        closeModal('deleteModal');
+        toast('Could not reach the server.', 'error');
+    } finally {
+        btn.disabled = false;
+    }
+}

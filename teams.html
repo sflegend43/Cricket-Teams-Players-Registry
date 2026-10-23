@@ -4,65 +4,90 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cricket Registry | Teams</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Browse cricket teams, head coaches and squad rosters.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="app.css">
+    <link rel="stylesheet" href="navbar.css">
     <script>if (!localStorage.getItem('cricketUser')) window.location.href = 'landing.html';</script>
 </head>
 <body>
-    <div id="flash-container"></div>
+    <div id="app-header" data-variant="app"></div>
+    <div id="flash-container" role="status" aria-live="polite"></div>
 
-    <div class="container">
-        <nav>
-            <div class="nav-top">
-                <div class="nav-left">
-                    <span class="logo-icon">[LOGO]</span>
-                    <span class="logo-name">CRICKET<span class="logo-pro">REGISTRY</span></span>
-                </div>
-                <div class="nav-right">
-                    <a href="landing.html" class="nav-link">Home</a>
-                    <a href="index.html" class="nav-link">Dashboard</a>
-                    <a href="#" onclick="logout()" class="logout-btn">Sign Out</a>
-                </div>
+    <main class="page">
+        <div class="page-head">
+            <div>
+                <span class="eyebrow">Teams</span>
+                <h1 class="page-title">Teams Directory</h1>
+                <p class="page-sub" id="team-count-label">Loading teams...</p>
             </div>
-        </nav>
+            <button type="button" class="btn btn-p admin-only" id="add-team-btn" hidden>+ Add Team</button>
+        </div>
 
-        <section class="glass-card admin-only" style="margin-bottom: 2rem;">
-            <h2>Add New Team (Admin Only)</h2>
-            <form id="add-team-form" style="display: flex; gap: 1rem; align-items: end;">
-                <div><label>Team Name</label><input type="text" id="t-name" required class="form-control"></div>
-                <div><label>Country</label><input type="text" id="t-country" required class="form-control"></div>
-                <div><label>Coach</label><input type="text" id="t-coach" class="form-control"></div>
-                <div><label>Manager</label><input type="text" id="t-manager" class="form-control"></div>
-                <button type="submit" class="btn btn-primary">Add Team</button>
+        <div id="teams-grid">
+            <div class="state"><div class="spinner" aria-hidden="true"></div><h3>Loading teams</h3></div>
+        </div>
+
+        <section class="roster" id="roster-section" aria-labelledby="roster-title" hidden>
+            <div class="roster-head">
+                <div>
+                    <span class="eyebrow">Squad</span>
+                    <h2 id="roster-title" style="margin-top:12px">Roster: <span id="roster-team-name"></span></h2>
+                </div>
+                <button type="button" class="btn btn-o btn-sm" id="roster-close">Close roster</button>
+            </div>
+            <div id="roster-list"></div>
+        </section>
+    </main>
+
+    <!-- Add team (admin) -->
+    <div id="addTeamModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="addTeamTitle">
+        <div class="modal-box">
+            <button type="button" class="modal-close" data-close="addTeamModal" aria-label="Close dialog">&times;</button>
+            <h3 id="addTeamTitle">Add New Team</h3>
+            <form id="add-team-form">
+                <div class="form-group">
+                    <label for="t-name">Team Name *</label>
+                    <input type="text" id="t-name" class="form-input" required placeholder="e.g. Pakistan Cricket Team">
+                </div>
+                <div class="form-group">
+                    <label for="t-country">Country *</label>
+                    <input type="text" id="t-country" class="form-input" required placeholder="e.g. Pakistan">
+                </div>
+                <div class="form-group">
+                    <label for="t-coach">Head Coach</label>
+                    <input type="text" id="t-coach" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label for="t-manager">Manager</label>
+                    <input type="text" id="t-manager" class="form-input">
+                </div>
+                <div class="form-error" id="team-error" role="alert"></div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-o btn-sm" data-close="addTeamModal">Cancel</button>
+                    <button type="submit" class="btn btn-p btn-sm" id="team-submit">Add Team</button>
+                </div>
             </form>
-        </section>
-
-        <section class="glass-card">
-            <h2>Registered Teams</h2>
-            <div class="table-scroll">
-                <table>
-                    <thead>
-                        <tr><th>Team Name</th><th>Country</th><th>Coach</th><th>Manager</th><th>Actions</th></tr>
-                    </thead>
-                    <tbody id="teams-tbody"></tbody>
-                </table>
-            </div>
-        </section>
-
-        <section class="glass-card" id="roster-section" style="display:none; margin-top: 2rem;">
-            <h2>Team Roster: <span id="roster-team-name"></span></h2>
-            <div class="table-scroll">
-                <table>
-                    <thead>
-                        <tr><th>Pic</th><th>Name</th><th>Role</th></tr>
-                    </thead>
-                    <tbody id="roster-tbody"></tbody>
-                </table>
-            </div>
-        </section>
+        </div>
     </div>
 
+    <!-- Delete confirmation (admin) -->
+    <div id="deleteTeamModal" class="modal-overlay" role="alertdialog" aria-modal="true" aria-labelledby="deleteTeamTitle">
+        <div class="modal-box">
+            <button type="button" class="modal-close" data-close="deleteTeamModal" aria-label="Close dialog">&times;</button>
+            <h3 id="deleteTeamTitle">Delete team?</h3>
+            <p style="color:var(--muted);font-size:15px" id="delete-team-text"></p>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-o btn-sm" data-close="deleteTeamModal">Cancel</button>
+                <button type="button" class="btn btn-d btn-sm" id="delete-team-confirm">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="navbar.js"></script>
+    <script src="shell.js"></script>
     <script src="teams.js"></script>
 </body>
 </html>

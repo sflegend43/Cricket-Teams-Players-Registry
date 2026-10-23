@@ -1,0 +1,582 @@
+/* login.css: login page. Loaded after app.css, which supplies --accent, --accent-soft and --muted.
+   Every class is prefixed lg- so nothing here leaks into the other app pages. */
+
+.login-page {
+    --lg-bg: #0b0f0d;
+    --lg-bg-2: #121614;
+    --lg-card: rgba(11, 15, 13, 0.82);
+    --lg-field: #141a17;
+    --lg-line: #232b26;
+    --lg-line-strong: #36423b;
+    --lg-text: #f4f7f2;
+    --lg-soft: #dfe5e0;
+    --lg-muted: var(--muted, #9a9aa1);
+    --lg-placeholder: #8a948d;
+    --lg-lime: var(--accent, #b4ff2c);
+    --lg-lime-soft: var(--accent-soft, rgba(182, 255, 46, 0.14));
+    --lg-ink: #0b0f0d;
+    --lg-danger: #ff8a8a;
+    --lg-radius-card: 24px;
+    --lg-radius-ctl: 12px;
+
+    background: var(--lg-bg);
+    color: var(--lg-text);
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+.login-page svg { display: block; flex: none; }
+.login-page a { color: inherit; }
+.login-page :focus-visible { outline: 2px solid var(--lg-lime); outline-offset: 3px; border-radius: 6px; }
+
+.lg-wrap {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* ---------- header ---------- */
+.lg-bar {
+    background: rgba(11, 15, 13, 0.92);
+    border-bottom: 1px solid var(--lg-line);
+}
+.lg-bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 16px;
+}
+
+.lg-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    color: var(--lg-text);
+}
+.lg-brand b { font-weight: inherit; color: var(--lg-lime); }
+.lg-brand:hover { color: var(--lg-text); }
+.lg-mark {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border-radius: 12px;
+    background: var(--lg-lime);
+    display: grid;
+    place-items: center;
+}
+.lg-brand-card { font-size: 22px; }
+.lg-brand-foot { font-size: 18px; }
+.lg-brand-foot .lg-mark { width: 34px; height: 34px; border-radius: 10px; }
+
+.lg-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    color: var(--lg-soft);
+    font-size: 15px;
+    font-weight: 500;
+}
+.login-page a.lg-back:hover { color: var(--lg-lime); }
+
+/* ---------- hero ---------- */
+.lg-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--lg-bg);
+}
+
+/* Artwork sits on its own layer so its opacity can be lowered without dimming the text.
+   Shifted up by 90px so the batsman rides closer to the header. */
+.lg-hero::before {
+    content: "";
+    position: absolute;
+    inset: -90px 0 0 0;
+    z-index: -3;
+    pointer-events: none;
+    background: url("images/login-hero.png") left top / cover no-repeat;
+    opacity: 0.5;
+}
+/* Fade into the page background on the right and bottom. */
+.lg-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+        linear-gradient(90deg, rgba(11, 15, 13, 0) 0%, rgba(11, 15, 13, 0) 30%, rgba(11, 15, 13, 0.82) 60%, var(--lg-bg) 82%),
+        linear-gradient(0deg, var(--lg-bg) 0%, rgba(11, 15, 13, 0.78) 24%, rgba(11, 15, 13, 0) 52%);
+}
+
+/* Diagonal light streaks and fog, bottom-left corner. */
+.lg-streaks {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: min(560px, 60%);
+    height: 380px;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+.lg-streaks::before {
+    content: "";
+    position: absolute;
+    left: -20%;
+    bottom: -140px;
+    width: 120%;
+    height: 340px;
+    background: radial-gradient(closest-side, rgba(120, 200, 20, 0.22), transparent);
+    filter: blur(30px);
+}
+.lg-streaks span {
+    position: absolute;
+    left: -60px;
+    height: 2px;
+    transform-origin: left center;
+    background: linear-gradient(90deg, var(--lg-lime), transparent);
+}
+.lg-streaks span:nth-child(1) { bottom: 70px;  width: 460px; transform: rotate(-38deg); opacity: 0.7; }
+.lg-streaks span:nth-child(2) { bottom: 20px;  width: 340px; transform: rotate(-40deg); opacity: 0.4; }
+.lg-streaks span:nth-child(3) { bottom: 130px; width: 220px; transform: rotate(-38deg); opacity: 0.3; }
+
+.lg-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+    gap: 56px;
+    align-items: start;
+    min-height: 800px;
+    padding-block: var(--page-top-gap, 24px) 56px;
+}
+
+/* ---------- hero copy ---------- */
+.lg-copy {
+    align-self: start;
+    padding-top: 24px;
+}
+.lg-eyebrow {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: rgba(182, 255, 46, 0.14);
+    color: var(--lg-lime);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+.lg-copy h1 {
+    font-size: clamp(38px, 4.6vw, 56px);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+    color: var(--lg-text);
+    text-wrap: balance;
+}
+.lg-copy h1 span { color: var(--lg-lime); }
+.lg-lead {
+    margin-top: 24px;
+    max-width: 46ch;
+    color: var(--lg-muted);
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.lg-feats {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, auto));
+    justify-content: start;
+    margin-top: 44px;
+}
+.lg-feat {
+    min-width: 0;
+    padding-inline: 28px;
+    border-left: 1px solid var(--lg-line-strong);
+}
+.lg-feat:first-child { padding-left: 0; border-left: 0; }
+.lg-feat-ico {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 14px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: var(--lg-lime-soft);
+    border: 1px solid rgba(182, 255, 46, 0.18);
+    color: var(--lg-lime);
+}
+.lg-feat h3 { font-size: 16px; font-weight: 600; color: var(--lg-text); }
+.lg-feat p { margin-top: 6px; max-width: 18ch; font-size: 14px; line-height: 1.5; color: var(--lg-muted); }
+
+/* ---------- login card ---------- */
+.lg-card {
+    position: relative;
+    justify-self: end;
+    width: 100%;
+    max-width: 460px;
+    padding: 40px;
+    background: var(--lg-card);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(182, 255, 46, 0.28);
+    border-radius: var(--lg-radius-card);
+    box-shadow: 0 0 40px rgba(182, 255, 46, 0.12), 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+}
+.lg-card::before,
+.lg-card::after {
+    content: "";
+    position: absolute;
+    width: 64px;
+    height: 64px;
+    pointer-events: none;
+    border: 2px solid var(--lg-lime);
+}
+.lg-card::before {
+    left: -1px;
+    top: -1px;
+    border-right: 0;
+    border-bottom: 0;
+    border-top-left-radius: var(--lg-radius-card);
+    filter: drop-shadow(0 0 6px rgba(182, 255, 46, 0.6));
+}
+.lg-card::after {
+    right: -1px;
+    bottom: -1px;
+    border-left: 0;
+    border-top: 0;
+    border-bottom-right-radius: var(--lg-radius-card);
+    opacity: 0.55;
+}
+
+.lg-badge {
+    display: inline-block;
+    margin-top: 26px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: rgba(182, 255, 46, 0.14);
+    color: var(--lg-lime);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+.lg-card h2 {
+    margin-top: 14px;
+    font-size: 36px;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+    color: var(--lg-text);
+}
+.lg-brand-card + h2 { margin-top: 26px; }
+.lg-sub {
+    margin-top: 12px;
+    max-width: 34ch;
+    color: var(--lg-muted);
+    font-size: 15.5px;
+    line-height: 1.6;
+}
+
+/* error / info area */
+.lg-alert {
+    display: none;
+    margin-top: 24px;
+    padding: 12px 14px;
+    border-radius: var(--lg-radius-ctl);
+    font-size: 14px;
+    line-height: 1.5;
+    background: rgba(255, 138, 138, 0.1);
+    border: 1px solid rgba(255, 138, 138, 0.35);
+    color: #ffb7b7;
+}
+.lg-alert.show { display: block; }
+.lg-alert.is-info {
+    background: var(--lg-lime-soft);
+    border-color: rgba(182, 255, 46, 0.35);
+    color: var(--lg-lime);
+}
+
+/* form */
+.lg-form { display: grid; gap: 20px; margin-top: 28px; }
+.lg-alert.show + .lg-form { margin-top: 20px; }
+
+.lg-field label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--lg-soft);
+}
+.lg-ctl { position: relative; }
+.lg-ic {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--lg-muted);
+    pointer-events: none;
+    transition: color 0.2s;
+}
+.lg-ic svg { width: 19px; height: 19px; }
+.lg-ctl input {
+    width: 100%;
+    height: 54px;
+    padding: 0 16px 0 48px;
+    font: inherit;
+    font-size: 15px;
+    color: var(--lg-text);
+    background: var(--lg-field);
+    border: 1px solid var(--lg-line-strong);
+    border-radius: var(--lg-radius-ctl);
+    outline: 2px solid transparent;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.lg-ctl input::placeholder { color: var(--lg-placeholder); }
+.lg-ctl input:hover { border-color: #4a5850; }
+.lg-ctl input:focus { border-color: var(--lg-lime); box-shadow: 0 0 0 4px var(--lg-lime-soft); }
+.lg-ctl:focus-within .lg-ic { color: var(--lg-lime); }
+.lg-ctl input:-webkit-autofill {
+    -webkit-text-fill-color: var(--lg-text);
+    -webkit-box-shadow: 0 0 0 100px var(--lg-field) inset;
+    caret-color: var(--lg-text);
+}
+.lg-ctl-pw input { padding-right: 56px; }
+
+.lg-eye {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--lg-muted);
+    cursor: pointer;
+    transition: color 0.2s, background 0.2s;
+}
+.lg-eye:hover { color: var(--lg-text); background: var(--lg-line); }
+.lg-eye svg { width: 20px; height: 20px; }
+
+.lg-field.is-bad input { border-color: var(--lg-danger); box-shadow: 0 0 0 4px rgba(255, 138, 138, 0.12); }
+.lg-err { margin-top: 8px; font-size: 13px; color: var(--lg-danger); }
+
+/* remember me / forgot */
+.lg-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    font-size: 14.5px;
+}
+.lg-chk {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    cursor: pointer;
+    user-select: none;
+    color: var(--lg-soft);
+}
+.lg-chk input { position: absolute; opacity: 0; width: 22px; height: 22px; margin: 0; cursor: pointer; }
+.lg-bx {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    border: 1px solid var(--lg-line-strong);
+    background: var(--lg-field);
+    transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.lg-bx svg { width: 13px; height: 13px; color: var(--lg-ink); opacity: 0; transform: scale(0.6); transition: opacity 0.2s, transform 0.2s; }
+.lg-chk input:checked + .lg-bx { background: var(--lg-lime); border-color: var(--lg-lime); }
+.lg-chk input:checked + .lg-bx svg { opacity: 1; transform: none; }
+.lg-chk input:focus-visible + .lg-bx { box-shadow: 0 0 0 3px var(--lg-bg), 0 0 0 5px var(--lg-lime); }
+
+.lg-link {
+    min-height: 44px;
+    padding: 0 2px;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: 500;
+    color: var(--lg-lime);
+    cursor: pointer;
+}
+.lg-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* buttons */
+.lg-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font: inherit;
+    font-weight: 700;
+    border-radius: var(--lg-radius-ctl);
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.25s, background 0.2s;
+}
+.lg-btn-ico { width: 20px; height: 20px; }
+
+.lg-btn-pri {
+    height: 58px;
+    margin-top: 4px;
+    border: 0;
+    font-size: 17px;
+    background: var(--lg-lime);
+    color: var(--lg-ink);
+}
+.lg-btn-pri:hover,
+.lg-btn-pri:focus-visible { box-shadow: 0 12px 34px -10px rgba(182, 255, 46, 0.65); transform: translateY(-1px); }
+.lg-btn-pri[disabled] { cursor: wait; opacity: 0.9; transform: none; }
+
+.lg-spin {
+    display: none;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(0, 0, 0, 0.25);
+    border-top-color: var(--lg-ink);
+    animation: lg-spin 0.7s linear infinite;
+}
+.lg-btn-pri.is-busy .lg-spin { display: block; }
+.lg-btn-pri.is-busy .lg-btn-ico { display: none; }
+@keyframes lg-spin { to { transform: rotate(360deg); } }
+
+.lg-btn-out {
+    height: 54px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--lg-lime);
+    background: transparent;
+    border: 1.5px solid rgba(182, 255, 46, 0.8);
+}
+.login-page a.lg-btn-out:hover { color: var(--lg-lime); background: var(--lg-lime-soft); }
+
+.lg-switch {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 14.5px;
+    color: var(--lg-muted);
+}
+.login-page .lg-switch a {
+    display: inline-block;
+    padding-block: 12px;
+    color: var(--lg-lime);
+    font-weight: 700;
+}
+.login-page .lg-switch a:hover { color: var(--lg-lime); text-decoration: underline; text-underline-offset: 3px; }
+
+.lg-or {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 26px 0 18px;
+    color: var(--lg-muted);
+    font-size: 14.5px;
+}
+.lg-or::before,
+.lg-or::after { content: ""; flex: 1; height: 1px; background: var(--lg-line-strong); }
+
+/* ---------- footer ---------- */
+.lg-foot { border-top: 1px solid var(--lg-line); background: var(--lg-bg); }
+.lg-foot-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px 32px;
+    padding-block: 36px;
+}
+.lg-foot small { display: block; margin-top: 10px; color: var(--lg-muted); font-size: 13.5px; }
+.lg-foot nav { display: flex; flex-wrap: wrap; gap: 0 12px; font-size: 14.5px; }
+.lg-foot nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 8px; color: var(--lg-soft); }
+.login-page .lg-foot nav a:hover { color: var(--lg-lime); }
+.lg-foot nav a[aria-current="page"] { color: var(--lg-lime); }
+
+/* ---------- responsive ---------- */
+@media (min-width: 700px) {
+    .lg-wrap { padding-inline: max(32px, env(safe-area-inset-left, 0px)) max(32px, env(safe-area-inset-right, 0px)); }
+}
+
+@media (max-width: 1180px) {
+    .lg-feat { padding-inline: 18px; }
+}
+
+/* Stacked layout: copy on top, card below. The overlay deepens so the image never competes with the text. */
+@media (max-width: 1000px) {
+    .lg-hero::before {
+        inset: 0 0 auto 0;
+        height: 560px;
+        background-size: auto 560px;
+        opacity: 0.45;
+    }
+    .lg-hero::after {
+        background: linear-gradient(180deg, rgba(11, 15, 13, 0.3) 0%, rgba(11, 15, 13, 0.6) 260px, var(--lg-bg) 560px);
+    }
+    .lg-grid {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 0;
+        gap: 48px;
+        padding-block: 200px 64px;
+    }
+    .lg-copy { align-self: auto; padding-top: 0; }
+    .lg-card { justify-self: center; }
+}
+
+@media (max-width: 600px) {
+    .lg-brand { font-size: 18px; }
+    .lg-grid { padding-block: 150px 48px; gap: 40px; }
+    .lg-lead { font-size: 16px; }
+    .lg-feats { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .lg-feat,
+    .lg-feat:first-child {
+        padding: 0;
+        border: 0;
+        display: grid;
+        grid-template-columns: 50px minmax(0, 1fr);
+        column-gap: 14px;
+        align-items: center;
+    }
+    .lg-feat-ico { grid-row: span 2; margin: 0; }
+    .lg-feat p { max-width: none; margin-top: 2px; }
+    .lg-card { padding: 24px; }
+    .lg-card h2 { font-size: 32px; }
+    .lg-foot-inner { padding-block: 28px; }
+}
+
+@media (max-width: 380px) {
+    .lg-brand { font-size: 17px; gap: 10px; }
+    .lg-mark { width: 36px; height: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .login-page *,
+    .login-page *::before,
+    .login-page *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+    .lg-btn-pri:hover,
+    .lg-btn-pri:focus-visible { transform: none; }
+}

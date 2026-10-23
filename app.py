@@ -222,12 +222,12 @@ def edit_player(pid):
                 conn.execute("UPDATE Players SET playerName=?, playerDOB=?, playerNationality=?, playerRole=?, teamName=?, playerPic=? WHERE playerID=?",
                              (data.get('playerName', player['playerName']), data.get('playerDOB', player['playerDOB']), 
                               data.get('playerNationality', player['playerNationality']), data.get('playerRole', player['playerRole']), 
-                              data.get('teamName', player['teamName']), data.get('playerPic', player.get('playerPic', 'dummy.png')), pid))
+                              data.get('teamName', player['teamName']), data.get('playerPic', player['playerPic'] or 'dummy.png'), pid))
             elif user['role'] == 'TeamManager':
                 if user['managedTeam'] != player['teamName']: return jsonify({'error': 'Unauthorized'}), 403
                 conn.execute("UPDATE Players SET matchesPlayed=?, runsScored=?, wicketsTaken=?, playerName=?, playerDOB=?, playerNationality=?, playerRole=?, playerPic=? WHERE playerID=?",
                              (data.get('matchesPlayed', player['matchesPlayed']), data.get('runsScored', player['runsScored']), 
-                              data.get('wicketsTaken', player['wicketsTaken']), data.get('playerName', player['playerName']), data.get('playerDOB', player['playerDOB']), data.get('playerNationality', player['playerNationality']), data.get('playerRole', player['playerRole']), data.get('playerPic', player.get('playerPic', 'dummy.png')), pid))
+                              data.get('wicketsTaken', player['wicketsTaken']), data.get('playerName', player['playerName']), data.get('playerDOB', player['playerDOB']), data.get('playerNationality', player['playerNationality']), data.get('playerRole', player['playerRole']), data.get('playerPic', player['playerPic'] or 'dummy.png'), pid))
             else:
                 return jsonify({'error': 'Unauthorized'}), 403
             return jsonify({'success': True})

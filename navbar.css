@@ -1,0 +1,235 @@
+/* navbar.css: floating capsule navigation, rendered by navbar.js on every page.
+   Self-contained on purpose: landing.html keeps its own inline styles and does not load app.css.
+   Every selector is prefixed cr- so nothing here collides with page-level .btn or .nl rules. */
+
+/* The mount is the sticky element. Sticky on the inner header would be trapped
+   inside the mount's own height and never stick. */
+#app-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    min-height: 88px;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(34, 34, 37, 0.92) 0%, rgba(34, 34, 37, 0.6) 62%, rgba(34, 34, 37, 0) 100%);
+}
+
+.cr-nav {
+    --cr-accent: #b6ff2e;
+    --cr-accent-hover: #cbff5c;
+    --cr-ink: #232326;
+    --cr-text: #f4f5f2;
+    --cr-muted: #a1a1a8;
+    --cr-border: #3a3a40;
+    --cr-border-strong: #4b4b52;
+    padding: 12px 24px;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.6;
+}
+.cr-nav *, .cr-nav *::before, .cr-nav *::after { box-sizing: border-box; }
+.cr-nav a { text-decoration: none; }
+
+/* Capsule. One glass surface (blur) and one faint ambient glow, both on this element. */
+.cr-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 1240px;
+    min-height: 64px;
+    margin: 0 auto;
+    padding: 6px;
+    border-radius: 999px;
+    background: rgba(35, 35, 38, 0.82);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(182, 255, 46, 0.38);
+    box-shadow: 0 0 28px rgba(182, 255, 46, 0.1), 0 10px 24px rgba(0, 0, 0, 0.35);
+    pointer-events: auto;
+}
+
+/* Brand: darker inner capsule */
+.cr-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: none;
+    padding: 6px 22px 6px 6px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    color: var(--cr-text);
+    font-weight: 800;
+    font-size: 19px;
+    letter-spacing: -0.3px;
+    white-space: nowrap;
+    transition: border-color 0.2s ease;
+}
+.cr-brand:hover { color: var(--cr-text); border-color: rgba(182, 255, 46, 0.35); }
+.cr-brand b { font-weight: inherit; color: var(--cr-accent); }
+.cr-mark {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border-radius: 12px;
+    background: var(--cr-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Links */
+.cr-links {
+    display: flex;
+    gap: 4px;
+    margin: 0 auto;
+    font-size: 14px;
+    font-weight: 600;
+}
+.cr-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: var(--cr-muted);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.25s ease, background 0.25s ease;
+}
+.cr-link:hover { color: var(--cr-text); background: rgba(255, 255, 255, 0.08); }
+.cr-link-on, .cr-link-on:hover { background: var(--cr-accent); color: var(--cr-ink); }
+.cr-link-on:hover { background: var(--cr-accent-hover); }
+.cr-ico { flex: none; }
+
+.cr-sep { flex: none; width: 1px; height: 28px; background: var(--cr-border); }
+
+/* Actions */
+.cr-actions { display: flex; align-items: center; gap: 10px; flex: none; }
+.cr-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.cr-btn-o { background: rgba(0, 0, 0, 0.28); color: var(--cr-text); border: 1px solid var(--cr-border-strong); }
+.cr-btn-o:hover { border-color: var(--cr-accent); color: var(--cr-text); }
+.cr-btn-o[aria-current="page"] { border-color: rgba(182, 255, 46, 0.6); }
+.cr-btn-p {
+    background: var(--cr-accent);
+    color: var(--cr-ink);
+    border: 1px solid var(--cr-accent);
+    box-shadow: 0 0 22px rgba(182, 255, 46, 0.3);
+}
+.cr-btn-p:hover { background: var(--cr-accent-hover); border-color: var(--cr-accent-hover); color: var(--cr-ink); }
+.cr-name { max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
+
+/* Signed-in user */
+.cr-user { display: flex; align-items: center; gap: 10px; padding-left: 4px; min-width: 0; }
+.cr-avatar {
+    width: 36px;
+    height: 36px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--cr-accent);
+    color: var(--cr-ink);
+    font-weight: 700;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.cr-user-text { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.cr-user-name { font-size: 14px; font-weight: 600; color: var(--cr-text); max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cr-user-role { font-size: 12px; color: var(--cr-muted); }
+
+/* Hamburger */
+.cr-menu { display: none; position: relative; flex: none; }
+.cr-menu summary { list-style: none; }
+.cr-menu summary::-webkit-details-marker { display: none; }
+.cr-menu-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid var(--cr-border-strong);
+    background: rgba(0, 0, 0, 0.28);
+    color: var(--cr-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+.cr-menu-btn:hover, .cr-menu[open] .cr-menu-btn { border-color: var(--cr-accent); }
+.cr-menu-panel {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 14px);
+    width: 264px;
+    padding: 8px;
+    border-radius: 20px;
+    background: #2e2e33;
+    border: 1px solid rgba(182, 255, 46, 0.35);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.cr-menu-panel .cr-link { width: 100%; }
+.cr-menu-panel .cr-btn { width: 100%; }
+.cr-menu-panel .cr-menu-rule { height: 1px; margin: 4px 8px; background: var(--cr-border); }
+.cr-menu-user { padding: 8px 18px 10px; font-size: 13px; color: var(--cr-muted); }
+.cr-menu-user b { display: block; color: var(--cr-text); font-size: 15px; }
+
+.cr-nav :focus-visible { outline: 2px solid var(--cr-accent); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .cr-nav * { transition: none !important; }
+}
+
+/* Responsive.
+   The public variant carries more items, so it collapses earlier than the app variant. */
+@media (max-width: 1180px) {
+    .cr-link { padding: 0 14px; }
+    .cr-public .cr-link .cr-ico { display: none; }
+}
+@media (max-width: 1024px) {
+    .cr-public .cr-links, .cr-public .cr-sep { display: none; }
+    .cr-public .cr-menu { display: block; }
+    .cr-public .cr-actions { margin-left: auto; }
+}
+@media (max-width: 920px) {
+    .cr-app .cr-links, .cr-app .cr-sep, .cr-app .cr-user-text { display: none; }
+    .cr-app .cr-menu { display: block; }
+    .cr-app .cr-actions { margin-left: auto; }
+}
+@media (max-width: 760px) {
+    .cr-nav { padding: 10px 14px; }
+    #app-header { min-height: 84px; }
+}
+@media (max-width: 640px) {
+    .cr-app .cr-actions .cr-btn { display: none; }
+}
+@media (max-width: 560px) {
+    .cr-public .cr-actions { display: none; }
+    .cr-public .cr-menu, .cr-app .cr-menu { margin-left: auto; }
+    .cr-brand { padding-right: 16px; font-size: 18px; }
+}
+@media (max-width: 420px) {
+    .cr-app .cr-user { display: none; }
+}
+@media (max-width: 380px) {
+    .cr-brand { gap: 10px; font-size: 17px; padding-right: 12px; }
+    .cr-mark { width: 36px; height: 36px; }
+}

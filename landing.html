@@ -7,6 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="navbar.css">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; scroll-padding-top: 84px; }
@@ -63,34 +64,7 @@
             border-color: #b6ff2e;
             color: #f4f5f2;
         }
-        .nl {
-            display: flex;
-            align-items: center;
-            min-height: 36px;
-            padding: 4px 18px;
-            border-radius: 999px;
-            color: #a1a1a8;
-            transition: color 0.25s ease, background 0.25s ease;
-            cursor: pointer;
-        }
-        .nl:hover {
-            color: #f4f5f2;
-            background: rgba(255, 255, 255, 0.08);
-        }
-        .nl-on {
-            background: rgba(182, 255, 46, 0.16) !important;
-            color: #b6ff2e !important;
-        }
-        .nl-on:hover {
-            background: rgba(182, 255, 46, 0.24) !important;
-            color: #cbff5c !important;
-        }
-        .mob {
-            display: none;
-        }
-        .mob summary::-webkit-details-marker {
-            display: none;
-        }
+
         .wrap {
             max-width: 1200px;
             margin: 0 auto;
@@ -167,7 +141,8 @@
 
         /* Hero Layout & Silhouette Visual */
         .hero-section {
-            padding: 88px 24px 80px;
+            /* Top gap matches --page-top-gap in app.css (this page does not load app.css). */
+            padding: 24px 24px 80px;
             background: 
                 radial-gradient(ellipse 65% 55% at 76% 46%, #141517 0%, rgba(26, 26, 29, 0.88) 45%, transparent 75%),
                 radial-gradient(ellipse at 85% 0%, rgba(182, 255, 46, 0.14), transparent 55%),
@@ -343,10 +318,8 @@
         }
 
         @media (max-width: 760px) {
-            .nav-links { display: none; }
-            .mob { display: block; }
-            .nav-login { display: none !important; }
-            .hero-section { padding: 64px 20px 52px; }
+
+            .hero-section { padding: 16px 20px 52px; }
             .hero-h { font-size: 32px !important; }
             .h2 { font-size: 28px; }
             .hero-visual { max-width: 100%; }
@@ -422,52 +395,8 @@
 </head>
 <body>
 
-    <!-- Header -->
-    <header style="position:sticky;top:0;z-index:50;background:rgba(35,35,38,0.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(182,255,46,0.25)">
-        <div style="max-width:1200px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px">
-            <a href="#top" style="display:flex;align-items:center;gap:12px;color:#f4f5f2;font-weight:800;font-size:19px;letter-spacing:-0.3px">
-                <span style="width:40px;height:40px;border-radius:12px;background:#b6ff2e;display:flex;align-items:center;justify-content:center">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#232326" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="9"></circle>
-                        <path d="M6 6c4 3 4 9 0 12M18 6c-4 3-4 9 0 12"></path>
-                    </svg>
-                </span>
-                <span>Cricket <span style="color:#b6ff2e">Registry</span></span>
-            </a>
-
-            <nav class="nav-links" aria-label="Main" style="display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,0.05);border:1px solid #3a3a40;font-size:14px;font-weight:600">
-                <a class="nl nl-on" href="#top">Home</a>
-                <a class="nl" href="#about">About</a>
-                <a class="nl" href="#inside">What's Inside</a>
-                <a class="nl" href="#how">How It Works</a>
-            </nav>
-
-            <div style="display:flex;align-items:center;gap:12px" id="header-auth-actions">
-                <a class="btn btn-o nav-login" href="login.html" id="nav-login-btn" style="min-height:44px;padding:8px 22px;font-size:14px;border-radius:999px">Login</a>
-                <a class="btn btn-p" href="signup.html" id="nav-register-btn" style="min-height:44px;padding:8px 22px;font-size:14px;border-radius:999px;gap:8px;box-shadow:0 0 24px rgba(182,255,46,0.35)">
-                    Register Now 
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#232326" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M5 12h14M13 6l6 6-6 6"></path>
-                    </svg>
-                </a>
-                <details class="mob" style="position:relative">
-                    <summary aria-label="Open menu" style="list-style:none;cursor:pointer;width:44px;height:44px;border-radius:12px;border:1px solid #4b4b52;display:flex;align-items:center;justify-content:center">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f4f5f2" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                            <path d="M4 7h16M4 12h16M4 17h16"></path>
-                        </svg>
-                    </summary>
-                    <div style="position:absolute;right:0;top:52px;width:220px;padding:8px;border-radius:16px;background:#2e2e33;border:1px solid rgba(182,255,46,0.35);display:flex;flex-direction:column;gap:4px">
-                        <a class="nl" href="#top">Home</a>
-                        <a class="nl" href="#about">About</a>
-                        <a class="nl" href="#inside">What's Inside</a>
-                        <a class="nl" href="#how">How It Works</a>
-                        <a class="nl" href="login.html" id="mob-login-link">Login</a>
-                        <a class="nl" href="signup.html" id="mob-signup-link" style="color:#b6ff2e">Register</a>
-                    </div>
-                </details>
-            </div>
-        </div>
-    </header>
+    <!-- Header: rendered by navbar.js -->
+    <div id="app-header" data-variant="public" data-current="landing"></div>
 
     <!-- Hero Section -->
     <section id="top" class="hero-section">
@@ -649,25 +578,14 @@
     </div>
 
     <!-- Interactive Scripts -->
+    <script src="navbar.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             // Check auth state
             const currentUser = localStorage.getItem('cricketUser');
             if (currentUser) {
                 try {
-                    const u = JSON.parse(currentUser);
-                    const navLogin = document.getElementById('nav-login-btn');
-                    const navReg = document.getElementById('nav-register-btn');
-                    if (navLogin) {
-                        navLogin.textContent = 'Dashboard';
-                        navLogin.href = 'index.html';
-                        navLogin.classList.remove('btn-o');
-                        navLogin.classList.add('btn-p');
-                    }
-                    if (navReg) {
-                        navReg.innerHTML = 'Hi, ' + (u.fullname || 'Fan') + ' &rarr;';
-                        navReg.href = 'index.html';
-                    }
+                    JSON.parse(currentUser); // header buttons are swapped by navbar.js
                     const heroReg = document.getElementById('hero-reg-btn');
                     const heroLogin = document.getElementById('hero-login-btn');
                     if (heroReg) { heroReg.textContent = 'Open Dashboard'; heroReg.href = 'index.html'; }
@@ -745,7 +663,7 @@
             }
 
             // Navigation active link updater (Click + ScrollSpy)
-            const navLinks = document.querySelectorAll('.nav-links a[href^="#"], details.mob div a[href^="#"]');
+            const navLinks = document.querySelectorAll('.cr-links a[href^="#"], .cr-menu-panel a[href^="#"]');
             const sections = [
                 { id: 'top', el: document.getElementById('top') },
                 { id: 'about', el: document.getElementById('about') },
@@ -760,9 +678,11 @@
                 navLinks.forEach(link => {
                     const href = link.getAttribute('href');
                     if (href === '#' + targetId) {
-                        link.classList.add('nl-on');
+                        link.classList.add('cr-link-on');
+                        link.setAttribute('aria-current', 'page');
                     } else {
-                        link.classList.remove('nl-on');
+                        link.classList.remove('cr-link-on');
+                        link.removeAttribute('aria-current');
                     }
                 });
             }
@@ -782,7 +702,7 @@
                         }, 800);
 
                         // Close mobile drawer if open
-                        const mobDetails = document.querySelector('details.mob');
+                        const mobDetails = document.querySelector('details.cr-menu');
                         if (mobDetails && mobDetails.hasAttribute('open')) {
                             mobDetails.removeAttribute('open');
                         }

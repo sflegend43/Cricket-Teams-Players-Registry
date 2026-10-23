@@ -3,44 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="view-transition" content="same-origin">
     <title>Cricket Registry | Dashboard</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="app.css">
+    <link rel="stylesheet" href="navbar.css">
     <script>if (!localStorage.getItem('cricketUser')) window.location.href = 'landing.html';</script>
 </head>
 <body>
-    <div id="flash-container"></div>
+    <div id="app-header" data-variant="app"></div>
 
-    <div class="container">
-        <nav>
-            <div class="nav-top">
-                <div class="nav-left">
-                    <span class="logo-icon">[LOGO]</span>
-                    <div>
-                        <span class="logo-name">CRICKET<span class="logo-pro">REGISTRY</span></span>
-                    </div>
-                </div>
-                <div class="nav-right">
-                    <div class="nav-user">
-                        <div class="user-avatar" id="user-avatar">U</div>
-                        <span class="nav-welcome">Welcome, <b id="user-name-display">User</b> (<span id="user-role-display">Fan</span>)</span>
-                    </div>
-                    <a href="#" onclick="logout()" class="logout-btn">Sign Out </a>
-                </div>
-            </div>
-            <div class="nav-bottom">
-                <ul class="nav-links">
-                    <li><a href="landing.html" class="nav-link">Home</a></li>
-                    <li><a href="index.html" class="nav-link active">Dashboard</a></li>
-                    <li><a href="players.html" class="nav-link">Players</a></li>
-                    <li><a href="teams.html" class="nav-link">Teams</a></li>
-                </ul>
-            </div>
-        </nav>
-
+    <main class="dash-wrap">
         <header class="page-hero">
             <div>
                 <h1 class="page-hero-title">Cricket Team & Player Registry</h1>
@@ -71,10 +45,10 @@
                 </div>
             </div>
         </div>
-    </div>
+    </main>
 
+    <script src="navbar.js"></script>
+    <script src="shell.js"></script>
     <script src="logic.js"></script>
-    <script src="transitions.js"></script>
-    <script src="enhance.js"></script>
 </body>
 </html>
