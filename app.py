@@ -31,7 +31,8 @@ def init_db():
             CREATE TABLE IF NOT EXISTS Team (
                 teamName TEXT PRIMARY KEY,
                 country TEXT NOT NULL,
-                headCoach TEXT
+                headCoach TEXT,
+                managerName TEXT
             );
             CREATE TABLE IF NOT EXISTS Players (
                 playerID TEXT PRIMARY KEY,
@@ -40,10 +41,18 @@ def init_db():
                 playerNationality TEXT NOT NULL,
                 playerRole TEXT,
                 teamName TEXT,
+                playerPic TEXT,
                 matchesPlayed INTEGER DEFAULT 0,
                 runsScored INTEGER DEFAULT 0,
                 wicketsTaken INTEGER DEFAULT 0,
                 FOREIGN KEY (teamName) REFERENCES Team(teamName) ON DELETE SET NULL
+            );
+            CREATE TABLE IF NOT EXISTS contact_messages (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                email TEXT NOT NULL,
+                message TEXT NOT NULL,
+                created TEXT NOT NULL DEFAULT (datetime('now'))
             );
         ''')
         admin = conn.execute("SELECT * FROM users WHERE email='admin@cricket.com'").fetchone()
@@ -74,7 +83,17 @@ def get_current_user():
         return conn.execute('SELECT * FROM users WHERE token = ?', (token,)).fetchone()
 
 @app.route('/')
-def serve_index():
+def serve_root():
+    return send_from_directory(BASE_DIR, 'landing.html')
+
+@app.route('/landing')
+@app.route('/landing.html')
+def serve_landing():
+    return send_from_directory(BASE_DIR, 'landing.html')
+
+@app.route('/dashboard')
+@app.route('/index.html')
+def serve_dashboard():
     return send_from_directory(BASE_DIR, 'index.html')
 
 @app.route('/<path:path>')
@@ -112,6 +131,18 @@ def auth_me():
         return jsonify({'fullname': user['fullname'], 'role': user['role'], 'managedTeam': user['managedTeam']})
     return jsonify({'error': 'Not logged in'}), 401
 
+@app.route('/api/contact', methods=['POST'])
+def handle_contact():
+    data = request.json or {}
+    name = data.get('name', '').strip()
+    email = data.get('email', '').strip()
+    msg = data.get('message', '').strip()
+    if not name or not email or not msg:
+        return jsonify({'error': 'Name, email, and message are required'}), 400
+    with get_db() as conn:
+        conn.execute("INSERT INTO contact_messages (name, email, message) VALUES (?, ?, ?)", (name, email, msg))
+    return jsonify({'success': True, 'message': 'Message received'})
+
 @app.route('/api/teams', methods=['GET', 'POST'])
 def handle_teams():
     if request.method == 'GET':
@@ -124,8 +155,8 @@ def handle_teams():
     data = request.json
     with get_db() as conn:
         try:
-            conn.execute("INSERT INTO Team (teamName, country, headCoach) VALUES (?, ?, ?)",
-                         (data['teamName'], data['country'], data['headCoach']))
+            conn.execute("INSERT INTO Team (teamName, country, headCoach, managerName) VALUES (?, ?, ?, ?)",
+                         (data['teamName'], data['country'], data['headCoach'], data.get('managerName', '')))
             return jsonify({'success': True})
         except:
             return jsonify({'error': 'Failed to add team'}), 400
@@ -140,14 +171,25 @@ def edit_team(name):
             return jsonify({'success': True})
         elif request.method == 'PUT':
             data = request.json
-            conn.execute("UPDATE Team SET country=?, headCoach=? WHERE teamName=?", (data['country'], data['headCoach'], name))
+            conn.execute("UPDATE Team SET country=?, headCoach=?, managerName=? WHERE teamName=?", (data['country'], data['headCoach'], data.get('managerName', ''), name))
             return jsonify({'success': True})
 
 @app.route('/api/players', methods=['GET', 'POST'])
 def handle_players():
     if request.method == 'GET':
+        role = request.args.get('role')
+        search = request.args.get('search')
         with get_db() as conn:
-            players = [dict(r) for r in conn.execute("SELECT * FROM Players")]
+            query = "SELECT * FROM Players WHERE 1=1"
+            params = []
+            if role:
+                query += " AND LOWER(playerRole) = LOWER(?)"
+                params.append(role)
+            if search:
+                query += " AND (LOWER(playerName) LIKE LOWER(?) OR LOWER(teamName) LIKE LOWER(?))"
+                params.append(f"%{search}%")
+                params.append(f"%{search}%")
+            players = [dict(r) for r in conn.execute(query, params)]
             return jsonify(players)
             
     user = get_current_user()
@@ -156,8 +198,8 @@ def handle_players():
     with get_db() as conn:
         try:
             pid = data.get('playerID', secrets.token_hex(4))
-            conn.execute("INSERT INTO Players (playerID, playerName, playerDOB, playerNationality, playerRole, teamName) VALUES (?, ?, ?, ?, ?, ?)",
-                         (pid, data['playerName'], data['playerDOB'], data['playerNationality'], data['playerRole'], data['teamName']))
+            conn.execute("INSERT INTO Players (playerID, playerName, playerDOB, playerNationality, playerRole, teamName, playerPic) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                         (pid, data['playerName'], data['playerDOB'], data['playerNationality'], data['playerRole'], data['teamName'], data.get('playerPic', 'dummy.png')))
             return jsonify({'success': True})
         except:
             return jsonify({'error': 'Failed to add player'}), 400
@@ -177,15 +219,15 @@ def edit_player(pid):
             if not player: return jsonify({'error': 'Not found'}), 404
             
             if user['role'] == 'Admin':
-                conn.execute("UPDATE Players SET playerName=?, playerDOB=?, playerNationality=?, playerRole=?, teamName=? WHERE playerID=?",
+                conn.execute("UPDATE Players SET playerName=?, playerDOB=?, playerNationality=?, playerRole=?, teamName=?, playerPic=? WHERE playerID=?",
                              (data.get('playerName', player['playerName']), data.get('playerDOB', player['playerDOB']), 
                               data.get('playerNationality', player['playerNationality']), data.get('playerRole', player['playerRole']), 
-                              data.get('teamName', player['teamName']), pid))
+                              data.get('teamName', player['teamName']), data.get('playerPic', player.get('playerPic', 'dummy.png')), pid))
             elif user['role'] == 'TeamManager':
                 if user['managedTeam'] != player['teamName']: return jsonify({'error': 'Unauthorized'}), 403
-                conn.execute("UPDATE Players SET matchesPlayed=?, runsScored=?, wicketsTaken=? WHERE playerID=?",
+                conn.execute("UPDATE Players SET matchesPlayed=?, runsScored=?, wicketsTaken=?, playerName=?, playerDOB=?, playerNationality=?, playerRole=?, playerPic=? WHERE playerID=?",
                              (data.get('matchesPlayed', player['matchesPlayed']), data.get('runsScored', player['runsScored']), 
-                              data.get('wicketsTaken', player['wicketsTaken']), pid))
+                              data.get('wicketsTaken', player['wicketsTaken']), data.get('playerName', player['playerName']), data.get('playerDOB', player['playerDOB']), data.get('playerNationality', player['playerNationality']), data.get('playerRole', player['playerRole']), data.get('playerPic', player.get('playerPic', 'dummy.png')), pid))
             else:
                 return jsonify({'error': 'Unauthorized'}), 403
             return jsonify({'success': True})

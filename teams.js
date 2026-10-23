@@ -23,9 +23,11 @@ async function loadTeams() {
             <tr>
                 <td>${t.teamName}</td>
                 <td>${t.country}</td>
-                <td>${t.headCoach}</td>
-                <td class="admin-only" style="display: ${user.role === 'Admin' ? 'table-cell' : 'none'}">
-                    <button onclick="deleteTeam('${t.teamName}')" class="btn btn-danger" style="background: red; padding: 5px; border-radius: 5px; color: white; cursor: pointer;">Delete</button>
+                <td>${t.headCoach || ''}</td>
+                <td>${t.managerName || ''}</td>
+                <td>
+                    <button onclick="viewRoster('${t.teamName}')" style="background:var(--primary); color:white; padding:5px; border-radius:5px; border:none; cursor:pointer;">View Roster</button>
+                    ${user.role === 'Admin' ? `<button onclick="deleteTeam('${t.teamName}')" style="background:red; color:white; padding:5px; border-radius:5px; border:none; cursor:pointer;">Delete</button>` : ''}
                 </td>
             </tr>
         `).join('');
@@ -38,7 +40,8 @@ async function addTeam(e) {
     const payload = {
         teamName: document.getElementById('t-name').value,
         country: document.getElementById('t-country').value,
-        headCoach: document.getElementById('t-coach').value
+        headCoach: document.getElementById('t-coach').value,
+        managerName: document.getElementById('t-manager').value
     };
     const res = await fetch('/api/teams', {
         method: 'POST',
@@ -60,4 +63,22 @@ async function deleteTeam(name) {
     });
     if(res.ok) loadTeams();
     else alert('Failed to delete');
+}
+
+async function viewRoster(teamName) {
+    const user = getUser();
+    const res = await fetch('/api/players', { headers: { 'Authorization': 'Bearer ' + user.token } });
+    if(res.ok) {
+        const players = await res.json();
+        const roster = players.filter(p => p.teamName === teamName);
+        document.getElementById('roster-section').style.display = 'block';
+        document.getElementById('roster-team-name').textContent = teamName;
+        document.getElementById('roster-tbody').innerHTML = roster.map(p => `
+            <tr>
+                <td><img src="${p.playerPic || 'dummy.png'}" width="40" height="40" style="border-radius:50%; object-fit:cover;"></td>
+                <td>${p.playerName}</td>
+                <td>${p.playerRole}</td>
+            </tr>
+        `).join('');
+    }
 }

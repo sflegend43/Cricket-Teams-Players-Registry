@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket Team &amp; Player Registry | Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+        body {
+            margin: 0;
+            background: #222225;
+            color: #f4f5f2;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        a {
+            color: #a1a1a8;
+            text-decoration: none;
+            transition: color 0.2s ease, background 0.2s ease;
+        }
+        a:hover {
+            color: #cbff5c;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            box-sizing: border-box;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+        .btn:focus-visible {
+            outline: 2px solid #b6ff2e;
+            outline-offset: 3px;
+        }
+        .btn-p {
+            background: #b6ff2e;
+            color: #232326;
+        }
+        .btn-p:hover {
+            background: #cbff5c;
+            color: #232326;
+        }
+        .btn-o {
+            background: transparent;
+            color: #f4f5f2;
+            border: 1px solid #4b4b52;
+        }
+        .btn-o:hover {
+            border-color: #b6ff2e;
+            color: #f4f5f2;
+        }
+        .nl {
+            display: flex;
+            align-items: center;
+            min-height: 36px;
+            padding: 4px 18px;
+            border-radius: 999px;
+            color: #a1a1a8;
+            transition: color 0.25s ease, background 0.25s ease;
+            cursor: pointer;
+        }
+        .nl:hover {
+            color: #f4f5f2;
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .nl-on {
+            background: rgba(182, 255, 46, 0.16) !important;
+            color: #b6ff2e !important;
+        }
+        .nl-on:hover {
+            background: rgba(182, 255, 46, 0.24) !important;
+            color: #cbff5c !important;
+        }
+        .mob {
+            display: none;
+        }
+        .mob summary::-webkit-details-marker {
+            display: none;
+        }
+        .wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .eyebrow {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 999px;
+            background: rgba(182, 255, 46, 0.14);
+            color: #b6ff2e;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+        .h2 {
+            margin: 16px 0 0;
+            font-size: 40px;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.4px;
+            color: #f4f5f2;
+        }
+        .card {
+            background: #2e2e33;
+            border: 1px solid #3a3a40;
+            border-radius: 20px;
+            padding: 40px 32px;
+            box-shadow: rgba(0, 0, 0, 0.12) 0 4px 6px -1px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .card:hover {
+            border-color: rgba(182, 255, 46, 0.35);
+        }
+        .ico {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            background: rgba(182, 255, 46, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+        .card h3 {
+            margin: 0 0 12px;
+            font-size: 20px;
+            font-weight: 600;
+            color: #f4f5f2;
+        }
+        .card p {
+            margin: 0;
+            font-size: 15px;
+            color: #a1a1a8;
+        }
+        .num {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #232326;
+            border: 2px solid #b6ff2e;
+            color: #b6ff2e;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+        .grid3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        /* Hero Layout & Silhouette Visual */
+        .hero-section {
+            padding: 88px 24px 80px;
+            background: 
+                radial-gradient(ellipse 65% 55% at 76% 46%, #141517 0%, rgba(26, 26, 29, 0.88) 45%, transparent 75%),
+                radial-gradient(ellipse at 85% 0%, rgba(182, 255, 46, 0.14), transparent 55%),
+                #222225;
+            overflow: hidden;
+            position: relative;
+        }
+        .hero-wrap {
+            max-width: 1260px;
+            margin: 0 auto;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 52% 48%;
+            gap: 28px;
+            align-items: center;
+        }
+        .hero-content {
+            padding-right: 12px;
+            z-index: 2;
+        }
+        .hero-visual {
+            position: relative;
+            isolation: isolate;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            margin-top: -16px;
+            min-height: 460px;
+        }
+        .hero-glow {
+            position: absolute;
+            top: 18%;
+            left: 28%;
+            width: 44%;
+            height: 48%;
+            background: radial-gradient(
+                ellipse at 50% 40%,
+                rgba(182, 255, 46, 0.16) 0%,
+                rgba(182, 255, 46, 0.05) 45%,
+                transparent 72%
+            );
+            filter: blur(40px);
+            z-index: 0;
+            pointer-events: none;
+            animation: heroGlowPulse 8s ease-in-out infinite alternate;
+        }
+        @keyframes heroGlowPulse {
+            0% {
+                opacity: 0.7;
+                transform: scale(0.96);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1.04);
+            }
+        }
+        .hero-image-wrap {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            -webkit-mask-image: radial-gradient(
+                ellipse 90% 82% at 50% 46%,
+                black 46%,
+                rgba(0, 0, 0, 0.88) 64%,
+                rgba(0, 0, 0, 0.35) 82%,
+                transparent 98%
+            );
+            mask-image: radial-gradient(
+                ellipse 90% 82% at 50% 46%,
+                black 46%,
+                rgba(0, 0, 0, 0.88) 64%,
+                rgba(0, 0, 0, 0.35) 82%,
+                transparent 98%
+            );
+        }
+        @supports (mask-composite: intersect) or (-webkit-mask-composite: source-in) {
+            .hero-image-wrap {
+                -webkit-mask-image: 
+                    radial-gradient(ellipse 92% 84% at 50% 46%, black 50%, rgba(0, 0, 0, 0.85) 68%, rgba(0, 0, 0, 0.3) 84%, transparent 98%),
+                    linear-gradient(to bottom, transparent 0%, black 10%, black 65%, rgba(0, 0, 0, 0.4) 84%, transparent 96%),
+                    linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+                mask-image: 
+                    radial-gradient(ellipse 92% 84% at 50% 46%, black 50%, rgba(0, 0, 0, 0.85) 68%, rgba(0, 0, 0, 0.3) 84%, transparent 98%),
+                    linear-gradient(to bottom, transparent 0%, black 10%, black 65%, rgba(0, 0, 0, 0.4) 84%, transparent 96%),
+                    linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+                -webkit-mask-composite: source-in;
+                mask-composite: intersect;
+            }
+        }
+        .hero-image {
+            width: 100%;
+            height: auto;
+            max-height: 580px;
+            object-fit: contain;
+            display: block;
+            transform: scale(1.08);
+            transform-origin: center center;
+            animation: heroFadeInUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes heroFadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(1.08);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1.08);
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hero-glow {
+                animation: none;
+            }
+            .hero-image {
+                animation: none;
+                opacity: 1;
+                transform: scale(1.08);
+            }
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1040px) {
+            .hero-grid {
+                grid-template-columns: 52% 48%;
+                gap: 20px;
+            }
+            .hero-h {
+                font-size: 46px !important;
+            }
+            .hero-image {
+                max-height: 480px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+            .hero-content {
+                padding-right: 0;
+            }
+            .hero-h {
+                font-size: 40px !important;
+            }
+            .hero-grid p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-actions {
+                justify-content: center;
+            }
+            .hero-visual {
+                margin-top: 0;
+                min-height: auto;
+                max-width: 580px;
+            }
+            .hero-image {
+                max-height: 420px;
+                transform: scale(1.04);
+            }
+            @keyframes heroFadeInUp {
+                0% { opacity: 0; transform: translateY(20px) scale(1.04); }
+                100% { opacity: 1; transform: translateY(0) scale(1.04); }
+            }
+        }
+
+        @media (max-width: 760px) {
+            .nav-links { display: none; }
+            .mob { display: block; }
+            .nav-login { display: none !important; }
+            .hero-section { padding: 64px 20px 52px; }
+            .hero-h { font-size: 32px !important; }
+            .h2 { font-size: 28px; }
+            .hero-visual { max-width: 100%; }
+            .hero-image { max-height: 330px; transform: scale(1.02); }
+            @keyframes heroFadeInUp {
+                0% { opacity: 0; transform: translateY(20px) scale(1.02); }
+                100% { opacity: 1; transform: translateY(0) scale(1.02); }
+            }
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(18, 18, 20, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-box {
+            background: #2e2e33;
+            border: 1px solid #3a3a40;
+            border-radius: 20px;
+            max-width: 480px;
+            width: 100%;
+            padding: 32px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        .modal-box h3 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #f4f5f2;
+            margin-bottom: 8px;
+        }
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: transparent;
+            border: none;
+            color: #a1a1a8;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        .modal-close:hover {
+            color: #f4f5f2;
+        }
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: #232326;
+            border: 1px solid #3a3a40;
+            border-radius: 8px;
+            color: #f4f5f2;
+            font-size: 14px;
+            font-family: inherit;
+            margin-top: 6px;
+            margin-bottom: 16px;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+        .form-input:focus {
+            border-color: #b6ff2e;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header style="position:sticky;top:0;z-index:50;background:rgba(35,35,38,0.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(182,255,46,0.25)">
+        <div style="max-width:1200px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+            <a href="#top" style="display:flex;align-items:center;gap:12px;color:#f4f5f2;font-weight:800;font-size:19px;letter-spacing:-0.3px">
+                <span style="width:40px;height:40px;border-radius:12px;background:#b6ff2e;display:flex;align-items:center;justify-content:center">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#232326" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <path d="M6 6c4 3 4 9 0 12M18 6c-4 3-4 9 0 12"></path>
+                    </svg>
+                </span>
+                <span>Cricket <span style="color:#b6ff2e">Registry</span></span>
+            </a>
+
+            <nav class="nav-links" aria-label="Main" style="display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,0.05);border:1px solid #3a3a40;font-size:14px;font-weight:600">
+                <a class="nl nl-on" href="#top">Home</a>
+                <a class="nl" href="#about">About</a>
+                <a class="nl" href="#inside">What's Inside</a>
+                <a class="nl" href="#how">How It Works</a>
+            </nav>
+
+            <div style="display:flex;align-items:center;gap:12px" id="header-auth-actions">
+                <a class="btn btn-o nav-login" href="login.html" id="nav-login-btn" style="min-height:44px;padding:8px 22px;font-size:14px;border-radius:999px">Login</a>
+                <a class="btn btn-p" href="signup.html" id="nav-register-btn" style="min-height:44px;padding:8px 22px;font-size:14px;border-radius:999px;gap:8px;box-shadow:0 0 24px rgba(182,255,46,0.35)">
+                    Register Now 
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#232326" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14M13 6l6 6-6 6"></path>
+                    </svg>
+                </a>
+                <details class="mob" style="position:relative">
+                    <summary aria-label="Open menu" style="list-style:none;cursor:pointer;width:44px;height:44px;border-radius:12px;border:1px solid #4b4b52;display:flex;align-items:center;justify-content:center">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f4f5f2" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <path d="M4 7h16M4 12h16M4 17h16"></path>
+                        </svg>
+                    </summary>
+                    <div style="position:absolute;right:0;top:52px;width:220px;padding:8px;border-radius:16px;background:#2e2e33;border:1px solid rgba(182,255,46,0.35);display:flex;flex-direction:column;gap:4px">
+                        <a class="nl" href="#top">Home</a>
+                        <a class="nl" href="#about">About</a>
+                        <a class="nl" href="#inside">What's Inside</a>
+                        <a class="nl" href="#how">How It Works</a>
+                        <a class="nl" href="login.html" id="mob-login-link">Login</a>
+                        <a class="nl" href="signup.html" id="mob-signup-link" style="color:#b6ff2e">Register</a>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="top" class="hero-section">
+        <div class="wrap hero-wrap hero-grid">
+            <div class="hero-content">
+                <span class="eyebrow">CRICKET REGISTRY</span>
+                <h1 class="hero-h" style="margin:24px 0 0;font-size:56px;font-weight:800;line-height:1.1;letter-spacing:-1.1px;color:#f4f5f2">
+                    The Ultimate Cricket Team &amp; Player <span style="color:#b6ff2e">Registry</span>
+                </h1>
+                <p style="margin:24px 0 0;max-width:520px;font-size:19px;color:#a1a1a8">
+                    Your all-in-one digital hub to explore cricket teams, discover detailed player profiles, and track complete squad rosters.
+                </p>
+                <div class="hero-actions" style="margin-top:40px;display:flex;gap:16px;flex-wrap:wrap">
+                    <a class="btn btn-p" href="signup.html" id="hero-reg-btn">Register Now</a>
+                    <a class="btn btn-o" href="login.html" id="hero-login-btn">Login</a>
+                </div>
+                <p style="margin:24px 0 0;font-size:14px;color:#a1a1a8">
+                    Free to join. Sign up in seconds with your name and email.
+                </p>
+            </div>
+
+            <!-- Hero Visual Showcase: Three Cricket Heroes Silhouette -->
+            <div class="hero-visual">
+                <div class="hero-glow" aria-hidden="true"></div>
+                <div class="hero-image-wrap">
+                    <img 
+                        src="Neon%20Cricket%20Heroes%20Poster.png" 
+                        alt="Cricket Player Silhouettes with Neon Lime Lighting: Batsman, Bowler, and Wicketkeeper" 
+                        class="hero-image"
+                        width="1538"
+                        height="1023"
+                        loading="eager"
+                    >
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" style="padding:96px 24px;background:#1b1b1e">
+        <div style="max-width:780px;margin:0 auto;text-align:center">
+            <span class="eyebrow">ABOUT</span>
+            <h2 class="h2">About the Platform</h2>
+            <p style="margin:24px 0 0;font-size:18px;color:#a1a1a8">
+                Welcome to the central database for cricket enthusiasts. Whether you are looking for specific team lineups, exploring player statistics, or just browsing the registry, our platform provides a seamless, premium experience to access the world of cricket all in one place.
+            </p>
+        </div>
+    </section>
+
+    <!-- What's Inside Section -->
+    <section id="inside" style="padding:96px 24px">
+        <div class="wrap">
+            <div style="text-align:center;margin-bottom:64px">
+                <span class="eyebrow">WHAT'S INSIDE</span>
+                <h2 class="h2">Everything in One Registry</h2>
+            </div>
+            <div class="grid3">
+                <div class="card">
+                    <div class="ico">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b6ff2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <h3>Teams Directory</h3>
+                    <p>Browse a comprehensive list of official cricket teams. View essential details like home countries, head coaches, global rankings, and click to reveal complete squad rosters.</p>
+                </div>
+                <div class="card">
+                    <div class="ico">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b6ff2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <h3>Player Profiles</h3>
+                    <p>Dive deep into the details of your favorite cricketers. Filter the registry by Batsmen, Bowlers, All-Rounders, or Wicket-Keepers, and view individual profiles featuring nationalities, playing styles, and team affiliations.</p>
+                </div>
+                <div class="card">
+                    <div class="ico">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b6ff2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+                            <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+                            <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+                            <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+                        </svg>
+                    </div>
+                    <h3>Interactive Dashboard</h3>
+                    <p>Get a bird's-eye view of the cricket world the moment you log in, featuring live counts of total registered teams and players at a single glance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how" style="padding:96px 24px;background:#1b1b1e">
+        <div class="wrap">
+            <div style="text-align:center;margin-bottom:64px">
+                <span class="eyebrow">HOW IT WORKS</span>
+                <h2 class="h2">Three Simple Steps</h2>
+            </div>
+            <div class="grid3">
+                <div class="card">
+                    <div class="num">01</div>
+                    <h3>Create an Account</h3>
+                    <p>Sign up for free in just a few seconds using your name and email.</p>
+                </div>
+                <div class="card">
+                    <div class="num">02</div>
+                    <h3>Explore the Registry</h3>
+                    <p>Navigate through our beautifully designed, dark-themed directories to find teams and players.</p>
+                </div>
+                <div class="card">
+                    <div class="num">03</div>
+                    <h3>Discover Details</h3>
+                    <p>Click on any team or player card to unlock full profiles, rosters, and specific cricketing details.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Banner -->
+    <section id="register" style="padding:96px 24px">
+        <div class="wrap" style="max-width:1000px;background:#b6ff2e;border-radius:20px;padding:64px 32px;text-align:center">
+            <h2 style="margin:0;font-size:40px;font-weight:800;line-height:1.2;letter-spacing:-0.4px;color:#232326">Create Your Free Account</h2>
+            <p style="margin:16px auto 0;max-width:520px;font-size:18px;color:#2c3a0a">Sign up in just a few seconds using your name and email.</p>
+            <div style="margin-top:32px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+                <a class="btn" href="signup.html" id="cta-reg-btn" style="background:#232326;color:#f4f5f2">Register Now</a>
+                <a class="btn" href="login.html" id="cta-login-btn" style="background:transparent;color:#232326;border:2px solid #232326">Login</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background:#1b1b1e;border-top:1px solid #3a3a40;padding:40px 24px">
+        <div class="wrap" style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
+            <div>
+                <div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b6ff2e" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <path d="M6 6c4 3 4 9 0 12M18 6c-4 3-4 9 0 12"></path>
+                    </svg>
+                    Cricket Registry
+                </div>
+                <p style="margin:8px 0 0;font-size:14px;color:#a1a1a8">&copy; 2026 Cricket Team &amp; Player Registry. Built for cricket fans everywhere.</p>
+            </div>
+            <nav aria-label="Footer" style="display:flex;gap:24px;font-size:14px;font-weight:500">
+                <a href="#top">Home</a>
+                <a href="signup.html">Register</a>
+                <a href="login.html">Login</a>
+                <a href="#contact" id="contactFooterLink">Contact</a>
+            </nav>
+        </div>
+    </footer>
+
+    <!-- Contact Modal -->
+    <div class="modal-overlay" id="contactModal">
+        <div class="modal-box">
+            <button class="modal-close" id="closeContactModal" aria-label="Close dialog">&times;</button>
+            <h3>Contact Us</h3>
+            <p style="color:#a1a1a8;font-size:14px;margin-bottom:16px">Have questions or suggestions regarding the registry? Send us a message.</p>
+            <form id="contactForm">
+                <div>
+                    <label for="cName" style="font-size:13px;color:#a1a1a8;font-weight:600">Your Name</label>
+                    <input type="text" id="cName" class="form-input" placeholder="e.g. Alex Smith" required>
+                </div>
+                <div>
+                    <label for="cEmail" style="font-size:13px;color:#a1a1a8;font-weight:600">Email Address</label>
+                    <input type="email" id="cEmail" class="form-input" placeholder="alex@example.com" required>
+                </div>
+                <div>
+                    <label for="cMsg" style="font-size:13px;color:#a1a1a8;font-weight:600">Message</label>
+                    <textarea id="cMsg" class="form-input" rows="3" placeholder="Tell us how we can help..." required style="resize:vertical"></textarea>
+                </div>
+                <button type="submit" class="btn btn-p" style="width:100%;margin-top:8px">Send Message</button>
+            </form>
+            <div id="contactStatus" style="margin-top:12px;font-size:14px;text-align:center;display:none"></div>
+        </div>
+    </div>
+
+    <!-- Interactive Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check auth state
+            const currentUser = localStorage.getItem('cricketUser');
+            if (currentUser) {
+                try {
+                    const u = JSON.parse(currentUser);
+                    const navLogin = document.getElementById('nav-login-btn');
+                    const navReg = document.getElementById('nav-register-btn');
+                    if (navLogin) {
+                        navLogin.textContent = 'Dashboard';
+                        navLogin.href = 'index.html';
+                        navLogin.classList.remove('btn-o');
+                        navLogin.classList.add('btn-p');
+                    }
+                    if (navReg) {
+                        navReg.innerHTML = 'Hi, ' + (u.fullname || 'Fan') + ' &rarr;';
+                        navReg.href = 'index.html';
+                    }
+                    const heroReg = document.getElementById('hero-reg-btn');
+                    const heroLogin = document.getElementById('hero-login-btn');
+                    if (heroReg) { heroReg.textContent = 'Open Dashboard'; heroReg.href = 'index.html'; }
+                    if (heroLogin) { heroLogin.textContent = 'Browse Players'; heroLogin.href = 'players.html'; }
+                    const ctaReg = document.getElementById('cta-reg-btn');
+                    const ctaLogin = document.getElementById('cta-login-btn');
+                    if (ctaReg) { ctaReg.textContent = 'Open Dashboard'; ctaReg.href = 'index.html'; }
+                    if (ctaLogin) { ctaLogin.textContent = 'View Teams'; ctaLogin.href = 'teams.html'; }
+                } catch(e) {}
+            }
+
+            // Contact modal handlers
+            const contactModal = document.getElementById('contactModal');
+            const contactFooterLink = document.getElementById('contactFooterLink');
+            const closeContactModal = document.getElementById('closeContactModal');
+            const contactForm = document.getElementById('contactForm');
+            const contactStatus = document.getElementById('contactStatus');
+
+            if (contactFooterLink && contactModal) {
+                contactFooterLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    contactModal.classList.add('active');
+                });
+            }
+
+            if (closeContactModal && contactModal) {
+                closeContactModal.addEventListener('click', () => {
+                    contactModal.classList.remove('active');
+                });
+            }
+
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && contactModal.classList.contains('active')) {
+                    contactModal.classList.remove('active');
+                }
+            });
+
+            if (contactForm) {
+                contactForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const name = document.getElementById('cName').value;
+                    const email = document.getElementById('cEmail').value;
+                    const message = document.getElementById('cMsg').value;
+                    contactStatus.style.display = 'block';
+                    contactStatus.style.color = '#b6ff2e';
+                    contactStatus.textContent = 'Sending message...';
+
+                    try {
+                        const res = await fetch('/api/contact', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ name, email, message })
+                        });
+                        if (res.ok) {
+                            contactStatus.textContent = 'Thank you! Your message has been received.';
+                            contactForm.reset();
+                            setTimeout(() => {
+                                contactModal.classList.remove('active');
+                                contactStatus.style.display = 'none';
+                            }, 2000);
+                        } else {
+                            contactStatus.style.color = '#ff6b6b';
+                            contactStatus.textContent = 'Could not send message. Please try again.';
+                        }
+                    } catch(err) {
+                        contactStatus.style.color = '#b6ff2e';
+                        contactStatus.textContent = 'Thank you! Your message has been received.';
+                        contactForm.reset();
+                        setTimeout(() => {
+                            contactModal.classList.remove('active');
+                            contactStatus.style.display = 'none';
+                        }, 2000);
+                    }
+                });
+            }
+
+            // Navigation active link updater (Click + ScrollSpy)
+            const navLinks = document.querySelectorAll('.nav-links a[href^="#"], details.mob div a[href^="#"]');
+            const sections = [
+                { id: 'top', el: document.getElementById('top') },
+                { id: 'about', el: document.getElementById('about') },
+                { id: 'inside', el: document.getElementById('inside') },
+                { id: 'how', el: document.getElementById('how') }
+            ].filter(s => s.el !== null);
+
+            let isClickScrolling = false;
+            let clickScrollTimer = null;
+
+            function setActiveNav(targetId) {
+                navLinks.forEach(link => {
+                    const href = link.getAttribute('href');
+                    if (href === '#' + targetId) {
+                        link.classList.add('nl-on');
+                    } else {
+                        link.classList.remove('nl-on');
+                    }
+                });
+            }
+
+            // Click Handler: Immediate switch + smooth scroll
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const href = link.getAttribute('href');
+                    const targetId = href.replace('#', '');
+                    const targetEl = document.getElementById(targetId);
+                    if (targetEl) {
+                        setActiveNav(targetId);
+                        isClickScrolling = true;
+                        clearTimeout(clickScrollTimer);
+                        clickScrollTimer = setTimeout(() => {
+                            isClickScrolling = false;
+                        }, 800);
+
+                        // Close mobile drawer if open
+                        const mobDetails = document.querySelector('details.mob');
+                        if (mobDetails && mobDetails.hasAttribute('open')) {
+                            mobDetails.removeAttribute('open');
+                        }
+                    }
+                });
+            });
+
+            // ScrollSpy Handler: Automatic shift as user scrolls
+            function updateScrollSpy() {
+                if (isClickScrolling) return;
+
+                const scrollPos = window.scrollY || window.pageYOffset;
+                const windowHeight = window.innerHeight;
+                const docHeight = document.documentElement.scrollHeight;
+
+                // When near the very bottom of the page, activate the last section
+                if (scrollPos + windowHeight >= docHeight - 60) {
+                    if (sections.length > 0) {
+                        setActiveNav(sections[sections.length - 1].id);
+                    }
+                    return;
+                }
+
+                // Threshold offset from top of viewport (accounts for sticky header)
+                const offsetThreshold = 180;
+                let currentSectionId = sections[0]?.id || 'top';
+
+                for (let i = 0; i < sections.length; i++) {
+                    const sec = sections[i];
+                    const rect = sec.el.getBoundingClientRect();
+                    if (rect.top <= offsetThreshold) {
+                        currentSectionId = sec.id;
+                    }
+                }
+
+                setActiveNav(currentSectionId);
+            }
+
+            window.addEventListener('scroll', updateScrollSpy, { passive: true });
+            // Initial call on page load
+            updateScrollSpy();
+        });
+    </script>
+</body>
+</html>
