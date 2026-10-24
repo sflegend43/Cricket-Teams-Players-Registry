@@ -54,6 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!res.ok) { showError(res.status === 401 ? 'Incorrect email or password.' : (data.error || 'Login failed.')); return; }
                 data.user.token = data.token;
                 localStorage.setItem('cricketUser', JSON.stringify(data.user));
+                localStorage.setItem('cricketToken', data.token);
                 window.location.href = 'index.html';
             });
         });

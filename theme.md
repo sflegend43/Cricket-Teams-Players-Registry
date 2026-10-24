@@ -8,7 +8,7 @@ This document defines the complete visual design system and theme extracted from
 
 * **Theme Concept:** Modern dark sports registry with high-contrast electric lime accents.
 * **Mood:** Sleek, high-performance, focused, and professional.
-* **Canvas Colors:** Deep charcoal (`#232326`) and carbon (`#1b1b1e`).
+* **Canvas Colors:** Deep carbon black (`#0b0f0d`) and deep alternate (`#121614`).
 * **Accent Color:** Electric Lime (`#b6ff2e`), paired with soft lime tints (`rgba(182, 255, 46, 0.14)`) and glowing focus states.
 * **Text Contrast:** Crisp off-white (`#f4f5f2`) for headings and cool grey (`#a1a1a8`) for secondary content.
 
@@ -18,20 +18,20 @@ This document defines the complete visual design system and theme extracted from
 
 | Token Name | Hex / RGBA Value | Usage |
 | :--- | :--- | :--- |
-| **Canvas Background** | `#232326` | Main page background and primary container fill |
-| **Section Alternate** | `#1b1b1e` | Alternate sections (About, How It Works, Footer) |
-| **Card / Surface** | `#2e2e33` | Elevated cards, modal dialogs, and drawer menus |
-| **Sub-Surface / Row** | `#232326` | Nested item rows, input fields, inner containers |
+| **Canvas Background** | `#0b0f0d` | Main page background across all registry pages |
+| **Section Alternate** | `#121614` | Alternate sections (About, How It Works, Footer) |
+| **Card / Surface** | `#161c18` | Elevated cards, modal dialogs, and menu panels |
+| **Sub-Surface / Row** | `#141a17` | Nested item rows, input fields, inner containers |
 | **Primary Accent** | `#b6ff2e` | Primary CTAs, active pills, logo accent, key highlights |
 | **Accent Hover** | `#cbff5c` | Hover state for buttons and links |
 | **Accent Tint (Soft)** | `rgba(182, 255, 46, 0.14)` | Eyebrow pills, icon badges, secondary chip fills |
 | **Accent Border** | `rgba(182, 255, 46, 0.25)` | Header bottom border, focused inputs, card hover borders |
 | **Accent Glow** | `0 0 24px rgba(182, 255, 46, 0.35)` | Glowing shadow for primary CTAs |
-| **Border Default** | `#3a3a40` | Standard card and container borders |
-| **Border Subtle** | `#4b4b52` | Pill borders, divider lines, outline button borders |
+| **Border Default** | `#232b26` | Standard card, container, and divider borders |
+| **Border Subtle** | `#36423b` | Pill borders, active outlines, strong lines |
 | **Text Primary** | `#f4f5f2` | Headings, active labels, primary button text (on dark) |
 | **Text Muted** | `#a1a1a8` | Paragraphs, descriptions, inactive nav links, timestamps |
-| **Text On Accent** | `#232326` | Text inside `#b6ff2e` buttons and highlighted chips |
+| **Text On Accent** | `#0b0f0d` | Text inside `#b6ff2e` buttons and highlighted chips |
 | **Text On Accent Dark**| `#2c3a0a` | Subtitle text on the full lime CTA card |
 
 ---
@@ -65,10 +65,10 @@ Add this to `style.css` or the `:root` pseudo-class:
 ```css
 :root {
     /* Colors */
-    --cr-bg-canvas: #232326;
-    --cr-bg-alt: #1b1b1e;
-    --cr-bg-surface: #2e2e33;
-    --cr-bg-row: #232326;
+    --cr-bg-canvas: #0b0f0d;
+    --cr-bg-alt: #121614;
+    --cr-bg-surface: #161c18;
+    --cr-bg-row: #141a17;
     
     --cr-accent: #b6ff2e;
     --cr-accent-hover: #cbff5c;
@@ -76,13 +76,13 @@ Add this to `style.css` or the `:root` pseudo-class:
     --cr-accent-tint-strong: rgba(182, 255, 46, 0.25);
     --cr-accent-glow: 0 0 24px rgba(182, 255, 46, 0.35);
     
-    --cr-border: #3a3a40;
-    --cr-border-subtle: #4b4b52;
+    --cr-border: #232b26;
+    --cr-border-subtle: #36423b;
     --cr-border-highlight: rgba(182, 255, 46, 0.25);
     
     --cr-text-primary: #f4f5f2;
     --cr-text-muted: #a1a1a8;
-    --cr-text-dark: #232326;
+    --cr-text-dark: #0b0f0d;
     
     /* Radii */
     --cr-radius-sm: 8px;
@@ -123,18 +123,18 @@ Add this to `style.css` or the `:root` pseudo-class:
 /* Primary Button (Electric Lime) */
 .btn-p {
     background: #b6ff2e;
-    color: #232326;
+    color: #0b0f0d;
 }
 .btn-p:hover {
     background: #cbff5c;
-    color: #232326;
+    color: #0b0f0d;
 }
 
 /* Outline Button */
 .btn-o {
     background: transparent;
     color: #f4f5f2;
-    border: 1px solid #4b4b52;
+    border: 1px solid #36423b;
 }
 .btn-o:hover {
     border-color: #b6ff2e;
@@ -151,7 +151,7 @@ Add this to `style.css` or the `:root` pseudo-class:
     padding: 4px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.05);
-    border: 1px solid #3a3a40;
+    border: 1px solid #232b26;
     font-size: 14px;
     font-weight: 600;
 }
@@ -192,8 +192,8 @@ Add this to `style.css` or the `:root` pseudo-class:
 
 ```css
 .card {
-    background: #2e2e33;
-    border: 1px solid #3a3a40;
+    background: #161c18;
+    border: 1px solid #232b26;
     border-radius: 20px;
     padding: 40px 32px;
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.12);
@@ -227,7 +227,7 @@ Add this to `style.css` or the `:root` pseudo-class:
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    background: #232326;
+    background: #141a17;
     border: 2px solid #b6ff2e;
     color: #b6ff2e;
     font-weight: 700;
@@ -244,7 +244,7 @@ Add this to `style.css` or the `:root` pseudo-class:
 .chip {
     padding: 6px 14px;
     border-radius: 999px;
-    border: 1px solid #4b4b52;
+    border: 1px solid #36423b;
     color: #a1a1a8;
     font-size: 13px;
     font-weight: 600;
@@ -259,12 +259,12 @@ Add this to `style.css` or the `:root` pseudo-class:
 .chip-on {
     background: #b6ff2e;
     border-color: #b6ff2e;
-    color: #232326;
+    color: #0b0f0d;
 }
 .chip-on:hover {
     background: #cbff5c;
     border-color: #cbff5c;
-    color: #232326;
+    color: #0b0f0d;
 }
 ```
 
@@ -277,8 +277,8 @@ Add this to `style.css` or the `:root` pseudo-class:
     gap: 16px;
     padding: 14px 16px;
     border-radius: 12px;
-    background: #232326;
-    border: 1px solid #3a3a40;
+    background: #141a17;
+    border: 1px solid #232b26;
     transition: border-color 0.2s ease;
 }
 .row:hover {
@@ -289,7 +289,7 @@ Add this to `style.css` or the `:root` pseudo-class:
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: #3a3a40;
+    background: #232b26;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -317,8 +317,8 @@ Add this to `style.css` or the `:root` pseudo-class:
 .form-control, .form-input {
     width: 100%;
     padding: 12px 16px;
-    background: #232326;
-    border: 1px solid #3a3a40;
+    background: #141a17;
+    border: 1px solid #232b26;
     border-radius: 8px;
     color: #f4f5f2;
     font-size: 14px;
@@ -339,9 +339,9 @@ Add this to `style.css` or the `:root` pseudo-class:
 .hero-section {
     padding: 88px 24px 80px;
     background: 
-        radial-gradient(ellipse 65% 55% at 76% 46%, #141517 0%, rgba(26, 26, 29, 0.88) 45%, transparent 75%),
+        radial-gradient(ellipse 65% 55% at 76% 46%, #0d1210 0%, rgba(11, 15, 13, 0.88) 45%, transparent 75%),
         radial-gradient(ellipse at 85% 0%, rgba(182, 255, 46, 0.14), transparent 55%),
-        #222225;
+        #0b0f0d;
     overflow: hidden;
     position: relative;
 }
@@ -459,14 +459,20 @@ Add this to `style.css` or the `:root` pseudo-class:
 When updating `index.html`, `players.html`, `teams.html`, `login.html`, and `signup.html`:
 
 1. **Replace Body Background & Text:**
-   * Set `body { background: #232326; color: #f4f5f2; font-family: 'Inter', sans-serif; }`.
+   * Set `body { background: #0b0f0d; color: #f4f5f2; font-family: 'Inter', sans-serif; }`.
 2. **Update the Navbar:**
-   * Use a sticky header with `backdrop-filter: blur(14px); background: rgba(35, 35, 38, 0.82); border-bottom: 1px solid rgba(182, 255, 46, 0.25);`.
-   * Apply `.nav-links`, `.nl`, and `.nl-on` to the navigation bar.
+   * Use a sticky capsule header with `backdrop-filter: blur(14px); background: rgba(14, 19, 16, 0.85); border: 1px solid rgba(182, 255, 46, 0.38);`.
+   * Apply `.cr-links`, `.cr-link`, and `.cr-link-on` to the navigation bar.
 3. **Update Cards & Tables:**
-   * Replace white cards with `background: #2e2e33; border: 1px solid #3a3a40; border-radius: 20px;`.
+   * Replace white cards with `background: #161c18; border: 1px solid #232b26; border-radius: 20px;`.
    * Replace table rows with hover borders matching `rgba(182, 255, 46, 0.35)`.
 4. **Update Buttons:**
-   * Replace default blue or gradient buttons with `.btn-p` (lime fill with `#232326` dark text) or `.btn-o` (transparent with subtle border).
+   * Replace default blue or gradient buttons with `.btn-p` (lime fill with `#0b0f0d` dark text) or `.btn-o` (transparent with subtle border).
 5. **Update Badges & Counters:**
    * Use `.eyebrow` pills or `.player-badge` with `rgba(182, 255, 46, 0.16)` background and `#b6ff2e` text.
+6. **Dashboard Sports Analytics Interface (`index.html`):**
+   * **Color Palette:** Background `#0B0F0D`, Cards/Panels `#141B17`, Elevated `#19221D`, Accent `#B7FF2A`, Border `#26332B`, Primary Text `#F4F7F2`, Secondary Text `#98A49C`.
+   * **KPI Stats Grid (`.stats`):** 4 responsive KPI cards (**Total Players**, **Registered Teams**, **Active Squads**, **Series Tracked**) with lime tabular numbers, outline icons, and status badges.
+   * **Signature Numbers Panel (`.numbers`):** Two-column card featuring abstract cricket pitch lines, speed streaks & cricket ball seam artwork on the left, paired with a dynamic SVG breakdown bar chart and tabular legend on the right.
+   * **Interactive KPI Cards:** Cards feature hover elevation and direct navigation/modal actions (Total Players &rarr; `players.html`, Registered Teams &rarr; `teams.html`, Active Squads &rarr; `#squadsModal`, Series Tracked &rarr; `#seriesModal`).
+   * **Clean Focused Layout:** Quick Access, Recently Added, and Activity sections omitted to keep the dashboard focused on primary KPIs and signature analytics without unnecessary noise.

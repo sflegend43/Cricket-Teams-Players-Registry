@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket Registry | Team Roster</title>
+    <meta name="description" content="View official cricket team squad roster, player profiles and statistics.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="app.css">
+    <link rel="stylesheet" href="navbar.css">
+    <script>if (!localStorage.getItem('cricketUser')) window.location.href = 'landing.html';</script>
+</head>
+<body>
+    <div id="app-header" data-variant="app"></div>
+    <div id="flash-container" role="status" aria-live="polite"></div>
+
+    <main class="page roster-page">
+        <!-- Roster Top Bar (Back button & Squad Actions) -->
+        <div class="roster-topbar">
+            <a href="teams.html" class="btn-back-teams" id="back-to-teams">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                <span>Back to Teams Directory</span>
+            </a>
+            <div class="roster-topbar-actions">
+                <button type="button" class="btn btn-o btn-sm" id="btn-export-csv" title="Export current squad roster as CSV">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                    <span>Export CSV</span>
+                </button>
+                <button type="button" class="btn btn-p btn-sm admin-only" id="btn-roster-add-player" hidden>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                    <span>Add Player</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Team Header Card -->
+        <header class="roster-team-header" id="team-header-card">
+            <div class="team-header-main">
+                <div class="team-crest-badge" id="roster-team-crest">
+                    <span class="team-crest-placeholder">🏏</span>
+                </div>
+                <div class="team-header-details">
+                    <div class="team-header-tags">
+                        <span class="tag-pill" id="roster-team-type">National Team</span>
+                        <div class="team-header-ctry" id="roster-team-ctry-box">
+                            <span id="roster-flag-wrap"></span>
+                            <span id="roster-team-country">...</span>
+                        </div>
+                    </div>
+                    <h1 class="team-header-name" id="roster-team-title">Loading Team...</h1>
+                    <div class="team-header-meta">
+                        <div class="meta-pill">
+                            <span class="lbl">HEAD COACH</span>
+                            <b id="roster-head-coach">...</b>
+                        </div>
+                        <div class="meta-pill" id="roster-manager-pill">
+                            <span class="lbl">MANAGER</span>
+                            <b id="roster-manager-name">...</b>
+                        </div>
+                        <div class="meta-pill count-pill">
+                            <span class="lbl">SQUAD SIZE</span>
+                            <b id="roster-squad-size">0 Players</b>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Roster Two-Column Panel -->
+        <section class="roster-panel" aria-label="Team Roster Panel">
+            <div class="roster-panel-head">
+                <div>
+                    <h2 class="roster-panel-title">Team <span class="text-lime">Roster</span></h2>
+                    <p class="roster-panel-sub">Select any squad player from the table to view their full details.</p>
+                </div>
+                <div class="roster-count-indicator">
+                    <span id="roster-matching-count">0</span> matching
+                </div>
+            </div>
+
+            <div class="roster-layout">
+                <!-- Left Column: Featured Player Card -->
+                <aside class="featured-player-col" aria-label="Featured Player Details">
+                    <div class="featured-player-card" id="featured-card">
+                        <div class="featured-portrait-box">
+                            <img id="feat-portrait" src="dummy.png" alt="Player Portrait" loading="lazy">
+                            <span class="role-badge role-all" id="feat-role-badge">Batsman</span>
+                        </div>
+                        <div class="featured-info-box">
+                            <h3 class="feat-name" id="feat-name">Select a Player</h3>
+                            <div class="feat-team-ctry" id="feat-team-ctry">Pakistan Cricket Team</div>
+
+                            <div class="feat-specs-list">
+                                <div class="feat-spec-row">
+                                    <span class="spec-label">Date of Birth</span>
+                                    <b class="spec-value" id="feat-dob">—</b>
+                                </div>
+                                <div class="feat-spec-row">
+                                    <span class="spec-label">Batting Style</span>
+                                    <b class="spec-value" id="feat-bat-style">—</b>
+                                </div>
+                                <div class="feat-spec-row">
+                                    <span class="spec-label">Bowling Style</span>
+                                    <b class="spec-value" id="feat-bowl-style">—</b>
+                                </div>
+                                <div class="feat-spec-row">
+                                    <span class="spec-label">Batting Position</span>
+                                    <b class="spec-value" id="feat-bat-pos">—</b>
+                                </div>
+                                <div class="feat-spec-row stats-row">
+                                    <div class="stat-mini">
+                                        <small>Matches</small>
+                                        <b id="feat-matches">0</b>
+                                    </div>
+                                    <div class="stat-mini">
+                                        <small>Runs</small>
+                                        <b id="feat-runs">0</b>
+                                    </div>
+                                    <div class="stat-mini">
+                                        <small>Wickets</small>
+                                        <b id="feat-wickets">0</b>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn btn-p btn-full" id="feat-btn-modal">
+                                <span>View Full Player Card</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Right Column: Scrollable Squad Table & Controls -->
+                <div class="roster-table-col">
+                    <!-- Filters & Search Toolbar -->
+                    <div class="roster-controls-bar">
+                        <div class="roster-search-box">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                            <input type="search" id="roster-search" placeholder="Search squad players by name…" autocomplete="off" aria-label="Search players">
+                        </div>
+                        <div class="roster-sort-box">
+                            <select id="roster-sort" aria-label="Sort players">
+                                <option value="name-asc">Sort: Name A – Z</option>
+                                <option value="name-desc">Sort: Name Z – A</option>
+                                <option value="role">Sort: By Role</option>
+                                <option value="dob">Sort: Date of Birth</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Role Filters Row -->
+                    <div class="roster-role-pills" role="tablist" aria-label="Filter by player role">
+                        <button type="button" class="role-pill active" data-role="all" role="tab" aria-selected="true">All (<span id="role-count-all">0</span>)</button>
+                        <button type="button" class="role-pill" data-role="Batsman" role="tab" aria-selected="false">Batsman (<span id="role-count-batsman">0</span>)</button>
+                        <button type="button" class="role-pill" data-role="Bowler" role="tab" aria-selected="false">Bowler (<span id="role-count-bowler">0</span>)</button>
+                        <button type="button" class="role-pill" data-role="AllRounder" role="tab" aria-selected="false">All-Rounder (<span id="role-count-allrounder">0</span>)</button>
+                        <button type="button" class="role-pill" data-role="WicketKeeper" role="tab" aria-selected="false">Wicket-Keeper (<span id="role-count-wicketkeeper">0</span>)</button>
+                    </div>
+
+                    <!-- Scrollable Roster Table -->
+                    <div class="roster-table-wrap">
+                        <table class="roster-table" id="roster-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="th-player">Player</th>
+                                    <th scope="col" class="th-role">Role</th>
+                                    <th scope="col" class="th-bat">Batting</th>
+                                    <th scope="col" class="th-bowl">Bowling</th>
+                                    <th scope="col" class="th-dob">Date of Birth</th>
+                                </tr>
+                            </thead>
+                            <tbody id="roster-tbody">
+                                <tr>
+                                    <td colspan="5" class="table-loading-cell">
+                                        <div class="spinner" aria-hidden="true"></div>
+                                        <span>Loading squad roster...</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Detailed Player Modal (Consistent with players.html) -->
+    <div id="playerCardModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Player profile details">
+        <div class="modal-box modal-box-card">
+            <button type="button" class="modal-close" data-close="playerCardModal" aria-label="Close dialog">&times;</button>
+            <div id="player-modal-content"></div>
+        </div>
+    </div>
+
+    <!-- Quick Add Player to this Team Modal (Admin only) -->
+    <div id="addPlayerModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="addPlayerTitle">
+        <div class="modal-box">
+            <button type="button" class="modal-close" data-close="addPlayerModal" aria-label="Close dialog">&times;</button>
+            <h3 id="addPlayerTitle">Add Player to Squad</h3>
+            <form id="add-player-form">
+                <div class="form-group">
+                    <label for="ap-name">Player Name *</label>
+                    <input type="text" id="ap-name" class="form-input" required placeholder="e.g. Shaheen Afridi">
+                </div>
+                <div class="form-group">
+                    <label for="ap-role">Role *</label>
+                    <select id="ap-role" class="form-input">
+                        <option value="Batsman">Batsman</option>
+                        <option value="Bowler">Bowler</option>
+                        <option value="AllRounder">All-Rounder</option>
+                        <option value="WicketKeeper">Wicket-Keeper</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="ap-dob">Date of Birth</label>
+                    <input type="date" id="ap-dob" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label for="ap-bat">Batting Style</label>
+                    <select id="ap-bat" class="form-input">
+                        <option value="Right-Hand">Right-Hand</option>
+                        <option value="Left-Hand">Left-Hand</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="ap-bowl">Bowling Style</label>
+                    <input type="text" id="ap-bowl" class="form-input" placeholder="e.g. Left-arm Fast">
+                </div>
+                <div class="form-group">
+                    <label for="ap-pos">Batting Position</label>
+                    <select id="ap-pos" class="form-input">
+                        <option value="TOP_ORDER">Top Order</option>
+                        <option value="MIDDLE_ORDER" selected>Middle Order</option>
+                        <option value="LOWER_ORDER">Lower Order</option>
+                        <option value="TAIL">Tail</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="ap-pic">Player Portrait (optional)</label>
+                    <input type="text" id="ap-pic" class="form-input" placeholder="e.g. images/players/player.png or dummy.png">
+                </div>
+                <div class="form-error" id="ap-error" role="alert"></div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-o btn-sm" data-close="addPlayerModal">Cancel</button>
+                    <button type="submit" class="btn btn-p btn-sm" id="ap-submit">Add to Squad</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="navbar.js"></script>
+    <script src="shell.js"></script>
+    <script src="roster.js"></script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Cricket Registry Dashboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Layout: floating pill nav, greeting row, four stat tiles, a wide "numbers" panel (ball art + bar chart + legend), then quick access beside recent players, and an activity strip. Dark only, lime accent. */
+  :root{
+    --bg:#050806;
+    --panel:#0b110d;
+    --panel-2:#0f1712;
+    --line:#1e2a22;
+    --line-2:#2a3a2f;
+    --fg:#f3f7f1;
+    --muted:#9aa89e;
+    --lime:#b4ff2c;
+    --lime-soft:rgba(180,255,44,.12);
+    --lime-line:rgba(180,255,44,.4);
+    --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+    padding-left:max(16px,env(safe-area-inset-left,0px));
+    padding-right:max(16px,env(safe-area-inset-right,0px));
+    padding-block:16px 24px;
+  }
+  a{color:inherit;text-decoration:none}
+  svg{display:block}
+  button{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:8px}
+  .page{max-width:1500px;margin-inline:auto;display:grid;gap:18px}
+  .tnum{font-variant-numeric:tabular-nums}
+
+  /* nav */
+  .nav{
+    display:flex;align-items:center;gap:20px;padding:14px 22px;border-radius:999px;
+    border:1px solid var(--lime-line);background:linear-gradient(180deg,#0a100c,#070b08);
+    box-shadow:0 0 30px rgba(180,255,44,.06);
+  }
+  .brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+  .brand i{width:42px;height:42px;border-radius:13px;background:var(--lime);color:#0a100c;display:grid;place-items:center;flex:none}
+  .brand b{color:var(--lime);font-weight:700}
+  .links{display:flex;align-items:center;gap:6px;margin-inline:auto}
+  .links a{display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;color:#cdd7d0;font-weight:500;font-size:15px;transition:.2s;white-space:nowrap}
+  .links a svg{width:20px;height:20px}
+  .links a:hover{color:var(--fg);background:var(--panel-2)}
+  .links a.on{background:var(--lime);color:#0a100c;font-weight:700}
+  .user{display:flex;align-items:center;gap:14px}
+  .me{display:flex;align-items:center;gap:12px;padding-right:18px;border-right:1px solid var(--line-2)}
+  .me .av{width:36px;height:36px;border-radius:50%;background:var(--lime);color:#0a100c;display:grid;place-items:center;font-weight:800;flex:none}
+  .me b{display:block;font-size:15px;font-weight:600;line-height:1.2}
+  .me small{color:var(--muted);font-size:13px}
+  .out{display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--fg);font-size:14px;font-weight:600;cursor:pointer;transition:.2s;white-space:nowrap}
+  .out:hover{border-color:var(--lime);color:var(--lime)}
+  .out svg{width:20px;height:20px}
+
+  /* greeting */
+  .greet{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:14px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--lime);text-transform:uppercase}
+  .greet h1{margin:8px 0 6px;font-size:clamp(34px,5vw,48px);line-height:1.05;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+  .greet p{margin:0;color:#c5d0c8;font-size:17px}
+  .pill{display:inline-flex;align-items:center;gap:12px;padding:12px 22px;border-radius:999px;border:1px solid var(--lime-line);color:var(--fg);font-weight:600;font-size:15px;transition:.2s}
+  .pill:hover{background:var(--lime-soft);color:var(--lime)}
+  .pill svg{width:18px;height:18px}
+
+  /* panels */
+  .panel{background:linear-gradient(180deg,var(--panel),#080d0a);border:1px solid var(--line);border-radius:20px;min-width:0}
+
+  /* stat tiles */
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+  .stat{padding:18px 22px 16px}
+  .stat .top{display:flex;align-items:center;gap:14px}
+  .ico{width:46px;height:46px;border-radius:13px;border:1px solid var(--lime-line);background:var(--lime-soft);color:var(--lime);display:grid;place-items:center;flex:none}
+  .ico svg{width:24px;height:24px}
+  .stat .top span{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#cdd7d0}
+  .stat .big{margin:14px 0 10px;font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--lime)}
+  .stat .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted)}
+  .stat .up{display:flex;align-items:center;gap:6px;color:var(--lime);white-space:nowrap}
+  .stat .up svg{width:13px;height:13px}
+  .stat .foot span:last-child{text-align:right}
+
+  /* numbers panel */
+  .numbers{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);overflow:hidden}
+  .nl{position:relative;padding:24px 26px;border-right:1px solid var(--line);min-height:220px}
+  .nl h2,.chartbox h3{margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em}
+  .nl p{margin:10px 0 0;max-width:30ch;color:var(--muted);font-size:15px;line-height:1.5}
+  .nl svg.art{position:absolute;right:0;bottom:0;width:78%;height:auto;max-height:100%;pointer-events:none}
+  .nr{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr);min-width:0}
+  .chartbox{padding:24px 22px;min-width:0}
+  .chartbox svg{width:100%;height:auto;margin-top:8px;overflow:visible}
+  .chartbox .ax{fill:var(--muted);font-size:11.5px;font-family:var(--font)}
+  .chartbox .cat{fill:var(--muted);font-size:11.5px;font-family:var(--font)}
+  .chartbox .val{fill:var(--fg);font-size:14px;font-weight:700;font-family:var(--font)}
+  .legend{list-style:none;margin:0;padding:24px 22px 24px 24px;border-left:1px solid var(--line);display:grid;align-content:center}
+  .legend li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .legend li:last-child{border-bottom:0}
+  .legend i{width:12px;height:12px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px rgba(180,255,44,.6);flex:none}
+  .legend b{margin-left:auto;font-weight:600}
+
+  /* lower grid */
+  .lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px}
+  .quick,.recent{padding:20px 24px 24px}
+  .quick h2,.recent h2{margin:0 0 14px;font-size:22px;font-weight:700;letter-spacing:-.01em}
+  .qlist{display:grid;gap:10px}
+  .q{display:flex;align-items:center;gap:14px;padding:10px 18px 10px 10px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);transition:.2s}
+  .q:hover{border-color:var(--lime-line);background:#111b14;transform:translateX(2px)}
+  .q .ico{width:46px;height:46px;background:#0a100c;border-color:var(--line-2)}
+  .q div{min-width:0}
+  .q b{display:block;font-size:14.5px;font-weight:600}
+  .q span{display:block;font-size:12.5px;color:var(--muted)}
+  .q > svg{width:18px;height:18px;margin-left:auto;flex:none}
+  .rhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .rhead h2{margin:0}
+  .rhead a{display:flex;align-items:center;gap:8px;color:var(--lime);font-weight:600;font-size:14px}
+  .rhead a svg{width:16px;height:16px}
+  .plist{list-style:none;margin:0;padding:0}
+  .plist li{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .plist li:last-child{border-bottom:0}
+  .face{width:58px;height:58px;border-radius:50%;border:2px solid var(--lime);background:#1b231e;overflow:hidden;flex:none;box-shadow:0 0 14px rgba(180,255,44,.25)}
+  .face svg{width:100%;height:100%}
+  .pi{min-width:0}
+  .pi b{display:block;font-size:16px;font-weight:700}
+  .pi .role{display:block;color:var(--muted);font-size:14.5px}
+  .tag{display:inline-flex;align-items:center;gap:7px;margin-top:5px;padding:3px 11px 3px 9px;border-radius:999px;background:#18211b;font-size:11.5px;color:#d9e2dc}
+  .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime)}
+  .status{margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;border:1px solid var(--lime-line);color:var(--lime);font-size:12.5px;font-weight:600}
+  .status::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime)}
+
+  /* activity */
+  .activity{display:grid;grid-template-columns:minmax(220px,1.1fr) repeat(4,minmax(0,1fr));align-items:center;padding:16px 22px}
+  .act-h{display:flex;align-items:center;gap:14px}
+  .act-h .ico{width:40px;height:40px;border-radius:12px;border-color:var(--line-2);background:#0a100c}
+  .act-h .ico svg{width:22px;height:22px}
+  .act-h b{display:block;font-size:14px;font-weight:600}
+  .act-h span{font-size:12.5px;color:var(--muted)}
+  .ev{display:flex;gap:12px;padding:2px 18px;border-left:1px solid var(--line);min-width:0}
+  .ev i{width:8px;height:8px;border-radius:50%;background:var(--lime);margin-top:5px;flex:none;box-shadow:0 0 8px rgba(180,255,44,.7)}
+  .ev small{display:block;color:var(--muted);font-size:12.5px}
+  .ev span{display:block;font-size:12.5px;color:#d6dfd9}
+
+  /* responsive */
+  @media (max-width:1180px){
+    .links a{padding:12px 14px}
+    .me small{display:none}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .numbers{grid-template-columns:minmax(0,1fr)}
+    .nl{border-right:0;border-bottom:1px solid var(--line);min-height:230px}
+    .lower{grid-template-columns:minmax(0,1fr)}
+    .activity{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 0}
+    .act-h{grid-column:1/-1}
+    .ev:nth-of-type(odd){border-left:0;padding-left:0}
+  }
+  @media (max-width:900px){
+    .nav{flex-wrap:wrap;border-radius:28px;padding:14px 16px;gap:12px}
+    .links{order:3;width:100%;margin:0;overflow-x:auto;padding-bottom:2px}
+    .user{margin-left:auto}
+  }
+  @media (max-width:640px){
+    .me{display:none}
+    .stats{grid-template-columns:minmax(0,1fr)}
+    .nr{grid-template-columns:minmax(0,1fr)}
+    .legend{border-left:0;border-top:1px solid var(--line);padding:8px 22px}
+    .quick,.recent{padding:18px 16px 18px}
+    .plist li{flex-wrap:wrap}
+    .status{margin-left:74px}
+    .activity{grid-template-columns:minmax(0,1fr)}
+    .ev,.ev:nth-of-type(odd){border-left:0;padding-left:0}
+    .out span{display:none}
+    .out{padding:12px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="page">
+
+  <header class="nav">
+    <a class="brand" href="#" aria-label="Cricket Registry">
+      <i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.5 18.5 18.5 5.5M9 21l12-12"/></svg></i>
+      <span>Cricket <b>Registry</b></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a class="on" href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>Dashboard</a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg>Players</a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14.2c2.4 0 4 1.7 4 4.2"/></svg>Teams</a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Series</a>
+    </nav>
+    <div class="user">
+      <div class="me"><span class="av">S</span><div><b>Saim Farooq</b><small>Fan</small></div></div>
+      <button class="out" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M14 8l4 4-4 4M18 12H9"/></svg><span>Sign Out</span></button>
+    </div>
+  </header>
+
+  <section class="greet">
+    <div>
+      <div class="eyebrow">Your cricket hub</div>
+      <h1>Welcome back, Saim.</h1>
+      <p>Your cricket universe, at a glance.</p>
+    </div>
+    <a class="pill" href="#">Explore registry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </section>
+
+  <section class="stats" aria-label="Registry totals">
+    <article class="panel stat">
+      <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg></span><span>Total players</span></div>
+      <div class="big tnum">251</div>
+      <div class="foot"><span class="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M6 11l6-6 6 6"/></svg>+12 this month</span><span>Registered across all squads</span></div>
+    </article>
+    <article class="panel stat">
+      <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.5 3.1 7.7 7.5 9.5 4.4-1.8 7.5-5 7.5-9.5V6L12 3Z"/></svg></span><span>Registered teams</span></div>
+      <div class="big tnum">11</div>
+      <div class="foot"><span class="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M6 11l6-6 6 6"/></svg>+2 this month</span><span>National &amp; franchise clubs</span></div>
+    </article>
+    <article class="panel stat">
+      <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14.2c2.4 0 4 1.7 4 4.2"/></svg></span><span>Active squads</span></div>
+      <div class="big tnum">10</div>
+      <div class="foot"><span class="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M6 11l6-6 6 6"/></svg>+1 this month</span><span>Active team lineups &amp; player pools</span></div>
+    </article>
+    <article class="panel stat">
+      <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v6a4 4 0 0 1-8 0V4ZM8 6H4.5c0 3 1.2 4.5 3.5 4.8M16 6h3.5c0 3-1.2 4.5-3.5 4.8M12 14v3.5M8.5 20h7M10 17.5h4"/></svg></span><span>Series tracked</span></div>
+      <div class="big tnum">4</div>
+      <div class="foot"><span class="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M6 11l6-6 6 6"/></svg>+1 this month</span><span>Bilateral, tri &amp; quad series</span></div>
+    </article>
+  </section>
+
+  <section class="panel numbers" aria-label="The game in numbers">
+    <div class="nl">
+      <h2>The game, in numbers</h2>
+      <p>From player stats to team performance, get the complete picture of cricket.</p>
+      <svg class="art" viewBox="0 0 520 220" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="bg" cx="60%" cy="45%" r="55%"><stop offset="0" stop-color="#b4ff2c" stop-opacity=".22"/><stop offset="1" stop-color="#b4ff2c" stop-opacity="0"/></radialGradient>
+          <linearGradient id="tr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b4ff2c" stop-opacity="0"/><stop offset="1" stop-color="#b4ff2c" stop-opacity=".9"/></linearGradient>
+          <clipPath id="bc"><circle cx="370" cy="108" r="40"/></clipPath>
+        </defs>
+        <ellipse cx="330" cy="110" rx="240" ry="100" fill="url(#bg)"/>
+        <!-- field + pitch -->
+        <ellipse cx="210" cy="178" rx="200" ry="34" stroke="#b4ff2c" stroke-opacity=".35" stroke-width="1.5" transform="rotate(-6 210 178)"/>
+        <ellipse cx="210" cy="178" rx="150" ry="24" stroke="#fff" stroke-opacity=".1" stroke-width="1" transform="rotate(-6 210 178)"/>
+        <path d="M250 140 470 190 500 150 300 112Z" fill="#b4ff2c" fill-opacity=".05" stroke="#b4ff2c" stroke-opacity=".3"/>
+        <!-- stumps -->
+        <g stroke="#b4ff2c" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"><path d="M410 30v40M422 30v40M434 30v40"/></g>
+        <!-- speed streaks -->
+        <g stroke="url(#tr)" stroke-linecap="round" fill="none">
+          <path d="M40 150C150 140 250 120 340 104" stroke-width="2.2"/>
+          <path d="M70 128C170 122 260 112 342 98" stroke-width="1.4"/>
+          <path d="M110 108C190 108 270 104 345 92" stroke-width="1.2"/>
+          <path d="M20 168C140 160 250 132 340 118" stroke-width="1.6"/>
+          <path d="M150 90C220 94 290 96 345 86" stroke-width="1"/>
+          <path d="M90 175C190 160 270 140 345 126" stroke-width="1"/>
+        </g>
+        <!-- ball -->
+        <circle cx="370" cy="108" r="46" fill="#b4ff2c" fill-opacity=".14"/>
+        <circle cx="370" cy="108" r="40" fill="#10190f" stroke="#b4ff2c" stroke-width="3"/>
+        <g clip-path="url(#bc)" stroke="#b4ff2c" stroke-width="2.4" stroke-linecap="round" fill="none">
+          <path d="M346 72C366 96 366 122 346 146"/><path d="M394 72C374 96 374 122 394 146"/>
+          <path d="M338 92C352 98 360 98 370 98M338 124C352 118 360 118 370 118" stroke-opacity=".6" stroke-width="1.6"/>
+        </g>
+      </svg>
+    </div>
+    <div class="nr">
+      <div class="chartbox">
+        <h3>Registry breakdown</h3>
+        <svg viewBox="0 0 520 250" role="img" aria-label="Bar chart: 251 players, 11 teams, 10 squads, 4 series">
+          <g stroke="#26352b" stroke-width="1">
+            <line x1="44" x2="510" y1="10" y2="10"/><line x1="44" x2="510" y1="67" y2="67"/><line x1="44" x2="510" y1="124" y2="124"/><line x1="44" x2="510" y1="181" y2="181" stroke="#34463a"/>
+          </g>
+          <g class="ax" text-anchor="end"><text x="34" y="14">300</text><text x="34" y="71">200</text><text x="34" y="128">100</text><text x="34" y="185">0</text></g>
+          <!-- scale: 171px per 300 => .57/unit -->
+          <rect x="82"  y="38"  width="38" height="143" rx="2" fill="#b4ff2c"/>
+          <rect x="196" y="175" width="38" height="6" rx="2" fill="#b4ff2c"/>
+          <rect x="310" y="175" width="38" height="6" rx="2" fill="#b4ff2c"/>
+          <rect x="424" y="179" width="38" height="3" rx="1.5" fill="#b4ff2c"/>
+          <g class="cat" text-anchor="middle"><text x="101" y="205">Players</text><text x="215" y="205">Teams</text><text x="329" y="205">Squads</text><text x="443" y="205">Series</text></g>
+          <g class="val" text-anchor="middle"><text x="101" y="228" fill="#b4ff2c">251</text><text x="215" y="228" fill="#b4ff2c">11</text><text x="329" y="228" fill="#b4ff2c">10</text><text x="443" y="228" fill="#b4ff2c">4</text></g>
+        </svg>
+      </div>
+      <ul class="legend tnum">
+        <li><i></i>Players<b>251</b></li>
+        <li><i></i>Teams<b>11</b></li>
+        <li><i></i>Squads<b>10</b></li>
+        <li><i></i>Series<b>4</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="lower">
+    <div class="panel quick">
+      <h2>Quick access</h2>
+      <div class="qlist">
+        <a class="q" href="#"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg></span><div><b>Players directory</b><span>Explore detailed stats, profiles and career records.</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="q" href="#"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.5 3.1 7.7 7.5 9.5 4.4-1.8 7.5-5 7.5-9.5V6L12 3Z"/></svg></span><div><b>Teams directory</b><span>View team squads, stats and performance history.</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="q" href="#"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14.2c2.4 0 4 1.7 4 4.2"/></svg></span><div><b>Squad rosters</b><span>Check team compositions and player pools.</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="q" href="#"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span><div><b>Series &amp; fixtures</b><span>Browse upcoming and completed series, match details.</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+
+    <div class="panel recent">
+      <div class="rhead"><h2>Recently added</h2><a href="#">View all <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <ul class="plist">
+        <li>
+          <span class="face"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="11" fill="#7b867f"/><path d="M10 64c0-14 10-22 22-22s22 8 22 22Z" fill="#6a756e"/></svg></span>
+          <div class="pi"><b>A. Rahman</b><span class="role">Batter</span><span class="tag">Pakistan</span></div>
+          <span class="status">Active</span>
+        </li>
+        <li>
+          <span class="face"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="11" fill="#7b867f"/><path d="M10 64c0-14 10-22 22-22s22 8 22 22Z" fill="#6a756e"/></svg></span>
+          <div class="pi"><b>M. Hassan</b><span class="role">All-rounder</span><span class="tag">Bangladesh</span></div>
+          <span class="status">Active</span>
+        </li>
+        <li>
+          <span class="face"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="11" fill="#7b867f"/><path d="M10 64c0-14 10-22 22-22s22 8 22 22Z" fill="#6a756e"/></svg></span>
+          <div class="pi"><b>Z. Khan</b><span class="role">Bowler</span><span class="tag">Australia</span></div>
+          <span class="status">Active</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="panel activity" aria-label="Registry activity">
+    <div class="act-h">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>
+      <div><b>Registry activity</b><span>Latest updates across players, teams and series.</span></div>
+    </div>
+    <div class="ev"><i></i><div><small>2h ago</small><span>A. Rahman added to Pakistan squad</span></div></div>
+    <div class="ev"><i></i><div><small>5h ago</small><span>Bangladesh team updated</span></div></div>
+    <div class="ev"><i></i><div><small>1d ago</small><span>New series: Asia Cup 2025 added</span></div></div>
+    <div class="ev"><i></i><div><small>1d ago</small><span>M. Hassan profile updated</span></div></div>
+  </section>
+
+</div>
+
+</body></html>

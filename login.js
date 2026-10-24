@@ -122,6 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             data.user.token = data.token;
             localStorage.setItem('cricketUser', JSON.stringify(data.user));
+            localStorage.setItem('cricketToken', data.token);
             persistEmail();
             window.location.href = 'index.html';
         } catch (err) {

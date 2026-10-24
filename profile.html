@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile — CricketStats Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cabinet+Grotesk:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="app.css">
+    <style>
+        .profile-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .profile-card {
+            background: #141B17;
+            border: 1px solid #26332B;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid #26332B;
+        }
+        .avatar-box {
+            position: relative;
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background: #19221D;
+            border: 2px solid #B7FF2A;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: 700;
+            color: #B7FF2A;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .avatar-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 600px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .profile-header { flex-direction: column; text-align: center; }
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #98A49C;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            background: #0B0F0D;
+            border: 1px solid #26332B;
+            border-radius: 8px;
+            color: #F4F7F2;
+            font-size: 15px;
+            font-family: inherit;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #B7FF2A;
+        }
+        .form-group input[disabled] {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .btn-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body style="background: #0B0F0D; color: #F4F7F2; min-height: 100vh;">
+    <div id="app-header" data-variant="app" data-current="profile.html"></div>
+
+    <div class="profile-container">
+        <h1 style="font-family: 'Cabinet Grotesk', sans-serif; font-size: 32px; font-weight: 900; margin-bottom: 8px;">My Profile</h1>
+        <p style="color: #98A49C; margin-bottom: 32px;">Manage your account details, profile avatar, and security settings.</p>
+
+        <!-- Profile Details & Avatar Card -->
+        <div class="profile-card">
+            <div class="profile-header">
+                <div class="avatar-box" id="avatar-container">
+                    <span id="avatar-initial">U</span>
+                </div>
+                <div>
+                    <h2 id="display-name" style="font-size: 22px; font-weight: 700; margin-bottom: 4px;">Loading...</h2>
+                    <p id="display-role" style="color: #B7FF2A; font-size: 14px; font-weight: 600; text-transform: uppercase;">Fan</p>
+                    <div style="display: flex; gap: 8px; margin-top: 12px;">
+                        <label class="btn btn-secondary" style="font-size: 12px; padding: 6px 12px; cursor: pointer;">
+                            Upload New Avatar
+                            <input type="file" id="avatar-input" accept="image/png, image/jpeg, image/webp" style="display: none;">
+                        </label>
+                        <button type="button" class="btn btn-outline" id="remove-avatar-btn" style="font-size: 12px; padding: 6px 12px; border-color: #36423B; color: #98A49C;">Remove</button>
+                    </div>
+                </div>
+            </div>
+
+            <form id="profile-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="fullname-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="email-input" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label>Role</label>
+                        <input type="text" id="role-input" disabled>
+                    </div>
+                    <div class="form-group" id="team-group" style="display: none;">
+                        <label>Assigned Team</label>
+                        <input type="text" id="team-input" disabled>
+                    </div>
+                </div>
+                <div class="btn-row">
+                    <button type="submit" class="btn btn-primary" id="save-profile-btn">Save Changes</button>
+                    <a href="admin.html" id="admin-console-link" class="btn btn-outline" style="display: none; border-color: #B7FF2A; color: #B7FF2A; text-decoration: none;">Open Admin Console →</a>
+                    <span id="profile-status" style="align-self: center; font-size: 14px;"></span>
+                </div>
+            </form>
+        </div>
+
+        <!-- Security & Password Change Card -->
+        <div class="profile-card">
+            <h2 style="font-size: 20px; font-weight: 700; margin-bottom: 16px;">Change Password</h2>
+            <p style="color: #98A49C; font-size: 14px; margin-bottom: 24px;">Updating your password will automatically terminate sessions on other devices.</p>
+
+            <form id="password-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Current Password</label>
+                        <input type="password" id="cur-pass-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label>New Password (min 8 chars)</label>
+                        <input type="password" id="new-pass-input" minlength="8" required>
+                    </div>
+                </div>
+                <div class="btn-row">
+                    <button type="submit" class="btn btn-primary">Update Password</button>
+                    <span id="pass-status" style="align-self: center; font-size: 14px;"></span>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="navbar.js"></script>
+    <script>
+        const user = JSON.parse(localStorage.getItem('cricketUser') || '{}');
+        const token = localStorage.getItem('cricketToken') || user.token;
+        if (!token) {
+            window.location.href = 'login.html';
+        }
+
+        function loadProfile() {
+            fetch('/api/me', {
+                headers: { 'Authorization': 'Bearer ' + token }
+            })
+            .then(r => {
+                if (!r.ok) throw new Error('Failed to load profile');
+                return r.json();
+            })
+            .then(data => {
+                const u = data.user;
+                if (!u) return;
+
+                document.getElementById('display-name').textContent = u.fullname;
+                document.getElementById('fullname-input').value = u.fullname;
+                document.getElementById('email-input').value = u.email;
+                document.getElementById('role-input').value = u.role.toUpperCase();
+
+                const roleText = u.role === 'manager' && u.teamName ? `Manager — ${u.teamName}` : u.role;
+                document.getElementById('display-role').textContent = roleText;
+
+                if (u.teamName) {
+                    document.getElementById('team-group').style.display = 'block';
+                    document.getElementById('team-input').value = u.teamName;
+                }
+
+                if ((u.role || '').toLowerCase() === 'admin') {
+                    const adminLink = document.getElementById('admin-console-link');
+                    if (adminLink) adminLink.style.display = 'inline-flex';
+                }
+
+                // Update Avatar
+                const container = document.getElementById('avatar-container');
+                if (u.avatarPath) {
+                    container.innerHTML = `<img src="${u.avatarPath}" alt="${u.fullname}">`;
+                } else {
+                    container.innerHTML = `<span>${(u.fullname || 'U').charAt(0).toUpperCase()}</span>`;
+                }
+
+                // Sync local storage
+                localStorage.setItem('cricketUser', JSON.stringify(u));
+            })
+            .catch(err => {
+                console.error(err);
+            });
+        }
+
+        // Save profile
+        document.getElementById('profile-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const newName = document.getElementById('fullname-input').value.trim();
+            const statusEl = document.getElementById('profile-status');
+            statusEl.textContent = 'Saving...';
+            statusEl.style.color = '#B7FF2A';
+
+            fetch('/api/me', {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + token
+                },
+                body: JSON.stringify({ fullname: newName })
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data.success) {
+                    statusEl.textContent = 'Profile updated successfully!';
+                    statusEl.style.color = '#B7FF2A';
+                    loadProfile();
+                } else {
+                    statusEl.textContent = data.error || 'Update failed';
+                    statusEl.style.color = '#FF5252';
+                }
+            })
+            .catch(() => {
+                statusEl.textContent = 'Network error';
+                statusEl.style.color = '#FF5252';
+            });
+        });
+
+        // Change password
+        document.getElementById('password-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const curPass = document.getElementById('cur-pass-input').value;
+            const newPass = document.getElementById('new-pass-input').value;
+            const statusEl = document.getElementById('pass-status');
+            statusEl.textContent = 'Updating...';
+            statusEl.style.color = '#B7FF2A';
+
+            fetch('/api/me/password', {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + token
+                },
+                body: JSON.stringify({ currentPassword: curPass, newPassword: newPass })
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data.success) {
+                    statusEl.textContent = 'Password changed successfully!';
+                    statusEl.style.color = '#B7FF2A';
+                    document.getElementById('password-form').reset();
+                } else {
+                    statusEl.textContent = data.error || 'Failed to change password';
+                    statusEl.style.color = '#FF5252';
+                }
+            })
+            .catch(() => {
+                statusEl.textContent = 'Network error';
+                statusEl.style.color = '#FF5252';
+            });
+        });
+
+        // Avatar Upload
+        document.getElementById('avatar-input').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            fetch('/api/me/avatar', {
+                method: 'POST',
+                headers: { 'Authorization': 'Bearer ' + token },
+                body: formData
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data.success) {
+                    loadProfile();
+                } else {
+                    alert(data.error || 'Failed to upload avatar');
+                }
+            });
+        });
+
+        // Remove Avatar
+        document.getElementById('remove-avatar-btn').addEventListener('click', function() {
+            fetch('/api/me/avatar', {
+                method: 'DELETE',
+                headers: { 'Authorization': 'Bearer ' + token }
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data.success) {
+                    loadProfile();
+                }
+            });
+        });
+
+        loadProfile();
+    </script>
+</body>
+</html>

@@ -9,7 +9,7 @@ const ok = (name, cond, extra = '') => { results.push([cond ? 'PASS' : 'FAIL', n
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const srv = spawn('python', ['C:/Users/E-TIME/Cricket Team & Player Registry/_verify/serve.py'], { stdio: 'ignore' });
-  await new Promise(r => setTimeout(r, 3000));
+  await new Promise(r => setTimeout(r, 4500));
   const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
   const errors = [];
   async function newPage(w, h, loggedIn) {

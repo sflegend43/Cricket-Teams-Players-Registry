@@ -1,0 +1,286 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Teams Directory</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Layout: pill nav, heading with count, a toolbar (search, sort, Add Team), then a responsive grid of team cards. Each card: flag as a dimmed header image, national tag and edit/delete in its corners, name, country, head coach, View Roster. Dark only, lime accent. */
+  :root{
+    --bg:#060a07;
+    --panel:#0b110d;
+    --panel-2:#101912;
+    --line:#1d2a21;
+    --line-2:#2a3b30;
+    --fg:#f3f7f1;
+    --muted:#97a79c;
+    --lime:#b4ff2c;
+    --lime-soft:rgba(180,255,44,.12);
+    --lime-line:rgba(180,255,44,.42);
+    --danger:#ff7b7b;
+    --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;
+    padding-left:max(16px,env(safe-area-inset-left,0px));
+    padding-right:max(16px,env(safe-area-inset-right,0px));
+    padding-block:16px 56px;
+  }
+  a{color:inherit;text-decoration:none}
+  svg{display:block}
+  button,input,select{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:10px}
+  .page{max-width:1400px;margin-inline:auto;display:grid;gap:28px}
+  .tnum{font-variant-numeric:tabular-nums}
+
+  /* nav */
+  .nav{display:flex;align-items:center;gap:20px;padding:14px 22px;border-radius:999px;border:1px solid var(--lime-line);background:linear-gradient(180deg,#0a100c,#070b08);box-shadow:0 0 30px rgba(180,255,44,.06)}
+  .brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+  .brand i{width:42px;height:42px;border-radius:13px;background:var(--lime);color:#0a100c;display:grid;place-items:center;flex:none}
+  .brand b{color:var(--lime);font-weight:700}
+  .links{display:flex;align-items:center;gap:6px;margin-inline:auto}
+  .links a{display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;color:#cdd7d0;font-weight:500;white-space:nowrap;transition:.2s}
+  .links a svg{width:20px;height:20px}
+  .links a:hover{color:var(--fg);background:var(--panel-2)}
+  .links a.on{background:var(--lime);color:#0a100c;font-weight:700;box-shadow:0 0 22px rgba(180,255,44,.3)}
+  .user{display:flex;align-items:center;gap:14px}
+  .me{display:flex;align-items:center;gap:12px;padding-right:18px;border-right:1px solid var(--line-2)}
+  .me .av{width:36px;height:36px;border-radius:50%;background:var(--lime);color:#0a100c;display:grid;place-items:center;font-weight:800}
+  .me b{display:block;font-size:15px;font-weight:600;line-height:1.2}
+  .me small{color:var(--muted);font-size:13px}
+  .out{display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;border:1px solid var(--line-2);background:transparent;font-size:14px;font-weight:600;cursor:pointer;transition:.2s;white-space:nowrap}
+  .out:hover{border-color:var(--lime);color:var(--lime)}
+  .out svg{width:20px;height:20px}
+
+  /* heading */
+  .head{position:relative;isolation:isolate;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:8px}
+  .head::before{content:"";position:absolute;z-index:-1;left:-80px;top:-60px;width:600px;height:260px;background:radial-gradient(closest-side,rgba(180,255,44,.11),transparent);pointer-events:none}
+  .tag{display:inline-block;padding:7px 20px;border-radius:999px;border:1px solid var(--lime-line);background:rgba(180,255,44,.1);color:var(--lime);font-size:13px;font-weight:700;letter-spacing:.12em}
+  .head h1{margin:14px 0 8px;font-size:clamp(38px,5.4vw,62px);line-height:1;letter-spacing:-.035em;font-weight:800}
+  .head h1 span{color:var(--lime)}
+  .head p{margin:0;color:var(--muted);font-size:18px}
+  .add{display:inline-flex;align-items:center;gap:12px;padding:16px 30px;border-radius:16px;border:0;background:var(--lime);color:#0a100c;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 0 34px rgba(180,255,44,.25);transition:.2s}
+  .add:hover{transform:translateY(-1px);box-shadow:0 0 46px rgba(180,255,44,.5)}
+  .add svg{width:22px;height:22px}
+
+  /* toolbar */
+  .bar{display:flex;gap:14px;flex-wrap:wrap}
+  .box{display:flex;align-items:center;gap:12px;min-height:54px;padding:0 18px;border-radius:14px;border:1px solid var(--line-2);background:var(--panel);transition:border-color .2s,box-shadow .2s}
+  .box:focus-within{border-color:var(--lime);box-shadow:0 0 0 4px var(--lime-soft)}
+  .box svg{width:21px;height:21px;color:#c3cec7;flex:none}
+  .search{flex:1;min-width:240px}
+  .search input{flex:1;min-width:0;height:52px;border:0;outline:0;background:transparent;font-size:15.5px}
+  .search input::placeholder{color:#6f7f75}
+  .sort{position:relative;min-width:230px;padding:0}
+  .sort svg.l{position:absolute;left:18px;pointer-events:none}
+  .sort svg.r{position:absolute;right:16px;width:17px;height:17px;pointer-events:none}
+  .sort select{appearance:none;-webkit-appearance:none;width:100%;height:52px;padding:0 44px 0 50px;border:0;outline:0;background:transparent;font-size:15.5px;cursor:pointer}
+  .sort select option{background:#0e1611;color:var(--fg)}
+
+  /* grid + cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+  .card{position:relative;display:flex;flex-direction:column;border-radius:22px;border:1px solid var(--line);background:var(--panel);overflow:hidden;transition:border-color .25s,transform .25s,box-shadow .25s;min-width:0}
+  .card:hover{border-color:var(--lime-line);transform:translateY(-3px);box-shadow:0 20px 40px -24px rgba(180,255,44,.35)}
+  .card.gone{opacity:0;transform:scale(.97);transition:.25s}
+  .hero{position:relative;height:118px;overflow:hidden}
+  .hero svg{position:absolute;inset:0;width:100%;height:100%;filter:saturate(.95) brightness(.72);transform:scale(1.04);transition:transform .5s}
+  .card:hover .hero svg{transform:scale(1.12)}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,10,7,.25) 0%,rgba(11,17,13,.55) 55%,var(--panel) 100%)}
+  .kind{position:absolute;z-index:2;left:16px;top:16px;display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:999px;background:rgba(6,10,7,.72);border:1px solid var(--lime-line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--lime);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+  .kind::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime)}
+  .tools{position:absolute;z-index:2;right:12px;top:12px;display:flex;gap:8px}
+  .ib{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.14);background:rgba(6,10,7,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#dfe7e1;cursor:pointer;transition:.2s}
+  .ib svg{width:17px;height:17px}
+  .ib.ed:hover{color:var(--lime);border-color:var(--lime-line)}
+  .ib.rm:hover{color:var(--danger);border-color:rgba(255,123,123,.6)}
+  .medal{position:relative;z-index:2;width:70px;height:70px;margin:-40px 0 0 20px;border-radius:50%;border:3px solid var(--panel);box-shadow:0 0 0 2px var(--lime),0 10px 24px -8px #000;overflow:hidden;background:#000;flex:none}
+  .medal svg{width:100%;height:100%}
+  .body{padding:12px 22px 22px;display:grid;gap:16px;flex:1;align-content:start}
+  .body h3{margin:0;font-size:21px;line-height:1.15;font-weight:700;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere}
+  .ctry{margin-top:6px;color:var(--muted);font-size:15px}
+  .facts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .facts div{padding:13px 0;min-width:0}
+  .facts div + div{padding-left:18px;border-left:1px solid var(--line)}
+  .facts small{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .facts b{display:block;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+  .view{display:flex;align-items:center;justify-content:space-between;gap:12px;height:50px;padding:0 20px;border-radius:14px;border:1px solid var(--lime-line);background:rgba(180,255,44,.05);color:var(--lime);font-weight:600;font-size:15.5px;cursor:pointer;transition:.2s}
+  .view:hover{background:var(--lime);color:#0a100c;box-shadow:0 0 24px rgba(180,255,44,.3)}
+  .view span{display:flex;align-items:center;gap:12px}
+  .view svg{width:20px;height:20px;flex:none}
+  .empty{grid-column:1/-1;padding:56px 20px;text-align:center;border:1px dashed var(--line-2);border-radius:22px;color:var(--muted)}
+  .empty b{display:block;color:var(--fg);font-size:18px;margin-bottom:6px}
+
+  .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);display:flex;align-items:center;gap:16px;padding:12px 14px 12px 22px;border-radius:999px;background:#101a13;border:1px solid var(--lime-line);font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100vw - 32px);z-index:5}
+  .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  .toast button{border:0;background:var(--lime-soft);color:var(--lime);font-weight:700;padding:7px 14px;border-radius:999px;cursor:pointer}
+  .toast button[hidden]{display:none}
+  .note{color:var(--muted);font-size:13px;text-align:center;margin:0}
+
+  @media (max-width:1100px){
+    .links a{padding:12px 14px}
+    .me small{display:none}
+  }
+  @media (max-width:900px){
+    .nav{flex-wrap:wrap;border-radius:28px;padding:14px 16px;gap:12px}
+    .links{order:3;width:100%;margin:0;overflow-x:auto;padding-bottom:2px}
+    .user{margin-left:auto}
+  }
+  @media (max-width:640px){
+    .me{display:none}
+    .out span{display:none}
+    .out{padding:12px}
+    .add{width:100%;justify-content:center}
+    .grid{grid-template-columns:minmax(0,1fr)}
+    .sort{min-width:0;flex:1 1 100%}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}.card:hover .hero svg{transform:scale(1.04)}}
+</style>
+
+<!-- flag sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="uj" viewBox="0 0 60 40"><rect width="60" height="40" fill="#0b2a7a"/><path d="M0 0 60 40M60 0 0 40" stroke="#fff" stroke-width="8"/><path d="M0 0 60 40M60 0 0 40" stroke="#d6262e" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#d6262e" stroke-width="8"/></symbol>
+    <symbol id="star" viewBox="-5 -5 10 10"><path d="M0-4.6 1.1-1.5 4.4-1.4 1.8.6 2.7 3.7 0 1.9-2.7 3.7-1.8.6-4.4-1.4-1.1-1.5Z"/></symbol>
+
+    <symbol id="f-india" viewBox="0 0 60 40"><rect width="60" height="13.4" fill="#ff9933"/><rect y="13.3" width="60" height="13.4" fill="#fff"/><rect y="26.6" width="60" height="13.4" fill="#138808"/><circle cx="30" cy="20" r="5.2" fill="none" stroke="#1a2a8c" stroke-width="1.2"/><circle cx="30" cy="20" r="1.1" fill="#1a2a8c"/><path d="M30 14.8v10.4M24.8 20h10.4M26.3 16.3l7.4 7.4M33.7 16.3l-7.4 7.4" stroke="#1a2a8c" stroke-width=".6"/></symbol>
+    <symbol id="f-australia" viewBox="0 0 60 40"><rect width="60" height="40" fill="#0b2a7a"/><svg x="0" y="0" width="30" height="20" viewBox="0 0 60 40"><use href="#uj"/></svg><g fill="#fff"><use href="#star" x="15" y="30" width="9" height="9" transform="translate(-4.5 -4.5)"/><use href="#star" x="45" y="8" width="4.4" height="4.4" transform="translate(-2.2 -2.2)"/><use href="#star" x="52" y="17" width="4.4" height="4.4" transform="translate(-2.2 -2.2)"/><use href="#star" x="45" y="31" width="4.4" height="4.4" transform="translate(-2.2 -2.2)"/><use href="#star" x="38" y="19" width="4.4" height="4.4" transform="translate(-2.2 -2.2)"/></g></symbol>
+    <symbol id="f-pakistan" viewBox="0 0 60 40"><rect width="60" height="40" fill="#01411c"/><rect width="15" height="40" fill="#fff"/><circle cx="38" cy="20" r="10" fill="#fff"/><circle cx="41" cy="18.4" r="8.4" fill="#01411c"/><use href="#star" x="45.5" y="14.5" width="7" height="7" transform="translate(-3.5 -3.5) rotate(18 45.5 14.5)" fill="#fff"/></symbol>
+    <symbol id="f-southafrica" viewBox="0 0 60 40"><rect width="60" height="20" fill="#de3831"/><rect y="20" width="60" height="20" fill="#002395"/><path d="M0 3 22 20 0 37M22 20H60" stroke="#fff" stroke-width="11" fill="none"/><path d="M0 3 22 20 0 37M22 20H60" stroke="#007a4d" stroke-width="7" fill="none"/><path d="M0 2.5V37.5L20.5 20Z" fill="#ffb612"/><path d="M0 7V33L14.5 20Z" fill="#000"/></symbol>
+    <symbol id="f-newzealand" viewBox="0 0 60 40"><rect width="60" height="40" fill="#00247d"/><svg x="0" y="0" width="30" height="20" viewBox="0 0 60 40"><use href="#uj"/></svg><g fill="#cc142b" stroke="#fff" stroke-width=".7"><use href="#star" x="45" y="8" width="5.4" height="5.4" transform="translate(-2.7 -2.7)"/><use href="#star" x="52" y="19" width="5.4" height="5.4" transform="translate(-2.7 -2.7)"/><use href="#star" x="40" y="21" width="5" height="5" transform="translate(-2.5 -2.5)"/><use href="#star" x="46" y="32" width="5.8" height="5.8" transform="translate(-2.9 -2.9)"/></g></symbol>
+    <symbol id="f-england" viewBox="0 0 60 40"><rect width="60" height="40" fill="#fff"/><path d="M30 0v40M0 20h60" stroke="#cf142b" stroke-width="8"/></symbol>
+    <symbol id="f-westindies" viewBox="0 0 60 40"><rect width="60" height="40" fill="#7b1d3a"/><circle cx="30" cy="20" r="11" fill="#f2c230"/><circle cx="30" cy="20" r="11" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M30 29V16" stroke="#6b3b12" stroke-width="1.8"/><path d="M30 16c-5-1-8 1-9 4M30 16c5-1 8 1 9 4M30 16c-3-4-7-4-9-2M30 16c3-4 7-4 9-2" stroke="#157a3b" stroke-width="1.8" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="f-srilanka" viewBox="0 0 60 40"><rect width="60" height="40" fill="#f5b800"/><rect x="3" y="3" width="54" height="34" fill="none" stroke="#f5b800" stroke-width="0"/><rect x="4" y="4" width="6" height="32" fill="#00534e"/><rect x="11" y="4" width="6" height="32" fill="#eb7400"/><rect x="19" y="4" width="37" height="32" fill="#8d153a"/><path d="M26 28V14h5l3 2 3-2h5v14M30 22h10" stroke="#f5b800" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="f-bangladesh" viewBox="0 0 60 40"><rect width="60" height="40" fill="#006a4e"/><circle cx="27" cy="20" r="11" fill="#f42a41"/></symbol>
+    <symbol id="f-afghanistan" viewBox="0 0 60 40"><rect width="20" height="40" fill="#000"/><rect x="20" width="20" height="40" fill="#d32011"/><rect x="40" width="20" height="40" fill="#007a36"/><circle cx="30" cy="20" r="7" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="30" cy="20" r="2.4" fill="#fff"/></symbol>
+  </defs>
+</svg>
+
+<div class="page">
+
+  <header class="nav">
+    <a class="brand" href="#" aria-label="Cricket Registry">
+      <i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.5 18.5 18.5 5.5M9 21l12-12"/></svg></i>
+      <span>Cricket <b>Registry</b></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>Dashboard</a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg>Players</a>
+      <a class="on" href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14.2c2.4 0 4 1.7 4 4.2"/></svg>Teams</a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Series</a>
+    </nav>
+    <div class="user">
+      <div class="me"><span class="av">S</span><div><b>System Admin</b><small>Admin</small></div></div>
+      <button class="out" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M14 8l4 4-4 4M18 12H9"/></svg><span>Sign Out</span></button>
+    </div>
+  </header>
+
+  <section class="head">
+    <div>
+      <span class="tag">TEAMS</span>
+      <h1>Teams <span>Directory</span></h1>
+      <p><span class="tnum" id="count">0</span> <span id="countLabel">teams registered</span></p>
+    </div>
+    <button class="add" type="button" id="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add Team</button>
+  </section>
+
+  <section class="bar" aria-label="Find teams">
+    <label class="box search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input id="q" type="search" placeholder="Search by team, country or coach…" autocomplete="off" aria-label="Search teams">
+    </label>
+    <div class="box sort">
+      <svg class="l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h5M17 14v6m0 0-2.5-2.5M17 20l2.5-2.5"/></svg>
+      <select id="sort" aria-label="Sort teams">
+        <option value="team">Sort by: Team A – Z</option>
+        <option value="country">Sort by: Country</option>
+        <option value="coach">Sort by: Head coach</option>
+      </select>
+      <svg class="r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </div>
+  </section>
+
+  <section class="grid" id="grid" aria-live="polite"></section>
+  <p class="note">Sample teams shown for this preview.</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="undo" hidden>Undo</button></div>
+
+<script>
+(function(){
+  var T=[
+    {id:1,team:"Pakistan Cricket Team",country:"Pakistan",coach:"Mike Hesson",flag:"pakistan",type:"National"},
+    {id:2,team:"Indian Cricket Team",country:"India",coach:"Gautam Gambhir",flag:"india",type:"National"},
+    {id:3,team:"Australian Cricket Team",country:"Australia",coach:"Andrew McDonald",flag:"australia",type:"National"},
+    {id:4,team:"South Africa Cricket Team",country:"South Africa",coach:"Rob Walter",flag:"southafrica",type:"National"},
+    {id:5,team:"New Zealand Cricket Team",country:"New Zealand",coach:"Gary Stead",flag:"newzealand",type:"National"},
+    {id:6,team:"England Cricket Team",country:"England",coach:"Brendon McCullum",flag:"england",type:"National"},
+    {id:7,team:"West Indies Cricket Team",country:"West Indies",coach:"Daren Sammy",flag:"westindies",type:"National"},
+    {id:8,team:"Sri Lanka Cricket Team",country:"Sri Lanka",coach:"Chris Silverwood",flag:"srilanka",type:"National"},
+    {id:9,team:"Bangladesh Cricket Team",country:"Bangladesh",coach:"Chandika Hathurusingha",flag:"bangladesh",type:"National"},
+    {id:10,team:"Afghanistan Cricket Team",country:"Afghanistan",coach:"Jonathan Trott",flag:"afghanistan",type:"National"},
+    {id:11,team:"Pakistan",country:"Pakistan",coach:"Jason Gillespie",flag:"pakistan",type:"National"}
+  ];
+  var $=function(i){return document.getElementById(i)};
+  var grid=$('grid'),q=$('q'),sortEl=$('sort'),toast=$('toast'),msg=$('toastMsg'),undo=$('undo'),timer,removed=null;
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})};
+  var fl=function(k){return '<svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#f-'+k+'"/></svg>'};
+  var ICON={
+    edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17l-1 3Z"/></svg>',
+    del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12.5h9.4L17.5 7"/></svg>',
+    users:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 19.5c0-3.4 2.9-5.5 6.5-5.5s6.5 2.1 6.5 5.5V20h-13v-.5Z"/><circle cx="17.2" cy="9" r="2.6"/><path d="M16.6 14.2c3 0 4.9 1.7 4.9 4.6V20h-4.4v-1.2c0-1.7-.6-3.2-1.8-4.4.4-.1.8-.2 1.3-.2Z"/></svg>',
+    arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+  };
+
+  function say(m,withUndo){
+    msg.textContent=m;undo.hidden=!withUndo;
+    toast.classList.add('show');clearTimeout(timer);
+    timer=setTimeout(function(){toast.classList.remove('show')},withUndo?5000:2400);
+  }
+
+  function render(){
+    var t=q.value.trim().toLowerCase(),s=sortEl.value;
+    var list=T.filter(function(x){return !t||(x.team+' '+x.country+' '+x.coach+' '+x.type).toLowerCase().indexOf(t)>-1});
+    list.sort(function(a,b){return a[s].localeCompare(b[s])||a.team.localeCompare(b.team)});
+    $('count').textContent=T.length;
+    $('countLabel').textContent=T.length===1?'team registered':'teams registered';
+    grid.innerHTML=list.length?list.map(function(x){
+      return '<article class="card" data-id="'+x.id+'">'+
+        '<div class="hero">'+fl(x.flag)+
+          '<span class="kind">'+esc(x.type)+'</span>'+
+          '<div class="tools"><button class="ib ed" type="button" data-act="edit" aria-label="Edit '+esc(x.team)+'">'+ICON.edit+'</button><button class="ib rm" type="button" data-act="del" aria-label="Delete '+esc(x.team)+'">'+ICON.del+'</button></div>'+
+        '</div>'+
+        '<span class="medal">'+fl(x.flag)+'</span>'+
+        '<div class="body">'+
+          '<div><h3>'+esc(x.team)+'</h3><div class="ctry">'+esc(x.country)+'</div></div>'+
+          '<div class="facts"><div><small>Country</small><b>'+esc(x.country)+'</b></div><div><small>Head coach</small><b>'+esc(x.coach)+'</b></div></div>'+
+          '<button class="view" type="button" data-act="view"><span>'+ICON.users+'View Roster</span>'+ICON.arrow+'</button>'+
+        '</div></article>';
+    }).join(''):'<div class="empty"><b>No teams match</b>Try a different team, country or coach.</div>';
+  }
+
+  q.addEventListener('input',render);
+  sortEl.addEventListener('change',render);
+  $('add').addEventListener('click',function(){say('Add Team form opens here once connected.')});
+
+  grid.addEventListener('click',function(e){
+    var b=e.target.closest('[data-act]');if(!b)return;
+    var card=b.closest('.card'),id=+card.dataset.id,i=T.findIndex(function(x){return x.id===id}),item=T[i];
+    if(b.dataset.act==='view')say(item.team+' roster opens here once connected.');
+    if(b.dataset.act==='edit')say('Edit form for '+item.team+' opens here once connected.');
+    if(b.dataset.act==='del'){
+      card.classList.add('gone');
+      setTimeout(function(){removed={item:item,i:i};T.splice(i,1);render();say(item.team+' removed.',true)},220);
+    }
+  });
+  undo.addEventListener('click',function(){
+    if(!removed)return;
+    T.splice(removed.i,0,removed.item);removed=null;render();say('Team restored.');
+  });
+
+  render();
+})();
+</script>
+
+</body></html>

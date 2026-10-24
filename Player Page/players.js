@@ -1,4 +1,23 @@
 
+function formatBattingPosition(val) {
+    if (!val) return 'Middle Order';
+    const v = String(val).toUpperCase();
+    if (v.includes('TOP')) return 'Top Order';
+    if (v.includes('LOWER')) return 'Lower Order';
+    if (v.includes('TAIL')) return 'Tail';
+    return 'Middle Order';
+}
+
+function toBattingPositionCode(val) {
+    if (!val) return 'MIDDLE_ORDER';
+    const v = String(val).toUpperCase();
+    if (v.includes('TOP')) return 'TOP_ORDER';
+    if (v.includes('LOWER')) return 'LOWER_ORDER';
+    if (v.includes('TAIL')) return 'TAIL';
+    return 'MIDDLE_ORDER';
+}
+
+
 async function authFetch(url, options = {}) {
     const user = getUser();
     const headers = options.headers || {};
@@ -235,8 +254,8 @@ function renderPlayers(groupedPlayers, totalCount) {
                             <span class="pc-info-value">${p.bowlingStyle || '—'}</span>
                         </div>
                         <div class="pc-info-row">
-                            <span class="pc-info-label">Bat Order</span>
-                            <span class="pc-info-value">${p.battingOrder || 'Middle Order'}</span>
+                            <span class="pc-info-label">Batting Position</span>
+                            <span class="pc-info-value">${formatBattingPosition(p.battingPosition || p.battingOrder)}</span>
                         </div>
                     </div>
                     <div class="pc-actions">
@@ -312,7 +331,7 @@ function openEditModal(pid) {
     document.getElementById('edit-bat').value  = p.battingStyle || '';
     document.getElementById('edit-bowl').value = p.bowlingStyle || '';
     document.getElementById('edit-role').value = p.playerRole;
-    document.getElementById('edit-batting-order').value = p.battingOrder || 'Middle Order';
+    document.getElementById('edit-batting-position').value = toBattingPositionCode(p.battingPosition || p.battingOrder);
     document.getElementById('editModal').style.display = 'flex';
 }
 
@@ -354,7 +373,8 @@ function setupForms() {
             battingStyle:      document.getElementById('add-bat').value,
             bowlingStyle:      document.getElementById('add-bowl').value.trim(),
             playerRole:        document.getElementById('add-role').value,
-            battingOrder:      document.getElementById('add-batting-order').value,
+            battingPosition:   document.getElementById('add-batting-position').value,
+            battingOrder:      formatBattingPosition(document.getElementById('add-batting-position').value),
             teamName:          selectedTeam
         };
         try {
@@ -384,7 +404,8 @@ function setupForms() {
             battingStyle:      document.getElementById('edit-bat').value,
             bowlingStyle:      document.getElementById('edit-bowl').value.trim(),
             playerRole:        document.getElementById('edit-role').value,
-            battingOrder:      document.getElementById('edit-batting-order').value,
+            battingPosition:   document.getElementById('edit-batting-position').value,
+            battingOrder:      formatBattingPosition(document.getElementById('edit-batting-position').value),
         };
         try {
             const res  = await authFetch(`${API}/api/players/${pid}`, {

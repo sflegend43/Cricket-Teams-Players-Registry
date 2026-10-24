@@ -17,34 +17,48 @@
     <div id="flash-container" role="status" aria-live="polite"></div>
 
     <main class="page">
-        <div class="page-head">
+        <!-- Teams Directory Head -->
+        <section class="teams-hero-head">
             <div>
-                <span class="eyebrow">Teams</span>
-                <h1 class="page-title">Teams Directory</h1>
-                <p class="page-sub" id="team-count-label">Loading teams...</p>
+                <span class="tag">TEAMS</span>
+                <h1 class="teams-page-title">Teams <span class="text-lime">Directory</span></h1>
+                <p class="teams-page-sub" id="team-count-label">Loading teams...</p>
             </div>
-            <button type="button" class="btn btn-p admin-only" id="add-team-btn" hidden>+ Add Team</button>
-        </div>
+            <button type="button" class="btn-add-team admin-only" id="add-team-btn" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                <span>Add Team</span>
+            </button>
+        </section>
 
-        <div id="teams-grid">
-            <div class="state"><div class="spinner" aria-hidden="true"></div><h3>Loading teams</h3></div>
-        </div>
-
-        <section class="roster" id="roster-section" aria-labelledby="roster-title" hidden>
-            <div class="roster-head">
-                <div>
-                    <span class="eyebrow">Squad</span>
-                    <h2 id="roster-title" style="margin-top:12px">Roster: <span id="roster-team-name"></span></h2>
-                </div>
-                <button type="button" class="btn btn-o btn-sm" id="roster-close">Close roster</button>
+        <!-- Search & Filter Toolbar -->
+        <section class="teams-toolbar" aria-label="Search and sort teams">
+            <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" id="teams-search" placeholder="Search by team, country or coach…" autocomplete="off" aria-label="Search teams">
             </div>
-            <div id="roster-list"></div>
+            <div class="sort-box">
+                <svg class="sort-icon-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg>
+                <select id="teams-sort" aria-label="Sort teams">
+                    <option value="team-asc">Sort by: Team A – Z</option>
+                    <option value="team-desc">Sort by: Team Z – A</option>
+                    <option value="country-asc">Sort by: Country</option>
+                    <option value="coach-asc">Sort by: Head Coach</option>
+                </select>
+                <svg class="sort-icon-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+        </section>
+
+        <!-- Teams Cards Grid Container -->
+        <section class="teams-grid-section" aria-label="Teams Directory">
+            <div class="teams-cards-grid" id="teams-grid" aria-live="polite">
+                <div class="state"><div class="spinner" aria-hidden="true"></div><h3>Loading teams</h3></div>
+            </div>
         </section>
     </main>
 
     <!-- Add team (admin) -->
     <div id="addTeamModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="addTeamTitle">
-        <div class="modal-box">
+        <div class="modal-box modal-box-lg">
             <button type="button" class="modal-close" data-close="addTeamModal" aria-label="Close dialog">&times;</button>
             <h3 id="addTeamTitle">Add New Team</h3>
             <form id="add-team-form">
@@ -57,17 +71,127 @@
                     <input type="text" id="t-country" class="form-input" required placeholder="e.g. Pakistan">
                 </div>
                 <div class="form-group">
+                    <label for="t-type">Team Classification *</label>
+                    <select id="t-type" class="form-input">
+                        <option value="National">National</option>
+                        <option value="Domestic">Domestic</option>
+                        <option value="Franchise">Franchise</option>
+                    </select>
+                </div>
+                <div class="form-group">
                     <label for="t-coach">Head Coach</label>
-                    <input type="text" id="t-coach" class="form-input">
+                    <input type="text" id="t-coach" class="form-input" placeholder="e.g. Mike Hesson">
                 </div>
                 <div class="form-group">
                     <label for="t-manager">Manager</label>
-                    <input type="text" id="t-manager" class="form-input">
+                    <input type="text" id="t-manager" class="form-input" placeholder="e.g. Mansoor Rana">
                 </div>
+
+                <!-- Team Logo input with local picker -->
+                <div class="form-group">
+                    <label for="t-logo">Team Logo URL / Local File</label>
+                    <input type="text" id="t-logo" class="form-input" placeholder="e.g. images/teams/custom.png or pick local file below">
+                    <div class="file-picker-row">
+                        <input type="file" id="t-logo-file" accept="image/*" class="sr-only">
+                        <label for="t-logo-file" class="btn-browse-file">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                            <span>Pick from Local</span>
+                        </label>
+                        <span class="file-status" id="t-logo-status">No local file picked</span>
+                        <div class="file-thumb" id="t-logo-preview" hidden></div>
+                    </div>
+                </div>
+
+                <!-- Country Logo input with local picker -->
+                <div class="form-group">
+                    <label for="t-country-logo">Country Logo / Flag (optional)</label>
+                    <input type="text" id="t-country-logo" class="form-input" placeholder="e.g. https://flagcdn.com/... or pick local file below">
+                    <div class="file-picker-row">
+                        <input type="file" id="t-country-logo-file" accept="image/*" class="sr-only">
+                        <label for="t-country-logo-file" class="btn-browse-file">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                            <span>Pick from Local</span>
+                        </label>
+                        <span class="file-status" id="t-country-logo-status">No local file picked</span>
+                        <div class="file-thumb" id="t-country-logo-preview" hidden></div>
+                    </div>
+                </div>
+
                 <div class="form-error" id="team-error" role="alert"></div>
                 <div class="modal-actions">
                     <button type="button" class="btn btn-o btn-sm" data-close="addTeamModal">Cancel</button>
                     <button type="submit" class="btn btn-p btn-sm" id="team-submit">Add Team</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit team (admin) -->
+    <div id="editTeamModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="editTeamTitle">
+        <div class="modal-box modal-box-lg">
+            <button type="button" class="modal-close" data-close="editTeamModal" aria-label="Close dialog">&times;</button>
+            <h3 id="editTeamTitle">Edit Team</h3>
+            <form id="edit-team-form">
+                <input type="hidden" id="edit-t-original-name">
+                <div class="form-group">
+                    <label for="edit-t-name">Team Name *</label>
+                    <input type="text" id="edit-t-name" class="form-input" required placeholder="e.g. Pakistan Cricket Team">
+                </div>
+                <div class="form-group">
+                    <label for="edit-t-country">Country *</label>
+                    <input type="text" id="edit-t-country" class="form-input" required placeholder="e.g. Pakistan">
+                </div>
+                <div class="form-group">
+                    <label for="edit-t-type">Team Classification *</label>
+                    <select id="edit-t-type" class="form-input">
+                        <option value="National">National</option>
+                        <option value="Domestic">Domestic</option>
+                        <option value="Franchise">Franchise</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="edit-t-coach">Head Coach</label>
+                    <input type="text" id="edit-t-coach" class="form-input" placeholder="e.g. Mike Hesson">
+                </div>
+                <div class="form-group">
+                    <label for="edit-t-manager">Manager</label>
+                    <input type="text" id="edit-t-manager" class="form-input">
+                </div>
+
+                <!-- Team Logo input with local picker -->
+                <div class="form-group">
+                    <label for="edit-t-logo">Team Logo URL / Local File</label>
+                    <input type="text" id="edit-t-logo" class="form-input" placeholder="e.g. images/teams/custom.png or pick local file below">
+                    <div class="file-picker-row">
+                        <input type="file" id="edit-t-logo-file" accept="image/*" class="sr-only">
+                        <label for="edit-t-logo-file" class="btn-browse-file">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                            <span>Pick from Local</span>
+                        </label>
+                        <span class="file-status" id="edit-t-logo-status">No local file picked</span>
+                        <div class="file-thumb" id="edit-t-logo-preview" hidden></div>
+                    </div>
+                </div>
+
+                <!-- Country Logo input with local picker -->
+                <div class="form-group">
+                    <label for="edit-t-country-logo">Country Logo / Flag (optional)</label>
+                    <input type="text" id="edit-t-country-logo" class="form-input" placeholder="e.g. https://flagcdn.com/... or pick local file below">
+                    <div class="file-picker-row">
+                        <input type="file" id="edit-t-country-logo-file" accept="image/*" class="sr-only">
+                        <label for="edit-t-country-logo-file" class="btn-browse-file">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                            <span>Pick from Local</span>
+                        </label>
+                        <span class="file-status" id="edit-t-country-logo-status">No local file picked</span>
+                        <div class="file-thumb" id="edit-t-country-logo-preview" hidden></div>
+                    </div>
+                </div>
+
+                <div class="form-error" id="edit-team-error" role="alert"></div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-o btn-sm" data-close="editTeamModal">Cancel</button>
+                    <button type="submit" class="btn btn-p btn-sm" id="edit-team-submit">Save Changes</button>
                 </div>
             </form>
         </div>

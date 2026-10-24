@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Onboarding — CricketStats Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cabinet+Grotesk:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="app.css">
+    <style>
+        .onboard-container {
+            max-width: 520px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+        .onboard-card {
+            background: #141B17;
+            border: 1px solid #26332B;
+            border-radius: 16px;
+            padding: 36px 32px;
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
+        }
+        .team-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(183, 255, 42, 0.1);
+            border: 1px solid rgba(183, 255, 42, 0.3);
+            color: #B7FF2A;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #98A49C;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            background: #0B0F0D;
+            border: 1px solid #26332B;
+            border-radius: 8px;
+            color: #F4F7F2;
+            font-size: 15px;
+            font-family: inherit;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #B7FF2A;
+        }
+        .form-group input[disabled] {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .error-card {
+            background: rgba(255, 82, 82, 0.1);
+            border: 1px solid rgba(255, 82, 82, 0.3);
+            color: #FF8A80;
+            padding: 24px;
+            border-radius: 12px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body style="background: #0B0F0D; color: #F4F7F2; min-height: 100vh;">
+    <div id="app-header" data-variant="public"></div>
+
+    <div class="onboard-container">
+        <div id="loading-box" style="text-align: center; padding: 40px; color: #98A49C;">
+            Validating invitation credentials...
+        </div>
+
+        <div id="error-box" class="error-card" style="display: none;">
+            <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px; color: #FF5252;">Invitation Invalid or Expired</h3>
+            <p id="error-msg" style="font-size: 14px; margin-bottom: 20px;">This invitation link is not valid or has already been used.</p>
+            <a href="login.html" class="btn btn-outline" style="border-color: #36423B; color: #F4F7F2;">Go to Sign In</a>
+        </div>
+
+        <div id="form-box" class="onboard-card" style="display: none;">
+            <div class="team-pill">
+                <span>Cricket Team Assignment</span>
+            </div>
+            <h1 style="font-family: 'Cabinet Grotesk', sans-serif; font-size: 28px; font-weight: 900; margin-bottom: 8px;">Manager Registration</h1>
+            <p style="color: #98A49C; font-size: 14px; margin-bottom: 28px;">Complete your registration to access team roster management and tournament squad submissions.</p>
+
+            <form id="onboard-form">
+                <div class="form-group">
+                    <label>Assigned Cricket Team</label>
+                    <input type="text" id="assigned-team" disabled>
+                </div>
+                <div class="form-group">
+                    <label>Invited Email Address</label>
+                    <input type="text" id="invited-email" disabled>
+                </div>
+                <div class="form-group">
+                    <label>Your Full Name</label>
+                    <input type="text" id="fullname" placeholder="e.g. Jason Gillespie" required>
+                </div>
+                <div class="form-group">
+                    <label>Set Password (minimum 8 characters)</label>
+                    <input type="password" id="password" minlength="8" required>
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="confirm-password" minlength="8" required>
+                </div>
+
+                <div id="form-error" style="color: #FF5252; font-size: 13px; margin-bottom: 16px; display: none;"></div>
+
+                <button type="submit" class="btn btn-primary" id="submit-btn" style="width: 100%; height: 48px; font-size: 15px;">
+                    Activate Manager Account
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="navbar.js"></script>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const token = params.get('token');
+
+        if (!token) {
+            document.getElementById('loading-box').style.display = 'none';
+            document.getElementById('error-box').style.display = 'block';
+            document.getElementById('error-msg').textContent = 'No invitation token was provided in the URL.';
+        } else {
+            fetch(`/api/invitations/${token}`)
+            .then(r => r.json().then(data => ({ status: r.status, data })))
+            .then(({ status, data }) => {
+                document.getElementById('loading-box').style.display = 'none';
+                if (status === 200 && data.valid) {
+                    document.getElementById('assigned-team').value = data.teamName;
+                    document.getElementById('invited-email').value = data.email;
+                    document.getElementById('form-box').style.display = 'block';
+                } else {
+                    document.getElementById('error-box').style.display = 'block';
+                    document.getElementById('error-msg').textContent = data.error || 'Invitation is invalid or has expired.';
+                }
+            })
+            .catch(() => {
+                document.getElementById('loading-box').style.display = 'none';
+                document.getElementById('error-box').style.display = 'block';
+                document.getElementById('error-msg').textContent = 'Failed to connect to authentication server.';
+            });
+        }
+
+        document.getElementById('onboard-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const fullname = document.getElementById('fullname').value.trim();
+            const pwd = document.getElementById('password').value;
+            const confirm = document.getElementById('confirm-password').value;
+            const errBox = document.getElementById('form-error');
+
+            if (pwd !== confirm) {
+                errBox.textContent = 'Passwords do not match.';
+                errBox.style.display = 'block';
+                return;
+            }
+
+            errBox.style.display = 'none';
+            const btn = document.getElementById('submit-btn');
+            btn.disabled = true;
+            btn.textContent = 'Activating Account...';
+
+            fetch('/api/register/manager', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ token: token, fullname: fullname, password: pwd })
+            })
+            .then(r => r.json().then(data => ({ status: r.status, data })))
+            .then(({ status, data }) => {
+                if (status === 200 && data.success) {
+                    localStorage.setItem('cricketToken', data.token);
+                    localStorage.setItem('cricketUser', JSON.stringify(data.user));
+                    window.location.href = 'inbox.html';
+                } else {
+                    btn.disabled = false;
+                    btn.textContent = 'Activate Manager Account';
+                    errBox.textContent = data.error || 'Failed to complete registration.';
+                    errBox.style.display = 'block';
+                }
+            })
+            .catch(() => {
+                btn.disabled = false;
+                btn.textContent = 'Activate Manager Account';
+                errBox.textContent = 'Network communication error.';
+                errBox.style.display = 'block';
+            });
+        });
+    </script>
+</body>
+</html>
