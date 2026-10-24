@@ -83,6 +83,8 @@ def test_profile_update_cannot_escalate_role(client):
     assert user_data['role'] == 'admin'
     assert user_data['teamName'] is None
     assert user_data['status'] == 'active'
+    # Restore admin name
+    client.put('/api/me', json={'fullname': 'System Admin'}, headers=headers)
 
 # 3. Manager Isolation (M2, M3)
 def test_manager_cannot_modify_other_team_players(client):

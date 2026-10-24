@@ -1,7 +1,7 @@
 const { chromium } = require('C:/Users/E-TIME/pw-tmp/node_modules/playwright-core');
 const { spawn } = require('child_process');
 const fs = require('fs');
-const BASE = 'http://localhost:5055/';
+const BASE = 'http://127.0.0.1:5055/';
 const OUT = 'C:/Users/E-TIME/pw-tmp/shots';
 const results = [];
 const ok = (name, cond, extra = '') => { results.push([cond ? 'PASS' : 'FAIL', name, extra]); if (!cond) console.log('FAIL', name, extra); };
