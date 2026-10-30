@@ -25,10 +25,6 @@
                 <span>Back to Teams Directory</span>
             </a>
             <div class="roster-topbar-actions">
-                <button type="button" class="btn btn-o btn-sm" id="btn-export-csv" title="Export current squad roster as CSV">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-                    <span>Export CSV</span>
-                </button>
                 <button type="button" class="btn btn-p btn-sm admin-only" id="btn-roster-add-player" hidden>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
                     <span>Add Player</span>
@@ -110,26 +106,7 @@
                                     <span class="spec-label">Batting Position</span>
                                     <b class="spec-value" id="feat-bat-pos">—</b>
                                 </div>
-                                <div class="feat-spec-row stats-row">
-                                    <div class="stat-mini">
-                                        <small>Matches</small>
-                                        <b id="feat-matches">0</b>
-                                    </div>
-                                    <div class="stat-mini">
-                                        <small>Runs</small>
-                                        <b id="feat-runs">0</b>
-                                    </div>
-                                    <div class="stat-mini">
-                                        <small>Wickets</small>
-                                        <b id="feat-wickets">0</b>
-                                    </div>
-                                </div>
                             </div>
-
-                            <button type="button" class="btn btn-p btn-full" id="feat-btn-modal">
-                                <span>View Full Player Card</span>
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                            </button>
                         </div>
                     </div>
                 </aside>
@@ -141,14 +118,6 @@
                         <div class="roster-search-box">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                             <input type="search" id="roster-search" placeholder="Search squad players by name…" autocomplete="off" aria-label="Search players">
-                        </div>
-                        <div class="roster-sort-box">
-                            <select id="roster-sort" aria-label="Sort players">
-                                <option value="name-asc">Sort: Name A – Z</option>
-                                <option value="name-desc">Sort: Name Z – A</option>
-                                <option value="role">Sort: By Role</option>
-                                <option value="dob">Sort: Date of Birth</option>
-                            </select>
                         </div>
                     </div>
 

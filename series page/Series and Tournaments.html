@@ -1,0 +1,425 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Series and Tournaments</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Layout: pill nav, heading + Create Series, status tabs with live counts, search/format/sort bar, then equal-height series cards. Each card: status + format + type, title and season, a squad progress strip (one segment per team), a compact team list with per-team squad state, and two actions. Role preview switches what Admin, Manager and Fan can do. Dark only, lime accent. */
+  :root{
+    --bg:#050806;
+    --panel:#0a100c;
+    --panel-2:#0f1712;
+    --field:#0d1510;
+    --line:#1e2b22;
+    --line-2:#2a3b30;
+    --fg:#f3f7f1;
+    --muted:#98a89d;
+    --lime:#b4ff2c;
+    --lime-soft:rgba(180,255,44,.12);
+    --lime-line:rgba(180,255,44,.42);
+    --amber:#ffb84d;
+    --grey:#7d8c82;
+    --danger:#ff7b7b;
+    --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;
+    padding-left:max(16px,env(safe-area-inset-left,0px));
+    padding-right:max(16px,env(safe-area-inset-right,0px));
+    padding-block:16px 56px;
+  }
+  a{color:inherit;text-decoration:none}
+  svg{display:block}
+  button,input,select{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:10px}
+  .page{max-width:1400px;margin-inline:auto;display:grid;gap:26px}
+  .tnum{font-variant-numeric:tabular-nums}
+  [hidden]{display:none!important}
+
+  /* nav */
+  .nav{display:flex;align-items:center;gap:18px;padding:14px 22px;border-radius:999px;border:1px solid var(--lime-line);background:linear-gradient(180deg,#0a100c,#070b08);box-shadow:0 0 30px rgba(180,255,44,.06)}
+  .brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+  .brand i{width:42px;height:42px;border-radius:13px;background:var(--lime);color:#0a100c;display:grid;place-items:center;flex:none}
+  .brand b{color:var(--lime);font-weight:700}
+  .links{display:flex;align-items:center;gap:6px;margin-inline:auto}
+  .links a{display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;color:#cdd7d0;font-weight:500;white-space:nowrap;transition:.2s}
+  .links a svg{width:20px;height:20px}
+  .links a:hover{color:var(--fg);background:var(--panel-2)}
+  .links a.on{background:var(--lime);color:#0a100c;font-weight:700;box-shadow:0 0 22px rgba(180,255,44,.3)}
+  .user{display:flex;align-items:center;gap:12px}
+  .pillbtn{display:flex;align-items:center;gap:10px;padding:11px 18px;border-radius:999px;border:1px solid var(--line-2);background:transparent;font-size:14px;font-weight:600;cursor:pointer;transition:.2s;white-space:nowrap}
+  .pillbtn:hover{border-color:var(--lime);color:var(--lime)}
+  .pillbtn svg{width:20px;height:20px}
+  .who{position:relative;display:flex;align-items:center;gap:10px;padding:5px 14px 5px 5px;border-radius:999px;border:1px solid var(--line-2)}
+  .who:focus-within{border-color:var(--lime)}
+  .who .av{width:34px;height:34px;border-radius:50%;background:var(--lime);color:#0a100c;display:grid;place-items:center;font-weight:800;flex:none}
+  .who select{appearance:none;-webkit-appearance:none;background:transparent;border:0;outline:0;font-size:14px;font-weight:600;cursor:pointer;padding-right:18px}
+  .who select option{background:#0e1611;color:var(--fg)}
+  .who svg{position:absolute;right:12px;width:14px;height:14px;pointer-events:none}
+  .who small{position:absolute;left:52px;top:-9px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:var(--bg);padding:0 6px}
+
+  /* heading */
+  .head{position:relative;isolation:isolate;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:6px}
+  .head::before{content:"";position:absolute;z-index:-1;left:-80px;top:-60px;width:600px;height:240px;background:radial-gradient(closest-side,rgba(180,255,44,.10),transparent);pointer-events:none}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--lime)}
+  .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+  .head h1{margin:10px 0 8px;font-size:clamp(36px,5vw,58px);line-height:1;letter-spacing:-.035em;font-weight:800}
+  .head h1 span{color:var(--lime)}
+  .head p{margin:0;color:var(--muted);font-size:17px;max-width:60ch}
+  .create{display:inline-flex;align-items:center;gap:12px;padding:16px 30px;border-radius:16px;border:0;background:var(--lime);color:#0a100c;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 0 34px rgba(180,255,44,.25);transition:.2s}
+  .create:hover{transform:translateY(-1px);box-shadow:0 0 46px rgba(180,255,44,.5)}
+  .create svg{width:22px;height:22px}
+
+  /* tabs + toolbar */
+  .tabs{display:flex;flex-wrap:wrap;gap:10px}
+  .tab{display:inline-flex;align-items:center;gap:12px;padding:11px 14px 11px 20px;border-radius:999px;border:1px solid var(--line-2);background:transparent;font-size:15px;font-weight:500;cursor:pointer;color:#dbe4de;transition:.2s}
+  .tab:hover{border-color:var(--lime-line)}
+  .tab .n{min-width:28px;height:26px;padding:0 8px;border-radius:999px;background:var(--panel-2);color:var(--muted);font-size:13px;font-weight:700;display:grid;place-items:center}
+  .tab[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:#0a100c;font-weight:700;box-shadow:0 0 22px rgba(180,255,44,.25)}
+  .tab[aria-pressed="true"] .n{background:#0a100c;color:var(--lime)}
+  .bar{display:flex;gap:14px;flex-wrap:wrap}
+  .box{display:flex;align-items:center;gap:12px;min-height:54px;padding:0 18px;border-radius:14px;border:1px solid var(--line-2);background:var(--panel);transition:border-color .2s,box-shadow .2s}
+  .box:focus-within{border-color:var(--lime);box-shadow:0 0 0 4px var(--lime-soft)}
+  .box svg{width:21px;height:21px;color:#c3cec7;flex:none}
+  .search{flex:1;min-width:240px}
+  .search input{flex:1;min-width:0;height:52px;border:0;outline:0;background:transparent;font-size:15.5px}
+  .search input::placeholder{color:#6f7f75}
+  .sel{position:relative;padding:0;min-width:200px}
+  .sel svg.l{position:absolute;left:18px;pointer-events:none}
+  .sel svg.r{position:absolute;right:16px;width:17px;height:17px;pointer-events:none}
+  .sel select{appearance:none;-webkit-appearance:none;width:100%;height:52px;padding:0 44px 0 50px;border:0;outline:0;background:transparent;font-size:15.5px;cursor:pointer}
+  .sel select option{background:#0e1611;color:var(--fg)}
+
+  /* cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:22px;align-items:stretch}
+  .card{display:flex;flex-direction:column;gap:18px;padding:22px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel),#080d0a);min-width:0;transition:border-color .25s,box-shadow .25s,opacity .25s,transform .25s}
+  .card:hover{border-color:var(--lime-line);box-shadow:0 20px 40px -26px rgba(180,255,44,.35)}
+  .card.gone{opacity:0;transform:scale(.97)}
+  .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .stwrap{position:relative}
+  .st{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:999px;border:1px solid var(--lime-line);background:var(--lime-soft);color:var(--lime);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:default}
+  .st i{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+  .st[data-s="running"]{background:var(--lime);color:#0a100c;border-color:var(--lime)}
+  .st[data-s="running"] i{animation:pulse 1.6s ease-in-out infinite}
+  .st[data-s="finished"]{background:rgba(125,140,130,.12);border-color:var(--line-2);color:#b4c0b8}
+  .st[data-s="finished"] i{box-shadow:none}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .st.edit{cursor:pointer}
+  .st.edit::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);margin-left:2px}
+  .menu{position:absolute;z-index:6;left:0;top:calc(100% + 8px);min-width:210px;padding:8px;border-radius:14px;border:1px solid var(--line-2);background:#0e1611;box-shadow:0 20px 40px -10px #000}
+  .menu small{display:block;padding:6px 10px 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .menu button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;border-radius:10px;background:transparent;font-size:14.5px;cursor:pointer;text-align:left}
+  .menu button:hover{background:var(--lime-soft)}
+  .menu button[aria-checked="true"]{color:var(--lime);font-weight:600}
+  .menu button i{width:8px;height:8px;border-radius:50%;background:currentColor}
+  .tag{padding:6px 13px;border-radius:999px;border:1px solid var(--line-2);font-size:12.5px;font-weight:600;color:#dbe4de}
+  .tag.mut{color:var(--muted);font-weight:500}
+  .tools{margin-left:auto;display:flex;gap:8px}
+  .ib{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;border:1px solid var(--line-2);background:transparent;color:#cbd6cf;cursor:pointer;transition:.2s}
+  .ib svg{width:18px;height:18px}
+  .ib.ed:hover{color:var(--lime);border-color:var(--lime-line)}
+  .ib.rm:hover{color:var(--danger);border-color:rgba(255,123,123,.6)}
+
+  .ttl{display:flex;align-items:center;gap:16px}
+  .trophy{width:62px;height:62px;border-radius:50%;border:2px solid var(--lime);background:radial-gradient(circle at 50% 35%,rgba(180,255,44,.16),rgba(180,255,44,.03));color:var(--lime);display:grid;place-items:center;flex:none;box-shadow:0 0 22px rgba(180,255,44,.2)}
+  .trophy svg{width:30px;height:30px}
+  .ttl h3{margin:0;font-size:22px;line-height:1.15;font-weight:700;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px;color:var(--muted);font-size:14.5px}
+  .meta span{display:inline-flex;align-items:center;gap:8px}
+  .meta svg{width:17px;height:17px;color:var(--lime)}
+
+  .prog .lab{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .prog .lab b{color:var(--fg);font-size:14px;letter-spacing:0;text-transform:none;font-weight:600}
+  .segs{display:flex;gap:6px}
+  .segs i{flex:1;height:7px;border-radius:4px;background:#1b261e}
+  .segs i[data-s="draft"]{background:var(--amber)}
+  .segs i[data-s="submitted"]{background:rgba(180,255,44,.55)}
+  .segs i[data-s="finalized"]{background:var(--lime);box-shadow:0 0 8px rgba(180,255,44,.5)}
+
+  .teams{display:grid;gap:8px;align-content:start}
+  .tr{display:flex;align-items:center;gap:14px;padding:8px 8px 8px 8px;border-radius:14px;border:1px solid var(--line);background:rgba(11,17,13,.85);min-height:56px}
+  .tr .medal{width:38px;height:38px;border-radius:50%;overflow:hidden;flex:none;border:1.5px solid var(--line-2)}
+  .tr .medal svg{width:100%;height:100%}
+  .tr b{font-size:15.5px;font-weight:600;min-width:0;overflow-wrap:anywhere;flex:1}
+  .tr.mine{border-color:var(--lime-line);background:rgba(180,255,44,.05)}
+  .sq{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);white-space:nowrap}
+  .sq i{width:8px;height:8px;border-radius:50%;background:var(--grey)}
+  .sq[data-s="draft"]{color:var(--amber)} .sq[data-s="draft"] i{background:var(--amber)}
+  .sq[data-s="submitted"]{color:#d4f58f} .sq[data-s="submitted"] i{background:#a6e63a}
+  .sq[data-s="finalized"]{color:var(--lime)} .sq[data-s="finalized"] i{background:var(--lime);box-shadow:0 0 8px var(--lime)}
+  .act{height:34px;padding:0 14px;border-radius:10px;border:1px solid var(--lime-line);background:transparent;color:var(--lime);font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;transition:.2s}
+  .act:hover{background:var(--lime-soft)}
+  .act svg{width:15px;height:15px}
+  .more{justify-self:start;border:0;background:transparent;color:var(--lime);font-size:14px;font-weight:600;cursor:pointer;padding:6px 4px}
+  .more:hover{text-decoration:underline;text-underline-offset:3px}
+
+  .foot{margin-top:auto;display:grid;grid-template-columns:1fr auto;gap:12px}
+  .foot.one{grid-template-columns:1fr}
+  .fb{height:52px;padding:0 24px;border-radius:14px;font-size:15.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:12px;transition:.2s;white-space:nowrap}
+  .fb svg{width:20px;height:20px}
+  .fb.pri{border:1px solid var(--lime-line);background:rgba(180,255,44,.06);color:var(--lime)}
+  .fb.pri:hover{background:var(--lime);color:#0a100c;box-shadow:0 0 24px rgba(180,255,44,.3)}
+  .fb.sec{border:1px solid var(--line-2);background:transparent}
+  .fb.sec:hover{border-color:var(--lime-line);color:var(--lime)}
+
+  .empty{grid-column:1/-1;padding:64px 20px;text-align:center;border:1px dashed var(--line-2);border-radius:22px;color:var(--muted)}
+  .empty b{display:block;color:var(--fg);font-size:19px;margin-bottom:6px}
+
+  .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);display:flex;align-items:center;gap:16px;padding:12px 14px 12px 22px;border-radius:999px;background:#101a13;border:1px solid var(--lime-line);font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100vw - 32px);z-index:8}
+  .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  .toast button{border:0;background:var(--lime-soft);color:var(--lime);font-weight:700;padding:7px 14px;border-radius:999px;cursor:pointer}
+  .note{margin:0;text-align:center;color:var(--muted);font-size:13px}
+
+  @media (max-width:1100px){
+    .links a{padding:12px 14px}
+  }
+  @media (max-width:900px){
+    .nav{flex-wrap:wrap;border-radius:28px;padding:14px 16px;gap:12px}
+    .links{order:3;width:100%;margin:0;overflow-x:auto;padding-bottom:2px}
+    .user{margin-left:auto}
+  }
+  @media (max-width:640px){
+    .pillbtn span{display:none}
+    .pillbtn{padding:11px}
+    .create{width:100%;justify-content:center}
+    .sel{min-width:0;flex:1 1 100%}
+    .card{padding:18px 16px}
+    .tr{flex-wrap:wrap}
+    .tr .sq{margin-left:auto}
+    .tr .act{width:100%;justify-content:center}
+    .foot{grid-template-columns:1fr}
+    .trophy{width:52px;height:52px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<!-- flag sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="uj" viewBox="0 0 60 40"><rect width="60" height="40" fill="#0b2a7a"/><path d="M0 0 60 40M60 0 0 40" stroke="#fff" stroke-width="8"/><path d="M0 0 60 40M60 0 0 40" stroke="#d6262e" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#d6262e" stroke-width="8"/></symbol>
+    <symbol id="star" viewBox="-5 -5 10 10"><path d="M0-4.6 1.1-1.5 4.4-1.4 1.8.6 2.7 3.7 0 1.9-2.7 3.7-1.8.6-4.4-1.4-1.1-1.5Z"/></symbol>
+    <symbol id="f-india" viewBox="0 0 60 40"><rect width="60" height="13.4" fill="#ff9933"/><rect y="13.3" width="60" height="13.4" fill="#fff"/><rect y="26.6" width="60" height="13.4" fill="#138808"/><circle cx="30" cy="20" r="5.2" fill="none" stroke="#1a2a8c" stroke-width="1.2"/><circle cx="30" cy="20" r="1.1" fill="#1a2a8c"/><path d="M30 14.8v10.4M24.8 20h10.4M26.3 16.3l7.4 7.4M33.7 16.3l-7.4 7.4" stroke="#1a2a8c" stroke-width=".6"/></symbol>
+    <symbol id="f-australia" viewBox="0 0 60 40"><rect width="60" height="40" fill="#0b2a7a"/><svg x="0" y="0" width="30" height="20" viewBox="0 0 60 40"><use href="#uj"/></svg><g fill="#fff"><use href="#star" x="15" y="30" width="9" height="9" transform="translate(-4.5 -4.5)"/><use href="#star" x="45" y="8" width="4.4" height="4.4" transform="translate(-2.2 -2.2)"/><use href="#star" x="52" y="17" width="4.4" height="4.4" transform="translate(-2.2 -2.2)"/><use href="#star" x="45" y="31" width="4.4" height="4.4" transform="translate(-2.2 -2.2)"/><use href="#star" x="38" y="19" width="4.4" height="4.4" transform="translate(-2.2 -2.2)"/></g></symbol>
+    <symbol id="f-pakistan" viewBox="0 0 60 40"><rect width="60" height="40" fill="#01411c"/><rect width="15" height="40" fill="#fff"/><circle cx="38" cy="20" r="10" fill="#fff"/><circle cx="41" cy="18.4" r="8.4" fill="#01411c"/><use href="#star" x="45.5" y="14.5" width="7" height="7" transform="translate(-3.5 -3.5) rotate(18 45.5 14.5)" fill="#fff"/></symbol>
+    <symbol id="f-newzealand" viewBox="0 0 60 40"><rect width="60" height="40" fill="#00247d"/><svg x="0" y="0" width="30" height="20" viewBox="0 0 60 40"><use href="#uj"/></svg><g fill="#cc142b" stroke="#fff" stroke-width=".7"><use href="#star" x="45" y="8" width="5.4" height="5.4" transform="translate(-2.7 -2.7)"/><use href="#star" x="52" y="19" width="5.4" height="5.4" transform="translate(-2.7 -2.7)"/><use href="#star" x="40" y="21" width="5" height="5" transform="translate(-2.5 -2.5)"/><use href="#star" x="46" y="32" width="5.8" height="5.8" transform="translate(-2.9 -2.9)"/></g></symbol>
+    <symbol id="f-england" viewBox="0 0 60 40"><rect width="60" height="40" fill="#fff"/><path d="M30 0v40M0 20h60" stroke="#cf142b" stroke-width="8"/></symbol>
+    <symbol id="f-srilanka" viewBox="0 0 60 40"><rect width="60" height="40" fill="#f5b800"/><rect x="4" y="4" width="6" height="32" fill="#00534e"/><rect x="11" y="4" width="6" height="32" fill="#eb7400"/><rect x="19" y="4" width="37" height="32" fill="#8d153a"/><path d="M26 28V14h5l3 2 3-2h5v14M30 22h10" stroke="#f5b800" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="f-bangladesh" viewBox="0 0 60 40"><rect width="60" height="40" fill="#006a4e"/><circle cx="27" cy="20" r="11" fill="#f42a41"/></symbol>
+    <symbol id="f-afghanistan" viewBox="0 0 60 40"><rect width="20" height="40" fill="#000"/><rect x="20" width="20" height="40" fill="#d32011"/><rect x="40" width="20" height="40" fill="#007a36"/><circle cx="30" cy="20" r="7" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="30" cy="20" r="2.4" fill="#fff"/></symbol>
+  </defs>
+</svg>
+
+<div class="page">
+
+  <header class="nav">
+    <a class="brand" href="#" aria-label="CricketStats Pro">
+      <i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.5 18.5 18.5 5.5M9 21l12-12"/></svg></i>
+      <span>CricketStats <b>Pro</b></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>Dashboard</a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg>Players</a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14.2c2.4 0 4 1.7 4 4.2"/></svg>Teams</a>
+      <a class="on" href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v6a4 4 0 0 1-8 0V4ZM8 6H4.5c0 3 1.2 4.5 3.5 4.8M16 6h3.5c0 3-1.2 4.5-3.5 4.8M12 14v3.5M8.5 20h7M10 17.5h4"/></svg>Series</a>
+    </nav>
+    <div class="user">
+      <button class="pillbtn" type="button" id="console"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg><span>Console</span></button>
+      <label class="who">
+        <small>Preview as</small>
+        <span class="av" id="av">A</span>
+        <select id="role" aria-label="Preview as role">
+          <option value="admin">Admin</option>
+          <option value="manager">Manager · Pakistan</option>
+          <option value="fan">Fan</option>
+        </select>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </label>
+      <button class="pillbtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M14 8l4 4-4 4M18 12H9"/></svg><span>Sign Out</span></button>
+    </div>
+  </header>
+
+  <section class="head">
+    <div>
+      <span class="eyebrow">Tournaments &amp; series</span>
+      <h1>Series &amp; <span>Tournaments</span></h1>
+      <p id="sub">Track tournaments, schedule statuses, and select team squads from player rosters.</p>
+    </div>
+    <button class="create" type="button" id="create"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Create Series</button>
+  </section>
+
+  <section aria-label="Filter series" style="display:grid;gap:16px">
+    <div class="tabs" id="tabs" role="group" aria-label="Status"></div>
+    <div class="bar">
+      <label class="box search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="q" type="search" placeholder="Search by series name, team or season…" autocomplete="off" aria-label="Search series">
+      </label>
+      <div class="box sel">
+        <svg class="l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 18.4 18.4 5.6M8.5 20.2 20.2 8.5"/></svg>
+        <select id="fmt" aria-label="Format">
+          <option value="">All Formats</option><option>T20</option><option>ODI</option><option>T10</option><option>TEST</option>
+        </select>
+        <svg class="r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+      <div class="box sel">
+        <svg class="l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h5M17 14v6m0 0-2.5-2.5M17 20l2.5-2.5"/></svg>
+        <select id="sort" aria-label="Sort">
+          <option value="new">Newest First</option><option value="old">Oldest First</option><option value="az">Name A – Z</option>
+        </select>
+        <svg class="r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid" id="grid" aria-live="polite"></section>
+  <p class="note">Sample series for this preview. Use “Preview as” to see what Admin, Manager and Fan can do.</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="tmsg"></span><button type="button" id="undo" hidden>Undo</button></div>
+
+<script>
+(function(){
+  var MY_TEAM="Pakistan Cricket Team";
+  var S=[
+    {id:1,name:"ICC T20 World Cup 2026",status:"upcoming",format:"T20",type:"Tournament",season:"2026/27",teams:[
+      {n:"Afghanistan Cricket Team",f:"afghanistan",sq:"none"},{n:"Australian Cricket Team",f:"australia",sq:"draft"},
+      {n:"England Cricket Team",f:"england",sq:"submitted"},{n:"Indian Cricket Team",f:"india",sq:"none"}]},
+    {id:2,name:"Pakistan vs New Zealand Series",status:"running",format:"ODI",type:"Bilateral",season:"2026/27",teams:[
+      {n:"Pakistan Cricket Team",f:"pakistan",sq:"submitted"},{n:"New Zealand Cricket Team",f:"newzealand",sq:"draft"}]},
+    {id:3,name:"Asia Cup 2025",status:"finished",format:"T20",type:"Tournament",season:"2025",teams:[
+      {n:"Pakistan Cricket Team",f:"pakistan",sq:"finalized"},{n:"Indian Cricket Team",f:"india",sq:"finalized"},
+      {n:"Sri Lanka Cricket Team",f:"srilanka",sq:"finalized"},{n:"Bangladesh Cricket Team",f:"bangladesh",sq:"finalized"},
+      {n:"Afghanistan Cricket Team",f:"afghanistan",sq:"finalized"}]}
+  ];
+  var SQL={none:"Not started",draft:"Draft",submitted:"Submitted",finalized:"Finalized"};
+  var STL={upcoming:"Upcoming",running:"Running",finished:"Finished"};
+  var $=function(i){return document.getElementById(i)};
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})};
+  var state={tab:"all",open:{},menu:null,removed:null,timer:null};
+  var ICON={
+    trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v6a4 4 0 0 1-8 0V4ZM8 6H4.5c0 3 1.2 4.5 3.5 4.8M16 6h3.5c0 3-1.2 4.5-3.5 4.8M12 14v3.5M8.5 20h7M10 17.5h4"/></svg>',
+    cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>',
+    users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14.2c2.4 0 4 1.7 4 4.2"/></svg>',
+    edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17l-1 3Z"/></svg>',
+    del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12.5h9.4L17.5 7"/></svg>',
+    eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>',
+    pick:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M18 8v6M15 11h6"/></svg>'
+  };
+  var role=function(){return $('role').value};
+  var isAdmin=function(){return role()==='admin'};
+
+  function say(m,undo){
+    $('tmsg').textContent=m;$('undo').hidden=!undo;
+    $('toast').classList.add('show');clearTimeout(state.timer);
+    state.timer=setTimeout(function(){$('toast').classList.remove('show')},undo?5200:2600);
+  }
+
+  function visible(){
+    var t=$('q').value.trim().toLowerCase(),f=$('fmt').value,s=$('sort').value;
+    var list=S.filter(function(x){
+      var hay=(x.name+' '+x.season+' '+x.teams.map(function(y){return y.n}).join(' ')).toLowerCase();
+      return (!t||hay.indexOf(t)>-1)&&(!f||x.format===f);
+    });
+    list.sort(function(a,b){
+      if(s==='az')return a.name.localeCompare(b.name);
+      var d=parseInt(b.season)-parseInt(a.season)||b.id-a.id;
+      return s==='old'?-d:d;
+    });
+    return list;
+  }
+
+  function renderTabs(){
+    var base=S.filter(function(x){var f=$('fmt').value;return !f||x.format===f});
+    var defs=[["all","All Series"],["running","Running"],["upcoming","Upcoming"],["finished","Finished"]];
+    $('tabs').innerHTML=defs.map(function(d){
+      var n=d[0]==='all'?base.length:base.filter(function(x){return x.status===d[0]}).length;
+      return '<button type="button" class="tab" data-t="'+d[0]+'" aria-pressed="'+(state.tab===d[0])+'">'+d[1]+'<span class="n tnum">'+n+'</span></button>';
+    }).join('');
+  }
+
+  function teamRow(x,t){
+    var mine=role()==='manager'&&t.n===MY_TEAM&&x.status!=='finished';
+    var canPick=mine&&t.sq!=='finalized';
+    var btn=canPick?'<button type="button" class="act" data-a="pick" data-id="'+x.id+'" data-t="'+esc(t.n)+'">'+ICON.pick+(t.sq==='none'?'Select squad':'Edit squad')+'</button>':'';
+    return '<div class="tr'+(mine?' mine':'')+'"><span class="medal"><svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#f-'+t.f+'"/></svg></span>'+
+      '<b>'+esc(t.n)+(mine?' <span style="color:var(--lime);font-weight:500;font-size:12.5px">· your team</span>':'')+'</b>'+
+      '<span class="sq" data-s="'+t.sq+'"><i></i>'+SQL[t.sq]+'</span>'+btn+'</div>';
+  }
+
+  function card(x){
+    var open=!!state.open[x.id],LIM=4,shown=open?x.teams:x.teams.slice(0,LIM);
+    var ready=x.teams.filter(function(t){return t.sq==='submitted'||t.sq==='finalized'}).length;
+    var adm=isAdmin();
+    var stBtn=adm
+      ?'<button type="button" class="st edit" data-s="'+x.status+'" data-a="menu" data-id="'+x.id+'" aria-haspopup="menu" aria-expanded="'+(state.menu===x.id)+'"><i></i>'+STL[x.status]+'</button>'
+      :'<span class="st" data-s="'+x.status+'"><i></i>'+STL[x.status]+'</span>';
+    var menu=(adm&&state.menu===x.id)?'<div class="menu" role="menu"><small>Move series to</small>'+
+      ['upcoming','running','finished'].map(function(s){return '<button type="button" role="menuitemradio" aria-checked="'+(x.status===s)+'" data-a="set" data-id="'+x.id+'" data-v="'+s+'"><i></i>'+STL[s]+'</button>'}).join('')+'</div>':'';
+    return '<article class="card" data-id="'+x.id+'">'+
+      '<div class="top"><div class="stwrap">'+stBtn+menu+'</div><span class="tag">'+esc(x.format)+'</span><span class="tag mut">'+esc(x.type)+'</span>'+
+        (adm?'<div class="tools"><button class="ib ed" type="button" data-a="edit" data-id="'+x.id+'" aria-label="Edit '+esc(x.name)+'">'+ICON.edit+'</button><button class="ib rm" type="button" data-a="del" data-id="'+x.id+'" aria-label="Delete '+esc(x.name)+'">'+ICON.del+'</button></div>':'')+
+      '</div>'+
+      '<div class="ttl"><span class="trophy">'+ICON.trophy+'</span><div><h3>'+esc(x.name)+'</h3><div class="meta"><span>'+ICON.cal+esc(x.season)+'</span><span>'+ICON.users+x.teams.length+' participating teams</span></div></div></div>'+
+      '<div class="prog"><div class="lab"><span>Squads ready</span><b class="tnum">'+ready+' of '+x.teams.length+'</b></div><div class="segs">'+x.teams.map(function(t){return '<i data-s="'+t.sq+'" title="'+esc(t.n)+': '+SQL[t.sq]+'"></i>'}).join('')+'</div></div>'+
+      '<div class="teams">'+shown.map(function(t){return teamRow(x,t)}).join('')+
+        (x.teams.length>LIM?'<button type="button" class="more" data-a="more" data-id="'+x.id+'">'+(open?'Show fewer teams':'Show '+(x.teams.length-LIM)+' more team'+(x.teams.length-LIM>1?'s':''))+'</button>':'')+'</div>'+
+      '<div class="foot'+(adm?'':' one')+'"><button type="button" class="fb pri" data-a="view" data-id="'+x.id+'">'+ICON.eye+'View full squads</button>'+
+        (adm?'<button type="button" class="fb sec" data-a="conf" data-id="'+x.id+'">'+ICON.users+'Configure teams</button>':'')+'</div>'+
+    '</article>';
+  }
+
+  function render(){
+    renderTabs();
+    var list=visible().filter(function(x){return state.tab==='all'||x.status===state.tab});
+    $('grid').innerHTML=list.length?list.map(card).join(''):
+      '<div class="empty"><b>No series found</b>'+(S.length?'Try another status, format or search.':(isAdmin()?'Create the first series to get started.':'No series have been created yet.'))+'</div>';
+    $('create').hidden=!isAdmin();
+    $('console').hidden=!isAdmin();
+    var r=role();
+    $('av').textContent=r==='admin'?'A':r==='manager'?'M':'F';
+    $('sub').textContent=r==='fan'?'Browse tournaments, statuses and finalized squads.':r==='manager'?'Follow your series and submit squads for your team.':'Track tournaments, schedule statuses, and select team squads from player rosters.';
+  }
+
+  var find=function(id){return S.find(function(x){return x.id===+id})};
+
+  $('tabs').addEventListener('click',function(e){var b=e.target.closest('.tab');if(!b)return;state.tab=b.dataset.t;render()});
+  ['q','fmt','sort'].forEach(function(i){$(i).addEventListener(i==='q'?'input':'change',render)});
+  $('role').addEventListener('change',function(){state.menu=null;render()});
+  $('create').addEventListener('click',function(){say('The Create New Series dialog opens here.')});
+  $('console').addEventListener('click',function(){say('Admin console opens here.')});
+
+  $('grid').addEventListener('click',function(e){
+    var b=e.target.closest('[data-a]');if(!b)return;
+    var a=b.dataset.a,x=find(b.dataset.id);
+    if(a==='menu'){state.menu=state.menu===x.id?null:x.id;render();return}
+    if(a==='set'){
+      var v=b.dataset.v,pending=x.teams.filter(function(t){return t.sq==='none'||t.sq==='draft'}).length;
+      x.status=v;state.menu=null;render();
+      say(x.name+' is now '+STL[v].toLowerCase()+'.'+(v==='running'&&pending?' '+pending+' squad'+(pending>1?'s are':' is')+' still pending.':''));
+      return;
+    }
+    if(a==='more'){state.open[x.id]=!state.open[x.id];render();return}
+    if(a==='edit')say('Edit form for '+x.name+' opens here.');
+    if(a==='view')say('Squad viewer for '+x.name+' opens here'+(role()==='fan'?' (finalized squads only).':'.'));
+    if(a==='conf')say('Team configuration for '+x.name+' opens here.');
+    if(a==='pick')say('Squad selection for '+b.dataset.t+' opens here (own team only).');
+    if(a==='del'){
+      var c=b.closest('.card');c.classList.add('gone');
+      setTimeout(function(){state.removed={x:x,i:S.indexOf(x)};S.splice(S.indexOf(x),1);render();say(x.name+' deleted.',true)},230);
+    }
+  });
+  $('undo').addEventListener('click',function(){
+    if(!state.removed)return;
+    S.splice(state.removed.i,0,state.removed.x);state.removed=null;render();say('Series restored.');
+  });
+  document.addEventListener('click',function(e){if(state.menu!==null&&!e.target.closest('.stwrap')){state.menu=null;render()}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&state.menu!==null){state.menu=null;render()}});
+
+  render();
+})();
+</script>
+
+</body></html>

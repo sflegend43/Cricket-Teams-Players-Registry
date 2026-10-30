@@ -1,0 +1,4307 @@
+[
+  {
+    "path": ".gitignore",
+    "size": 49,
+    "lines": 0,
+    "sha12": "46ab99722496",
+    "classification": "UNKNOWN"
+  },
+  {
+    "path": "admin.html",
+    "size": 73049,
+    "lines": 1839,
+    "sha12": "379d03d7abc6",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "AGENTS.md",
+    "size": 1514,
+    "lines": 10,
+    "sha12": "2f83ecb32c60",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "answer.md",
+    "size": 56557,
+    "lines": 759,
+    "sha12": "c72a0ede25e1",
+    "classification": "DOC"
+  },
+  {
+    "path": "ANSWERS.md",
+    "size": 151754,
+    "lines": 2443,
+    "sha12": "79cf61587e53",
+    "classification": "DOC"
+  },
+  {
+    "path": "app.css",
+    "size": 149145,
+    "lines": 24389,
+    "sha12": "452b2a42f798",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "app.py",
+    "size": 67942,
+    "lines": 1532,
+    "sha12": "432bd409dc9c",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "architecture.md",
+    "size": 13298,
+    "lines": 261,
+    "sha12": "172b1e69fb77",
+    "classification": "DOC"
+  },
+  {
+    "path": "auth.js",
+    "size": 3733,
+    "lines": 82,
+    "sha12": "ef158df13b9e",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "backup_db.py",
+    "size": 534,
+    "lines": 16,
+    "sha12": "a659c3688da1",
+    "classification": "UNKNOWN"
+  },
+  {
+    "path": "batsman.png",
+    "size": 109436,
+    "lines": 0,
+    "sha12": "e9abd6178e64",
+    "classification": "UNKNOWN"
+  },
+  {
+    "path": "CHANGELOG_FIXES.md",
+    "size": 4700,
+    "lines": 85,
+    "sha12": "07b67ab5b31b",
+    "classification": "DOC"
+  },
+  {
+    "path": "complete-detail.md",
+    "size": 340239,
+    "lines": 4913,
+    "sha12": "4fc11c150085",
+    "classification": "DOC"
+  },
+  {
+    "path": "complete-guide.md",
+    "size": 98431,
+    "lines": 1533,
+    "sha12": "bb690d816c0c",
+    "classification": "DOC"
+  },
+  {
+    "path": "CONSTRAINTS_IMPLEMENTATION.md",
+    "size": 30783,
+    "lines": 328,
+    "sha12": "6d702838e98b",
+    "classification": "DOC"
+  },
+  {
+    "path": "cricket.db",
+    "size": 0,
+    "lines": 0,
+    "sha12": "e3b0c44298fc",
+    "classification": "UNKNOWN"
+  },
+  {
+    "path": "cricket_anim.css",
+    "size": 169,
+    "lines": 6,
+    "sha12": "be6112657b1c",
+    "classification": "UNKNOWN"
+  },
+  {
+    "path": "cricket_registry.db",
+    "size": 0,
+    "lines": 0,
+    "sha12": "e3b0c44298fc",
+    "classification": "UNKNOWN"
+  },
+  {
+    "path": "cricket_scene.js",
+    "size": 217,
+    "lines": 6,
+    "sha12": "31a256e46540",
+    "classification": "UNKNOWN"
+  },
+  {
+    "path": "cricket_stats.db",
+    "size": 786432,
+    "lines": 0,
+    "sha12": "26f295b6a98e",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "cricket_stats.db.backup_plan2",
+    "size": 282624,
+    "lines": 0,
+    "sha12": "91d8bc0f94ea",
+    "classification": "UNKNOWN"
+  },
+  {
+    "path": "deatild.md",
+    "size": 98431,
+    "lines": 1533,
+    "sha12": "bb690d816c0c",
+    "classification": "DOC"
+  },
+  {
+    "path": "design.md",
+    "size": 30090,
+    "lines": 598,
+    "sha12": "80056a30956e",
+    "classification": "DOC"
+  },
+  {
+    "path": "detailed.md",
+    "size": 98431,
+    "lines": 1533,
+    "sha12": "bb690d816c0c",
+    "classification": "DOC"
+  },
+  {
+    "path": "dummy.png",
+    "size": 61854,
+    "lines": 0,
+    "sha12": "b7982fe1f4de",
+    "classification": "UNKNOWN"
+  },
+  {
+    "path": "dump_schema.py",
+    "size": 164,
+    "lines": 3,
+    "sha12": "09382339af59",
+    "classification": "UNKNOWN"
+  },
+  {
+    "path": "enhance.js",
+    "size": 1941,
+    "lines": 54,
+    "sha12": "144ac8aa6cdf",
+    "classification": "UNKNOWN"
+  },
+  {
+    "path": "fix_roles.py",
+    "size": 13897,
+    "lines": 289,
+    "sha12": "df59d2e18e4e",
+    "classification": "UNKNOWN"
+  },
+  {
+    "path": "implementation_plan.md",
+    "size": 301495,
+    "lines": 4334,
+    "sha12": "b812b8e41f55",
+    "classification": "DOC"
+  },
+  {
+    "path": "index.html",
+    "size": 14521,
+    "lines": 252,
+    "sha12": "e87ac95b24f1",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "landing.html",
+    "size": 30968,
+    "lines": 750,
+    "sha12": "9f159ec97fca",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "logic.js",
+    "size": 9461,
+    "lines": 263,
+    "sha12": "70e496534e1e",
+    "classification": "UNKNOWN"
+  },
+  {
+    "path": "login.css",
+    "size": 19114,
+    "lines": 661,
+    "sha12": "e3c491c5edf7",
+    "classification": "UNKNOWN"
+  },
+  {
+    "path": "login.html",
+    "size": 9465,
+    "lines": 132,
+    "sha12": "01b3c17b2264",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "login.js",
+    "size": 5861,
+    "lines": 135,
+    "sha12": "960cb4e33f50",
+    "classification": "UNKNOWN"
+  },
+  {
+    "path": "manage.py",
+    "size": 2338,
+    "lines": 62,
+    "sha12": "149f881ae0e7",
+    "classification": "UNKNOWN"
+  },
+  {
+    "path": "media.py",
+    "size": 2874,
+    "lines": 90,
+    "sha12": "a23bf9bb2785",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "memory.md",
+    "size": 6221,
+    "lines": 103,
+    "sha12": "2d560b8e8048",
+    "classification": "DOC"
+  },
+  {
+    "path": "migrations.py",
+    "size": 18283,
+    "lines": 390,
+    "sha12": "8b260359c8c0",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "navbar.css",
+    "size": 9592,
+    "lines": 322,
+    "sha12": "036d945c9b10",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "navbar.js",
+    "size": 13590,
+    "lines": 251,
+    "sha12": "29dc63dcb2a5",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "Neon Cricket Heroes Poster.png",
+    "size": 1771181,
+    "lines": 0,
+    "sha12": "9e22a7d9cc00",
+    "classification": "UNKNOWN"
+  },
+  {
+    "path": "Neon Cricket Registry Navigation Bar.png",
+    "size": 1381904,
+    "lines": 0,
+    "sha12": "eabdf47aa47f",
+    "classification": "UNKNOWN"
+  },
+  {
+    "path": "opencode.jsonc",
+    "size": 51,
+    "lines": 3,
+    "sha12": "3a1689520689",
+    "classification": "UNKNOWN"
+  },
+  {
+    "path": "parallax.js",
+    "size": 773,
+    "lines": 19,
+    "sha12": "e06bd0b53947",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "patch_all.py",
+    "size": 17804,
+    "lines": 287,
+    "sha12": "7e262fc0ea02",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "phase12.py",
+    "size": 5381,
+    "lines": 136,
+    "sha12": "0f6cf32d785e",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "plan (2).md",
+    "size": 62163,
+    "lines": 1034,
+    "sha12": "5b1196f15cfd",
+    "classification": "DOC"
+  },
+  {
+    "path": "plan-design-reference.md",
+    "size": 45611,
+    "lines": 604,
+    "sha12": "44181a872f1a",
+    "classification": "DOC"
+  },
+  {
+    "path": "players.html",
+    "size": 14329,
+    "lines": 238,
+    "sha12": "0f5fc4d8cc79",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "players.js",
+    "size": 26330,
+    "lines": 1032,
+    "sha12": "96b0f5ba7db4",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "prd.md",
+    "size": 6447,
+    "lines": 110,
+    "sha12": "26f14f8f6429",
+    "classification": "DOC"
+  },
+  {
+    "path": "print_schema.py",
+    "size": 299,
+    "lines": 9,
+    "sha12": "dcd5caa9c47f",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "profile.html",
+    "size": 13337,
+    "lines": 336,
+    "sha12": "9d5cc5daf7c8",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "rbac.py",
+    "size": 10816,
+    "lines": 308,
+    "sha12": "5b682260247b",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "README.md",
+    "size": 32,
+    "lines": 1,
+    "sha12": "d01ecf7a76ef",
+    "classification": "DOC"
+  },
+  {
+    "path": "register-manager.html",
+    "size": 8680,
+    "lines": 203,
+    "sha12": "4532c7474519",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "requirements.txt",
+    "size": 60,
+    "lines": 4,
+    "sha12": "34c87f953d28",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "reset_db.py",
+    "size": 914,
+    "lines": 28,
+    "sha12": "2be6e3790a2a",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "roster.html",
+    "size": 14315,
+    "lines": 245,
+    "sha12": "e1d0c98c3c94",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "roster.js",
+    "size": 25707,
+    "lines": 598,
+    "sha12": "14fea5a647fc",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "rules.md",
+    "size": 7130,
+    "lines": 189,
+    "sha12": "566b95a37639",
+    "classification": "DOC"
+  },
+  {
+    "path": "seed_data.py",
+    "size": 46202,
+    "lines": 554,
+    "sha12": "45781d4813ad",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "seed_players.py",
+    "size": 33633,
+    "lines": 316,
+    "sha12": "224cfa68e937",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "series.html",
+    "size": 28929,
+    "lines": 719,
+    "sha12": "07842adc1405",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "series.js",
+    "size": 79919,
+    "lines": 6624,
+    "sha12": "7705a62be52d",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "shell.js",
+    "size": 1429,
+    "lines": 44,
+    "sha12": "763191393579",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "signup.html",
+    "size": 10966,
+    "lines": 140,
+    "sha12": "03bde4377966",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "signup.js",
+    "size": 5454,
+    "lines": 121,
+    "sha12": "0150fb9a62a5",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "stadium-motion.png",
+    "size": 1909561,
+    "lines": 0,
+    "sha12": "fbd78a735f6b",
+    "classification": "UNKNOWN"
+  },
+  {
+    "path": "stadium_bg.png",
+    "size": 820548,
+    "lines": 0,
+    "sha12": "ed34bdf0f924",
+    "classification": "UNKNOWN"
+  },
+  {
+    "path": "Start_App.bat",
+    "size": 606,
+    "lines": 21,
+    "sha12": "cdec290e65b9",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "style.css",
+    "size": 134406,
+    "lines": 4456,
+    "sha12": "ebf9e6fb3b3c",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "teams.html",
+    "size": 12606,
+    "lines": 207,
+    "sha12": "ea5191bc477f",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "teams.js",
+    "size": 22597,
+    "lines": 498,
+    "sha12": "5c2a57340ccc",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "theme.md",
+    "size": 14930,
+    "lines": 478,
+    "sha12": "a8789106532a",
+    "classification": "DOC"
+  },
+  {
+    "path": "transitions.js",
+    "size": 11265,
+    "lines": 286,
+    "sha12": "d060d44e348d",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "undo.py",
+    "size": 866,
+    "lines": 17,
+    "sha12": "e4a518b13829",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": ".agents/skills/antislop/SKILL.md",
+    "size": 57827,
+    "lines": 724,
+    "sha12": "64a1ff70bafb",
+    "classification": "TOOLING"
+  },
+  {
+    "path": ".agents/skills/antislop/VERSION",
+    "size": 7,
+    "lines": 0,
+    "sha12": "ce6ddda39d58",
+    "classification": "TOOLING"
+  },
+  {
+    "path": ".agents/skills/antislop-ui/SKILL.md",
+    "size": 26844,
+    "lines": 311,
+    "sha12": "47d989277125",
+    "classification": "TOOLING"
+  },
+  {
+    "path": ".agents/skills/gravitas/PROMPT-TEMPLATE.md",
+    "size": 7317,
+    "lines": 259,
+    "sha12": "36249166729a",
+    "classification": "TOOLING"
+  },
+  {
+    "path": ".agents/skills/gravitas/SESSION_FAILURES.md",
+    "size": 125,
+    "lines": 7,
+    "sha12": "d64fbfd3f2d6",
+    "classification": "TOOLING"
+  },
+  {
+    "path": ".agents/skills/gravitas/SKILL.md",
+    "size": 6219,
+    "lines": 184,
+    "sha12": "093c91dd12d1",
+    "classification": "TOOLING"
+  },
+  {
+    "path": ".agents/skills/gravitas/agents/coordinator.md",
+    "size": 346,
+    "lines": 8,
+    "sha12": "58d470502f56",
+    "classification": "TOOLING"
+  },
+  {
+    "path": ".agents/skills/gravitas/agents/explore.md",
+    "size": 5751,
+    "lines": 158,
+    "sha12": "84baceb7c8b5",
+    "classification": "TOOLING"
+  },
+  {
+    "path": ".agents/skills/gravitas/agents/general.md",
+    "size": 4927,
+    "lines": 195,
+    "sha12": "857d23d93969",
+    "classification": "TOOLING"
+  },
+  {
+    "path": ".agents/skills/gravitas/agents/plan.md",
+    "size": 8613,
+    "lines": 273,
+    "sha12": "fa3390be7375",
+    "classification": "TOOLING"
+  },
+  {
+    "path": ".agents/skills/gravitas/agents/verify.md",
+    "size": 5057,
+    "lines": 208,
+    "sha12": "d70fe0ec1d4d",
+    "classification": "TOOLING"
+  },
+  {
+    "path": ".agents/skills/gravitas/references/delegation.md",
+    "size": 2489,
+    "lines": 74,
+    "sha12": "61937ae4b7ba",
+    "classification": "TOOLING"
+  },
+  {
+    "path": ".agents/skills/gravitas/references/model-routing.md",
+    "size": 2701,
+    "lines": 70,
+    "sha12": "cd2eca27dd9f",
+    "classification": "TOOLING"
+  },
+  {
+    "path": ".agents/skills/gravitas/references/reasoning.md",
+    "size": 2356,
+    "lines": 59,
+    "sha12": "9e1337506831",
+    "classification": "TOOLING"
+  },
+  {
+    "path": ".agents/skills/gravitas/references/reconnaissance.md",
+    "size": 1739,
+    "lines": 51,
+    "sha12": "bf160c414fc4",
+    "classification": "TOOLING"
+  },
+  {
+    "path": ".agents/skills/gravitas/references/recovery.md",
+    "size": 2586,
+    "lines": 63,
+    "sha12": "7fe2bea4b7ac",
+    "classification": "TOOLING"
+  },
+  {
+    "path": ".agents/skills/gravitas/references/task-contract.md",
+    "size": 2928,
+    "lines": 75,
+    "sha12": "b15072aab6a4",
+    "classification": "TOOLING"
+  },
+  {
+    "path": ".agents/skills/gravitas/references/verification.md",
+    "size": 5191,
+    "lines": 136,
+    "sha12": "8d4947521dff",
+    "classification": "TOOLING"
+  },
+  {
+    "path": ".agents/skills/gravitas/resources/adversarial-critique.md",
+    "size": 5921,
+    "lines": 198,
+    "sha12": "b2c03af1286e",
+    "classification": "TOOLING"
+  },
+  {
+    "path": ".agents/skills/gravitas/resources/anti-rationalization.md",
+    "size": 9186,
+    "lines": 314,
+    "sha12": "a047f1dcc71c",
+    "classification": "TOOLING"
+  },
+  {
+    "path": ".agents/skills/gravitas/resources/context-management.md",
+    "size": 5747,
+    "lines": 208,
+    "sha12": "d2c11c932fd9",
+    "classification": "TOOLING"
+  },
+  {
+    "path": ".agents/skills/gravitas/resources/gemini-native.md",
+    "size": 7360,
+    "lines": 260,
+    "sha12": "fa58c2fbc576",
+    "classification": "TOOLING"
+  },
+  {
+    "path": ".agents/skills/gravitas/resources/memory-protocol.md",
+    "size": 6087,
+    "lines": 219,
+    "sha12": "5823bca48952",
+    "classification": "TOOLING"
+  },
+  {
+    "path": ".agents/skills/gravitas/resources/persona-protocol.md",
+    "size": 5877,
+    "lines": 216,
+    "sha12": "986576c41ea3",
+    "classification": "TOOLING"
+  },
+  {
+    "path": ".agents/skills/gravitas/resources/subagent-patterns.md",
+    "size": 6290,
+    "lines": 214,
+    "sha12": "4f04de650476",
+    "classification": "TOOLING"
+  },
+  {
+    "path": ".agents/skills/gravitas/resources/tool-orchestration.md",
+    "size": 6238,
+    "lines": 246,
+    "sha12": "d5b999cfda8f",
+    "classification": "TOOLING"
+  },
+  {
+    "path": ".agents/skills/gravitas/resources/verification-engine.md",
+    "size": 7427,
+    "lines": 268,
+    "sha12": "fd97af49b923",
+    "classification": "TOOLING"
+  },
+  {
+    "path": ".agents/skills/gravitas/scripts/detect_project.py",
+    "size": 3201,
+    "lines": 109,
+    "sha12": "b410f0c9c916",
+    "classification": "TOOLING"
+  },
+  {
+    "path": ".agents/skills/gravitas/scripts/doctor.py",
+    "size": 2192,
+    "lines": 58,
+    "sha12": "9a7d41578134",
+    "classification": "TOOLING"
+  },
+  {
+    "path": ".agents/skills/gravitas/scripts/run-checks.sh",
+    "size": 4772,
+    "lines": 0,
+    "sha12": "cc599260fd8d",
+    "classification": "TOOLING"
+  },
+  {
+    "path": ".agents/skills/gravitas/scripts/verify.py",
+    "size": 4189,
+    "lines": 127,
+    "sha12": "1b7afabe5687",
+    "classification": "TOOLING"
+  },
+  {
+    "path": ".agents/skills/gravitas/scripts/verify.sh",
+    "size": 8449,
+    "lines": 0,
+    "sha12": "810cc10410e1",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "backups/cricket_stats_backup_20261024_172956.db",
+    "size": 135168,
+    "lines": 0,
+    "sha12": "ea027f8bbc4f",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "console/System Administration.html",
+    "size": 50430,
+    "lines": 709,
+    "sha12": "76d0383e9bc3",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Create Series/Create New Series.html",
+    "size": 30256,
+    "lines": 420,
+    "sha12": "4c8ee05da219",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Dash Board/Cricket Registry Dashboard.html",
+    "size": 25152,
+    "lines": 336,
+    "sha12": "58e27fb25f4a",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Dash Board/Neon Cricket Analytics Dashboard.png",
+    "size": 1453832,
+    "lines": 0,
+    "sha12": "bc5044ebabcc",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Data Seed/seed_data.py",
+    "size": 46202,
+    "lines": 554,
+    "sha12": "45781d4813ad",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "dossier_work/analyze_data_distribution.py",
+    "size": 2818,
+    "lines": 77,
+    "sha12": "62851c260806",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "dossier_work/data_profile.json",
+    "size": 66609,
+    "lines": 2759,
+    "sha12": "86aec7a45950",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "dossier_work/db_analysis.json",
+    "size": 87359,
+    "lines": 3313,
+    "sha12": "58b5aa152fce",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "dossier_work/db_copy.sqlite",
+    "size": 786432,
+    "lines": 0,
+    "sha12": "4095d766d2c8",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "dossier_work/db_copy.sqlite-shm",
+    "size": 32768,
+    "lines": 0,
+    "sha12": "fd4c9fda9cd3",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "dossier_work/db_copy.sqlite-wal",
+    "size": 0,
+    "lines": 0,
+    "sha12": "e3b0c44298fc",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "dossier_work/extract_full_schema.py",
+    "size": 1933,
+    "lines": 54,
+    "sha12": "0c88430c0448",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "dossier_work/full_schema.json",
+    "size": 43159,
+    "lines": 1629,
+    "sha12": "8000e751eb1c",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "dossier_work/inspect_users.py",
+    "size": 895,
+    "lines": 22,
+    "sha12": "602de32af52d",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "dossier_work/print_data_insights.py",
+    "size": 2359,
+    "lines": 62,
+    "sha12": "4999530851c1",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "dossier_work/print_schema_details.py",
+    "size": 479,
+    "lines": 13,
+    "sha12": "921e0219a8ac",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "dossier_work/print_summary.py",
+    "size": 1440,
+    "lines": 47,
+    "sha12": "7bdb9a06ab50",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "dossier_work/step1_db_snapshot.py",
+    "size": 5810,
+    "lines": 175,
+    "sha12": "a9de2aaf1bfe",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "dossier_work/step2_workspace_inventory.py",
+    "size": 3398,
+    "lines": 86,
+    "sha12": "6eea1de624ad",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "images/login-hero.png",
+    "size": 1652939,
+    "lines": 0,
+    "sha12": "204d921ea5c3",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "images/teams/afghanistan-cricket-logo.png",
+    "size": 42841,
+    "lines": 0,
+    "sha12": "dcdb8ba449af",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "images/teams/australia-cricket-logo.png",
+    "size": 76410,
+    "lines": 0,
+    "sha12": "43d26d793029",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "images/teams/bangladesh-cricket-logo.png",
+    "size": 28178,
+    "lines": 0,
+    "sha12": "34288c678c16",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "images/teams/england-cricket-logo.png",
+    "size": 766105,
+    "lines": 0,
+    "sha12": "16322aa62a19",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "images/teams/india-cricket-logo.png",
+    "size": 38740,
+    "lines": 0,
+    "sha12": "1448f03ffd1c",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "images/teams/new-zealand-cricket-logo.png",
+    "size": 636526,
+    "lines": 0,
+    "sha12": "8df75c8666ab",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "images/teams/pakistan-cricket-logo.png",
+    "size": 9901,
+    "lines": 0,
+    "sha12": "bd296cc09c19",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "images/teams/south-africa-cricket-logo.png",
+    "size": 27122,
+    "lines": 0,
+    "sha12": "f3cbfd076cb9",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "images/teams/sri-lanka-cricket-logo.png",
+    "size": 39618,
+    "lines": 0,
+    "sha12": "83e796c13601",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "images/teams/west-indies-cricket-logo.png",
+    "size": 67115,
+    "lines": 0,
+    "sha12": "29367f234283",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "images/uploads/218d0837d6a21ac8.png",
+    "size": 23,
+    "lines": 0,
+    "sha12": "9003729fc78d",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "images/uploads/a3232a37f76b982b.png",
+    "size": 23,
+    "lines": 0,
+    "sha12": "9003729fc78d",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "images/uploads/d20f1aac7e7626fb.png",
+    "size": 23,
+    "lines": 0,
+    "sha12": "9003729fc78d",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "images/uploads/db7ed0f91dd38c5d.png",
+    "size": 23,
+    "lines": 0,
+    "sha12": "9003729fc78d",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "images/uploads/avatars/376909b12fec4afa86aaf14d345c5920.jpg",
+    "size": 23501,
+    "lines": 0,
+    "sha12": "ef58e4f38b4a",
+    "classification": "ACTIVE"
+  },
+  {
+    "path": "lib/utils.ts",
+    "size": 175,
+    "lines": 0,
+    "sha12": "4b705c7d7e5c",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "login update/Cricket Registry Login.html",
+    "size": 60806,
+    "lines": 352,
+    "sha12": "a8146d7ffff9",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "login update/Neon Cricket Registry Login Interface.png",
+    "size": 1566466,
+    "lines": 0,
+    "sha12": "a73128c8bf4d",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "login update/Neon Cricket Stadium Hero Banner.png",
+    "size": 1652939,
+    "lines": 0,
+    "sha12": "204d921ea5c3",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "New folder/Neon Cricket Player Registry Dashboard.png",
+    "size": 1467073,
+    "lines": 0,
+    "sha12": "631e56694413",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "New folder/Neon Green Cricket Stadium in Motion.png",
+    "size": 1909561,
+    "lines": 0,
+    "sha12": "fbd78a735f6b",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "New folder/Player Registry.html",
+    "size": 97798,
+    "lines": 285,
+    "sha12": "42d6abb62415",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "new page/Cricket Registry \u00e2__ Landing Page \u00e2__ Landing Page.html",
+    "size": 198149,
+    "lines": 391,
+    "sha12": "780f38da3189",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "new page/WhatsApp Image 2026-10-22 at 8.12.34 PM.jpeg",
+    "size": 123522,
+    "lines": 0,
+    "sha12": "994748cfc395",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Player Card/Neon Glenn Maxwell Cricket Profile Card (1).png",
+    "size": 1688683,
+    "lines": 0,
+    "sha12": "5df23f4c5069",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Player Card/Player Card.html",
+    "size": 154257,
+    "lines": 182,
+    "sha12": "bee070d1f723",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Player Page/app.py",
+    "size": 210066,
+    "lines": 4630,
+    "sha12": "9f2441fe8f72",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Player Page/players.html",
+    "size": 16925,
+    "lines": 280,
+    "sha12": "eb31a6a6d7ed",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Player Page/players.js",
+    "size": 26368,
+    "lines": 595,
+    "sha12": "2e35692b8643",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Player Page/style.css",
+    "size": 129757,
+    "lines": 4183,
+    "sha12": "a773c754a83b",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Player select/Select Tournament Squad (1).html",
+    "size": 23235,
+    "lines": 349,
+    "sha12": "3f51b57d695f",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Aamer Jamal.png",
+    "size": 961495,
+    "lines": 0,
+    "sha12": "d88f0539e034",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Aaron Hardie.png",
+    "size": 659148,
+    "lines": 0,
+    "sha12": "5e8f06461063",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Adam Zampa.png",
+    "size": 737400,
+    "lines": 0,
+    "sha12": "995c6598a316",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Aiden Markram.png",
+    "size": 921827,
+    "lines": 0,
+    "sha12": "e273409c4a91",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Alex Carey.png",
+    "size": 798376,
+    "lines": 0,
+    "sha12": "e22e6aeaf570",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Anrich Nortje.png",
+    "size": 1132823,
+    "lines": 0,
+    "sha12": "a42a91cbe476",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Arshdeep Singh.png",
+    "size": 911988,
+    "lines": 0,
+    "sha12": "c1d428c4a0fd",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Ashton Agar.png",
+    "size": 645266,
+    "lines": 0,
+    "sha12": "822ec1662f01",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Asif Ali.png",
+    "size": 1093518,
+    "lines": 0,
+    "sha12": "4cc7c34a8c66",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Axar Patel.png",
+    "size": 954515,
+    "lines": 0,
+    "sha12": "89fe90ea9a8f",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Babar Azam.png",
+    "size": 2320586,
+    "lines": 0,
+    "sha12": "820201bab643",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Cameron Green.png",
+    "size": 940965,
+    "lines": 0,
+    "sha12": "42b723d6cfbc",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Dasun Shanaka.png",
+    "size": 712528,
+    "lines": 0,
+    "sha12": "10e60eb0821a",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/David Miller.png",
+    "size": 911714,
+    "lines": 0,
+    "sha12": "07d63b79b3fb",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/David Warner.png",
+    "size": 623536,
+    "lines": 0,
+    "sha12": "3b98516d7da3",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Deepak Chahar.png",
+    "size": 841867,
+    "lines": 0,
+    "sha12": "5d4e96253f00",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Fakhar Zaman.png",
+    "size": 3611273,
+    "lines": 0,
+    "sha12": "7386d925fb16",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Gerald Coetzee.png",
+    "size": 1079662,
+    "lines": 0,
+    "sha12": "754d86737e10",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Glenn Maxwell.png",
+    "size": 664005,
+    "lines": 0,
+    "sha12": "00b388e05971",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Hardik Pandya.png",
+    "size": 1188730,
+    "lines": 0,
+    "sha12": "9f19277b2c82",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Haris Rauf.png",
+    "size": 916728,
+    "lines": 0,
+    "sha12": "d66fc5e7ef79",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Haris Sohail.png",
+    "size": 737706,
+    "lines": 0,
+    "sha12": "7b651ce60d2d",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Harry Brook.png",
+    "size": 652715,
+    "lines": 0,
+    "sha12": "ff5f0ea0ccfc",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Hasan Ali.png",
+    "size": 1077958,
+    "lines": 0,
+    "sha12": "a7ea21052a12",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Heinrich Klaasen.png",
+    "size": 963491,
+    "lines": 0,
+    "sha12": "36615c9ea64f",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Iftikhar Ahmed.png",
+    "size": 797140,
+    "lines": 0,
+    "sha12": "f82b79e8b341",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Imad Wasim.png",
+    "size": 3474388,
+    "lines": 0,
+    "sha12": "1992b43d0c41",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Imam-ul-Haq.png",
+    "size": 1093876,
+    "lines": 0,
+    "sha12": "21ee89bc4afa",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Ishan Kishan.png",
+    "size": 894814,
+    "lines": 0,
+    "sha12": "f72dd60e88bc",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Jason Behrendorff.png",
+    "size": 951859,
+    "lines": 0,
+    "sha12": "5c809a14d2b9",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Jasprit Bumrah.png",
+    "size": 884256,
+    "lines": 0,
+    "sha12": "4c55e0afc2bc",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Jhye Richardson.png",
+    "size": 990555,
+    "lines": 0,
+    "sha12": "e29db7532626",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Josh Hazlewood.png",
+    "size": 684012,
+    "lines": 0,
+    "sha12": "844e1f6602ba",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Josh Inglis.png",
+    "size": 767594,
+    "lines": 0,
+    "sha12": "3c27b616a84b",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Kagiso Rabada.png",
+    "size": 911667,
+    "lines": 0,
+    "sha12": "cc02b32b85b4",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Kane Williamson.png",
+    "size": 514007,
+    "lines": 0,
+    "sha12": "6cb64a1a39e1",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Keshav Maharaj.png",
+    "size": 1009108,
+    "lines": 0,
+    "sha12": "1f739ef51d0f",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/KL Rahul.png",
+    "size": 1268191,
+    "lines": 0,
+    "sha12": "be768f05e53a",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Kuldeep Yadav.png",
+    "size": 886953,
+    "lines": 0,
+    "sha12": "fef9e22624b7",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Litton Das.png",
+    "size": 611136,
+    "lines": 0,
+    "sha12": "d3133cd01ac8",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Lungi Ngidi.png",
+    "size": 1077427,
+    "lines": 0,
+    "sha12": "a7d146010d11",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Marco Jansen.png",
+    "size": 1005599,
+    "lines": 0,
+    "sha12": "d11f6b7d605f",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Marcus Stoinis.png",
+    "size": 717799,
+    "lines": 0,
+    "sha12": "33b10cb36e76",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Marnus Labuschagne.png",
+    "size": 958758,
+    "lines": 0,
+    "sha12": "fd1f6049022b",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Matthew Short.png",
+    "size": 927095,
+    "lines": 0,
+    "sha12": "112a35ff63b9",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Mitchell Marsh.png",
+    "size": 858525,
+    "lines": 0,
+    "sha12": "6f880449716b",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Mitchell Starc.png",
+    "size": 595918,
+    "lines": 0,
+    "sha12": "8d64f107f667",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Mohammad Amir.png",
+    "size": 642594,
+    "lines": 0,
+    "sha12": "3a1ce39c048a",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Mohammad Haris.png",
+    "size": 661735,
+    "lines": 0,
+    "sha12": "1dc477441b20",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Mohammad Nawaz.png",
+    "size": 1092188,
+    "lines": 0,
+    "sha12": "a4ff2ee505a1",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Mohammad Rizwan.png",
+    "size": 791795,
+    "lines": 0,
+    "sha12": "9c0853979625",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Mohammed Shami.png",
+    "size": 950128,
+    "lines": 0,
+    "sha12": "31a4cc142e6d",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Mohammed Siraj.png",
+    "size": 900185,
+    "lines": 0,
+    "sha12": "c9704adb1e87",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Naseem Shah.png",
+    "size": 1082518,
+    "lines": 0,
+    "sha12": "c7a5cbccda7f",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Nathan Ellis.png",
+    "size": 989569,
+    "lines": 0,
+    "sha12": "e800ffda0da3",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Pat Cummins.png",
+    "size": 510341,
+    "lines": 0,
+    "sha12": "dfad7bad0f2c",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/player-placeholder.svg",
+    "size": 1256,
+    "lines": 0,
+    "sha12": "818b14683dbc",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Quinton de Kock.png",
+    "size": 949942,
+    "lines": 0,
+    "sha12": "f260035975ca",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Rashid Khan.png",
+    "size": 483426,
+    "lines": 0,
+    "sha12": "ed600ab984b1",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Rassie van der Dussen.png",
+    "size": 1029141,
+    "lines": 0,
+    "sha12": "f7053e5677e4",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Ravichandran Ashwin.png",
+    "size": 786667,
+    "lines": 0,
+    "sha12": "3d8ae7b9711c",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Ravindra Jadeja.png",
+    "size": 1239447,
+    "lines": 0,
+    "sha12": "7aa95d526748",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Reeza Hendricks.png",
+    "size": 1071583,
+    "lines": 0,
+    "sha12": "47e0e99c0f47",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Riley Meredith.png",
+    "size": 1011180,
+    "lines": 0,
+    "sha12": "31c11ee0eede",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Rishabh Pant.png",
+    "size": 1354575,
+    "lines": 0,
+    "sha12": "e98a5f767822",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Rohit Sharma.png",
+    "size": 861825,
+    "lines": 0,
+    "sha12": "1e151f7e2a67",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Rovman Powell.png",
+    "size": 723463,
+    "lines": 0,
+    "sha12": "54a9caeb27da",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Ruturaj Gaikwad.png",
+    "size": 853633,
+    "lines": 0,
+    "sha12": "58afa642574d",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Saim Ayub.png",
+    "size": 836947,
+    "lines": 0,
+    "sha12": "0450f7d9e8be",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Salman Ali Agha.png",
+    "size": 535133,
+    "lines": 0,
+    "sha12": "877c65b8decc",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Sanju Samson.png",
+    "size": 916080,
+    "lines": 0,
+    "sha12": "61b1d321f197",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Sarfaraz Ahmed.png",
+    "size": 1065829,
+    "lines": 0,
+    "sha12": "4aca21acf600",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Saud Shakeel.png",
+    "size": 1269119,
+    "lines": 0,
+    "sha12": "f089d9341d26",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Sean Abbott.png",
+    "size": 663970,
+    "lines": 0,
+    "sha12": "c1f5945a524b",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Shadab Khan.png",
+    "size": 962782,
+    "lines": 0,
+    "sha12": "ea25734b2f19",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Shaheen Afridi.png",
+    "size": 755736,
+    "lines": 0,
+    "sha12": "9bd24ad6d85b",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Shan Masood.png",
+    "size": 913889,
+    "lines": 0,
+    "sha12": "fe39fad0dd1b",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Shardul Thakur.png",
+    "size": 944190,
+    "lines": 0,
+    "sha12": "f5bdf6474f44",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Shoaib Malik.png",
+    "size": 627669,
+    "lines": 0,
+    "sha12": "db76a70f222f",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Shreyas Iyer.png",
+    "size": 982471,
+    "lines": 0,
+    "sha12": "0baf66af0f72",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Shubman Gill.png",
+    "size": 868655,
+    "lines": 0,
+    "sha12": "45660d1f9a8b",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Spencer Johnson.png",
+    "size": 670650,
+    "lines": 0,
+    "sha12": "9cef106dece0",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Steve Smith.png",
+    "size": 598706,
+    "lines": 0,
+    "sha12": "14b043c54143",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Suryakumar Yadav.png",
+    "size": 1315762,
+    "lines": 0,
+    "sha12": "5805a1cd0250",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Tabraiz Shamsi.png",
+    "size": 1010949,
+    "lines": 0,
+    "sha12": "5403a18d5dd9",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Tanveer Sangha.png",
+    "size": 927082,
+    "lines": 0,
+    "sha12": "ca54d453fce2",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Temba Bavuma.png",
+    "size": 1015322,
+    "lines": 0,
+    "sha12": "97e059ebe377",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Tim David.png",
+    "size": 912459,
+    "lines": 0,
+    "sha12": "785cc56b2aa2",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Travis Head.png",
+    "size": 763098,
+    "lines": 0,
+    "sha12": "c72358b34ba4",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Umran Malik.png",
+    "size": 897646,
+    "lines": 0,
+    "sha12": "9a2cb06fbf76",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Usama Mir.png",
+    "size": 722600,
+    "lines": 0,
+    "sha12": "a592bcd99c50",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Virat Kohli.png",
+    "size": 799113,
+    "lines": 0,
+    "sha12": "b95d1211ee62",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Washington Sundar.png",
+    "size": 668211,
+    "lines": 0,
+    "sha12": "6486fcfd6951",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Yashasvi Jaiswal.png",
+    "size": 684706,
+    "lines": 0,
+    "sha12": "2ede14f6f9f1",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Yuzvendra Chahal.png",
+    "size": 669463,
+    "lines": 0,
+    "sha12": "2b8ad0468590",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Players Pics/Zaman Khan.png",
+    "size": 662554,
+    "lines": 0,
+    "sha12": "b7622583c3ea",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "scratch/append_tail.py",
+    "size": 8224,
+    "lines": 215,
+    "sha12": "079ddbcb82c4",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/apply_app_css.py",
+    "size": 3295,
+    "lines": 162,
+    "sha12": "2a29208964dc",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/apply_complete_detail_update.py",
+    "size": 14258,
+    "lines": 122,
+    "sha12": "535c5353d5a0",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/apply_series_html.py",
+    "size": 1192,
+    "lines": 31,
+    "sha12": "f703c9e5ac7c",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/apply_series_js.py",
+    "size": 2996,
+    "lines": 78,
+    "sha12": "3f1536a60c36",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/apply_view_squad_upgrade.py",
+    "size": 11458,
+    "lines": 355,
+    "sha12": "0728462abfbd",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/build_answers.py",
+    "size": 139,
+    "lines": 7,
+    "sha12": "26b66f6047ab",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/build_answers_round2.py",
+    "size": 56184,
+    "lines": 773,
+    "sha12": "497dec0334de",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/build_complete_detail.py",
+    "size": 887,
+    "lines": 22,
+    "sha12": "fd8a42f52c57",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/build_complete_detail_parts.py",
+    "size": 805,
+    "lines": 21,
+    "sha12": "467cf026785c",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/build_master_complete_detail.py",
+    "size": 47788,
+    "lines": 545,
+    "sha12": "df304ffec520",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/build_master_documents.py",
+    "size": 1115,
+    "lines": 24,
+    "sha12": "02bf44d2120a",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/build_master_implementation_plan.py",
+    "size": 9651,
+    "lines": 154,
+    "sha12": "cc525983d683",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/build_part1.py",
+    "size": 41723,
+    "lines": 758,
+    "sha12": "801078f1ebeb",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/build_part2.py",
+    "size": 42229,
+    "lines": 679,
+    "sha12": "24c2a5866bdd",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/build_part3.py",
+    "size": 32590,
+    "lines": 562,
+    "sha12": "e3f0d35b052e",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/build_part4.py",
+    "size": 33923,
+    "lines": 485,
+    "sha12": "4a464783a2bf",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/capture_round2_screenshots.js",
+    "size": 11241,
+    "lines": 271,
+    "sha12": "f0216698af1c",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/capture_squad_views.js",
+    "size": 1931,
+    "lines": 50,
+    "sha12": "b56fba5c389b",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/capture_srs_screenshots.js",
+    "size": 4674,
+    "lines": 112,
+    "sha12": "17e07d9c3f1f",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_404.js",
+    "size": 1125,
+    "lines": 35,
+    "sha12": "9e2716fc352e",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_alignment.js",
+    "size": 2614,
+    "lines": 55,
+    "sha12": "246d79cf5756",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_app_settings.py",
+    "size": 205,
+    "lines": 7,
+    "sha12": "a7805c48ef30",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_auth.py",
+    "size": 305,
+    "lines": 9,
+    "sha12": "1a686265a973",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_auth_headers.py",
+    "size": 201,
+    "lines": 6,
+    "sha12": "09f13fc66d46",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_bowl_input.py",
+    "size": 193,
+    "lines": 7,
+    "sha12": "dab7fc976a21",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_c10.py",
+    "size": 432,
+    "lines": 16,
+    "sha12": "4c48e5ae2bc2",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_c11.py",
+    "size": 293,
+    "lines": 7,
+    "sha12": "79615aef5d4e",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_c12.py",
+    "size": 166,
+    "lines": 5,
+    "sha12": "d4b72d7f9a5d",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_c13.py",
+    "size": 293,
+    "lines": 9,
+    "sha12": "1fb6d75a5add",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_c18_1.py",
+    "size": 894,
+    "lines": 27,
+    "sha12": "2e9f08285c98",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_c4.py",
+    "size": 262,
+    "lines": 7,
+    "sha12": "e0a131166886",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_c5.py",
+    "size": 1437,
+    "lines": 32,
+    "sha12": "cbdb4a3ace93",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_c6.py",
+    "size": 297,
+    "lines": 9,
+    "sha12": "4efd517c2090",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_c7.py",
+    "size": 256,
+    "lines": 7,
+    "sha12": "4354d124e120",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_c8.py",
+    "size": 244,
+    "lines": 8,
+    "sha12": "83abb093f374",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_c9.py",
+    "size": 483,
+    "lines": 16,
+    "sha12": "7f9acfd4bf1e",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_cdns.py",
+    "size": 573,
+    "lines": 17,
+    "sha12": "14255ddee68a",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_container_children.js",
+    "size": 1785,
+    "lines": 47,
+    "sha12": "583cfce6734f",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_css.py",
+    "size": 577,
+    "lines": 12,
+    "sha12": "616c2b07c9d2",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_db.py",
+    "size": 391,
+    "lines": 11,
+    "sha12": "8fe24fd3aecb",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_deletes.py",
+    "size": 250,
+    "lines": 8,
+    "sha12": "e410f72b66cc",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_deletes_detail.py",
+    "size": 385,
+    "lines": 9,
+    "sha12": "6d6da0d56f57",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_events_js.py",
+    "size": 303,
+    "lines": 5,
+    "sha12": "78c426cb9955",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_fks.py",
+    "size": 1035,
+    "lines": 21,
+    "sha12": "a3bd773bd237",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_images.py",
+    "size": 339,
+    "lines": 9,
+    "sha12": "0273fd4e8820",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_index_cards.py",
+    "size": 764,
+    "lines": 19,
+    "sha12": "2ddffbabeeb3",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_india_scroll.js",
+    "size": 2251,
+    "lines": 59,
+    "sha12": "5104a9b0f543",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_invite_ret.py",
+    "size": 163,
+    "lines": 4,
+    "sha12": "273a78951504",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_login_html.py",
+    "size": 205,
+    "lines": 4,
+    "sha12": "caafb1371002",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_login_route.py",
+    "size": 227,
+    "lines": 4,
+    "sha12": "550c9c38a210",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_mobile_scroll.js",
+    "size": 1805,
+    "lines": 43,
+    "sha12": "27ecd46250dc",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_modals.py",
+    "size": 386,
+    "lines": 11,
+    "sha12": "f801aedd9f81",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_names.py",
+    "size": 181,
+    "lines": 3,
+    "sha12": "5052d1d994d9",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_other_files.py",
+    "size": 387,
+    "lines": 5,
+    "sha12": "892e440087a6",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_pak.py",
+    "size": 412,
+    "lines": 12,
+    "sha12": "0f389ca1d42c",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_players_html.py",
+    "size": 222,
+    "lines": 4,
+    "sha12": "c29fe3ebeda1",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_players_js.py",
+    "size": 289,
+    "lines": 4,
+    "sha12": "4d7cccf82d32",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_players_modals.py",
+    "size": 695,
+    "lines": 18,
+    "sha12": "2329b0408c60",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_player_modal_opts.py",
+    "size": 725,
+    "lines": 17,
+    "sha12": "3ffd623c890f",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_roster_elements.py",
+    "size": 384,
+    "lines": 12,
+    "sha12": "acd8265066ac",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_roster_html.py",
+    "size": 221,
+    "lines": 4,
+    "sha12": "641d0489528b",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_roster_js.py",
+    "size": 285,
+    "lines": 4,
+    "sha12": "385cfa6a4535",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_seed.py",
+    "size": 238,
+    "lines": 4,
+    "sha12": "96830984c29a",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_series_html.py",
+    "size": 221,
+    "lines": 4,
+    "sha12": "a55531d44dec",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_series_schema.py",
+    "size": 382,
+    "lines": 14,
+    "sha12": "0bedccbbbca0",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_settings_api.py",
+    "size": 166,
+    "lines": 4,
+    "sha12": "d88f0be78f91",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_sql_injection.py",
+    "size": 479,
+    "lines": 12,
+    "sha12": "8dacec9e365a",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_squad_cols.py",
+    "size": 280,
+    "lines": 9,
+    "sha12": "9f4b006d5f26",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_steps.py",
+    "size": 461,
+    "lines": 10,
+    "sha12": "97c7fad4419b",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_subheadings.py",
+    "size": 887,
+    "lines": 23,
+    "sha12": "97abe3eadb7a",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_teams.py",
+    "size": 361,
+    "lines": 9,
+    "sha12": "7a3c24014190",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_tests_players.py",
+    "size": 195,
+    "lines": 4,
+    "sha12": "040e9c8f01a8",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_tools_detail.py",
+    "size": 462,
+    "lines": 10,
+    "sha12": "86e3847e229c",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_top_children.js",
+    "size": 1714,
+    "lines": 38,
+    "sha12": "ad02684b630c",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_transitions.py",
+    "size": 129,
+    "lines": 4,
+    "sha12": "d6c9beb77b1c",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_triggers.py",
+    "size": 237,
+    "lines": 9,
+    "sha12": "ebd4fa7d2382",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_triggers_now.py",
+    "size": 254,
+    "lines": 6,
+    "sha12": "e075914e4fe0",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/check_users.py",
+    "size": 233,
+    "lines": 8,
+    "sha12": "f053f72c50c9",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/cleanup_dead_code_final.py",
+    "size": 4779,
+    "lines": 110,
+    "sha12": "0885f223d427",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/clean_all_dead_code.py",
+    "size": 6817,
+    "lines": 125,
+    "sha12": "c99f4107c873",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/clean_app_py.py",
+    "size": 1660,
+    "lines": 52,
+    "sha12": "4265032da9da",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/clean_test_users.py",
+    "size": 192,
+    "lines": 7,
+    "sha12": "f360eeaca252",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/compare_options.js",
+    "size": 6721,
+    "lines": 161,
+    "sha12": "1a71dacad9b4",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/complete_detail_generator.py",
+    "size": 833,
+    "lines": 20,
+    "sha12": "f6696204cb52",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/count_lines.py",
+    "size": 339,
+    "lines": 12,
+    "sha12": "4912f8d3f4ba",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/create_manager.py",
+    "size": 688,
+    "lines": 16,
+    "sha12": "1c085fdbe33f",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/crop_side.js",
+    "size": 6407,
+    "lines": 170,
+    "sha12": "7a38e29f188f",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/deep_search.py",
+    "size": 826,
+    "lines": 21,
+    "sha12": "1bdc48060f51",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/dump_routes.py",
+    "size": 1785,
+    "lines": 49,
+    "sha12": "aaf069e68fe9",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/ensure_fan.py",
+    "size": 505,
+    "lines": 12,
+    "sha12": "aef932bcee94",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/exact_revert.py",
+    "size": 4157,
+    "lines": 121,
+    "sha12": "8620297a5b5c",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/extract_page_headings.py",
+    "size": 848,
+    "lines": 22,
+    "sha12": "fb25167b5a5c",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/find_admin_js.py",
+    "size": 349,
+    "lines": 6,
+    "sha12": "191c42ce4726",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/find_all_fetches.py",
+    "size": 278,
+    "lines": 8,
+    "sha12": "822f93db04a0",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/find_all_today.py",
+    "size": 810,
+    "lines": 24,
+    "sha12": "1749fabaa079",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/find_app_edits.py",
+    "size": 624,
+    "lines": 14,
+    "sha12": "6250ec121aed",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/find_badge_roles.py",
+    "size": 171,
+    "lines": 4,
+    "sha12": "4aea54ec5d7d",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/find_cols.py",
+    "size": 328,
+    "lines": 8,
+    "sha12": "2102bfe22707",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/find_current_user.py",
+    "size": 165,
+    "lines": 4,
+    "sha12": "23e0b710f67d",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/find_footer_css.py",
+    "size": 195,
+    "lines": 4,
+    "sha12": "4ba0a2a1df71",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/find_in_app.py",
+    "size": 241,
+    "lines": 6,
+    "sha12": "806848260b94",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/find_in_migrations.py",
+    "size": 255,
+    "lines": 6,
+    "sha12": "1c6de0b78b2e",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/find_manager_ui.py",
+    "size": 651,
+    "lines": 12,
+    "sha12": "e329cd442a09",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/find_pick_listener.py",
+    "size": 212,
+    "lines": 4,
+    "sha12": "d6c5cd2df740",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/find_recent.py",
+    "size": 621,
+    "lines": 21,
+    "sha12": "07d30afc3bf7",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/find_role_fn.py",
+    "size": 203,
+    "lines": 4,
+    "sha12": "a77937a084e6",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/find_squad_btn.py",
+    "size": 203,
+    "lines": 4,
+    "sha12": "2e40575579be",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/find_squad_css.py",
+    "size": 228,
+    "lines": 4,
+    "sha12": "a5f4bc0a269d",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/find_squad_js.py",
+    "size": 373,
+    "lines": 10,
+    "sha12": "57859b7a2ea4",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/find_squad_modal.py",
+    "size": 261,
+    "lines": 4,
+    "sha12": "3e7809c820c7",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/find_ss_wiring.py",
+    "size": 225,
+    "lines": 4,
+    "sha12": "40b486eccb51",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/find_stats_endpoint.py",
+    "size": 225,
+    "lines": 5,
+    "sha12": "b69de8fbb91c",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/find_verif_folders.py",
+    "size": 565,
+    "lines": 19,
+    "sha12": "61752451db14",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/fix_badge_class.py",
+    "size": 1056,
+    "lines": 21,
+    "sha12": "2b96acdb5061",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/fix_manager_team.py",
+    "size": 554,
+    "lines": 11,
+    "sha12": "ff643e8231b8",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/gather_admin_tabs.py",
+    "size": 401,
+    "lines": 15,
+    "sha12": "0579fda5f73b",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/gather_inputs.py",
+    "size": 312,
+    "lines": 10,
+    "sha12": "a0599c01305f",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/gather_sec1.py",
+    "size": 1075,
+    "lines": 50,
+    "sha12": "53e64217cfda",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/gather_sec2.py",
+    "size": 4061,
+    "lines": 94,
+    "sha12": "df345f24b9a9",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/gather_sec3.py",
+    "size": 1772,
+    "lines": 52,
+    "sha12": "421ab6492d5a",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/generate_complete_detail.py",
+    "size": 760,
+    "lines": 20,
+    "sha12": "70e0a4c68df7",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/generate_docs.py",
+    "size": 764,
+    "lines": 20,
+    "sha12": "ddce71ae7aa0",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/inspect_admin.py",
+    "size": 577,
+    "lines": 17,
+    "sha12": "b63d8ab294f5",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/inspect_all_tables.py",
+    "size": 465,
+    "lines": 12,
+    "sha12": "5696d619c4ef",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/inspect_c3.py",
+    "size": 1421,
+    "lines": 32,
+    "sha12": "24b14bc4cbb3",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/inspect_c7.py",
+    "size": 564,
+    "lines": 20,
+    "sha12": "7208c69e586c",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/inspect_card.js",
+    "size": 1900,
+    "lines": 49,
+    "sha12": "44cace53f3aa",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/inspect_migrations.py",
+    "size": 371,
+    "lines": 9,
+    "sha12": "4d9b733cf854",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/inspect_modals_zoom.js",
+    "size": 3625,
+    "lines": 86,
+    "sha12": "a154a55fc38d",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/inspect_players_schema.py",
+    "size": 315,
+    "lines": 10,
+    "sha12": "953c7a806625",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/inspect_player_modals.py",
+    "size": 590,
+    "lines": 15,
+    "sha12": "60746ad2ffa9",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/inspect_side_children.js",
+    "size": 2161,
+    "lines": 54,
+    "sha12": "b1fac8b14074",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/inspect_sv.py",
+    "size": 154,
+    "lines": 7,
+    "sha12": "b4a74a76a0ca",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/inspect_table_ddl.py",
+    "size": 227,
+    "lines": 5,
+    "sha12": "9af3390f3039",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/inspect_triggers_indexes.py",
+    "size": 403,
+    "lines": 9,
+    "sha12": "572ce4a33f18",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/inspect_view_modal_metrics.js",
+    "size": 2963,
+    "lines": 72,
+    "sha12": "a6ed7536412c",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/list_page_routes.py",
+    "size": 861,
+    "lines": 20,
+    "sha12": "2dd5b9d23def",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/list_routes.py",
+    "size": 323,
+    "lines": 11,
+    "sha12": "f0b06a57a74a",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/make_complete_detail.py",
+    "size": 811,
+    "lines": 21,
+    "sha12": "33229a857c41",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/measure_a.js",
+    "size": 7308,
+    "lines": 189,
+    "sha12": "e55ac305a4ce",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/measure_side.js",
+    "size": 2759,
+    "lines": 67,
+    "sha12": "6f0b67322b21",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/measure_spaces.js",
+    "size": 2069,
+    "lines": 54,
+    "sha12": "0527daf062df",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/new_series_css.css",
+    "size": 13655,
+    "lines": 717,
+    "sha12": "3a8e40e0088b",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/new_squad_modal_html.html",
+    "size": 3159,
+    "lines": 41,
+    "sha12": "83439c95c5ac",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/patch_admin_checks.py",
+    "size": 1840,
+    "lines": 48,
+    "sha12": "83232b2712dd",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/patch_auth_headers.py",
+    "size": 1048,
+    "lines": 30,
+    "sha12": "366e75f8daa8",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/patch_players.py",
+    "size": 2462,
+    "lines": 59,
+    "sha12": "73ce43f2778b",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/patch_series_js.js",
+    "size": 18761,
+    "lines": 454,
+    "sha12": "ddb68f9d3bfd",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/read_app_css.py",
+    "size": 110,
+    "lines": 3,
+    "sha12": "2d0236342064",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/read_range.py",
+    "size": 180,
+    "lines": 5,
+    "sha12": "1720fa2f2472",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/read_roster_lines.py",
+    "size": 294,
+    "lines": 10,
+    "sha12": "7e8269920fa6",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/read_seed.py",
+    "size": 136,
+    "lines": 4,
+    "sha12": "3289627aa8f3",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/read_series_card.py",
+    "size": 199,
+    "lines": 7,
+    "sha12": "c9bc74e593be",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/read_series_js.py",
+    "size": 326,
+    "lines": 10,
+    "sha12": "2242cbfd4cc6",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/read_series_squad.py",
+    "size": 163,
+    "lines": 5,
+    "sha12": "12feff42ffda",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/read_series_squad2.py",
+    "size": 163,
+    "lines": 5,
+    "sha12": "b7f956217ff1",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/read_teams_html.py",
+    "size": 358,
+    "lines": 12,
+    "sha12": "7a71a90cf818",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/read_team_card.py",
+    "size": 198,
+    "lines": 7,
+    "sha12": "4ff5f3313adc",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/read_verify_script.py",
+    "size": 137,
+    "lines": 3,
+    "sha12": "2ff5a75c6de6",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/reproduce_console_bug.js",
+    "size": 1642,
+    "lines": 43,
+    "sha12": "d9126fb06908",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/resolve_links.py",
+    "size": 488,
+    "lines": 16,
+    "sha12": "e249ef735a4c",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/search_frontend.py",
+    "size": 615,
+    "lines": 16,
+    "sha12": "146a29ecf03a",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/search_invite_team.py",
+    "size": 364,
+    "lines": 10,
+    "sha12": "84b98fdb3834",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/search_squad_buttons.py",
+    "size": 394,
+    "lines": 8,
+    "sha12": "318cb01b47ba",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/step2094.patch",
+    "size": 117733,
+    "lines": 0,
+    "sha12": "761134b745d1",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/test_admin_invite.js",
+    "size": 1906,
+    "lines": 43,
+    "sha12": "c2145e0e666b",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/test_admin_login.py",
+    "size": 525,
+    "lines": 16,
+    "sha12": "c402463871ea",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/test_balanced.js",
+    "size": 8781,
+    "lines": 219,
+    "sha12": "f3268e20cce4",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/test_e2e_squad_save.js",
+    "size": 2346,
+    "lines": 67,
+    "sha12": "796e79d446c6",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/test_empty_and_mobile.js",
+    "size": 1894,
+    "lines": 46,
+    "sha12": "2a43662c2760",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/test_endpoint.py",
+    "size": 375,
+    "lines": 13,
+    "sha12": "cd63f24eb16f",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/test_endpoint2.py",
+    "size": 288,
+    "lines": 9,
+    "sha12": "4e6381e49ec6",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/test_enlarge.js",
+    "size": 6525,
+    "lines": 177,
+    "sha12": "ffc31d8ef414",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/test_frontend_simulation.js",
+    "size": 2838,
+    "lines": 70,
+    "sha12": "08d7c6700a24",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/test_grid.js",
+    "size": 3948,
+    "lines": 90,
+    "sha12": "70d8db9c4c53",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/test_in_app_modal.js",
+    "size": 1906,
+    "lines": 53,
+    "sha12": "6b10e896876e",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/test_new_view_squad_mix.js",
+    "size": 13422,
+    "lines": 369,
+    "sha12": "b6fe90f4c585",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/test_option_c.js",
+    "size": 4635,
+    "lines": 86,
+    "sha12": "79cf1a877a29",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/test_pids.py",
+    "size": 425,
+    "lines": 8,
+    "sha12": "89df297c4955",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/test_responsive.js",
+    "size": 5771,
+    "lines": 148,
+    "sha12": "c0303950477e",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/test_squad_html.js",
+    "size": 1843,
+    "lines": 47,
+    "sha12": "5ec124ba1fbe",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/test_squad_mix_options.js",
+    "size": 6653,
+    "lines": 156,
+    "sha12": "e01ed8789f48",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/test_transform.py",
+    "size": 264,
+    "lines": 10,
+    "sha12": "381911e2cf5c",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/test_trigger_fix.py",
+    "size": 223,
+    "lines": 7,
+    "sha12": "391f171ff517",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/test_trigger_insert.py",
+    "size": 231,
+    "lines": 7,
+    "sha12": "38e7478ffd5e",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/test_variations.js",
+    "size": 9771,
+    "lines": 265,
+    "sha12": "f4982e908cbf",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/test_zoom90.js",
+    "size": 7778,
+    "lines": 204,
+    "sha12": "e07911fdbcde",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/test_zoom_metrics.js",
+    "size": 4567,
+    "lines": 113,
+    "sha12": "61f591db8a92",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/test_zoom_sweep.js",
+    "size": 6089,
+    "lines": 157,
+    "sha12": "507da58545a6",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/tree_analysis.py",
+    "size": 721,
+    "lines": 21,
+    "sha12": "2f96de305045",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/undo_last_changes.py",
+    "size": 6998,
+    "lines": 263,
+    "sha12": "29698a8402cd",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/update_admin.py",
+    "size": 7420,
+    "lines": 149,
+    "sha12": "e7b93c32a41d",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/update_complete_detail.py",
+    "size": 762,
+    "lines": 20,
+    "sha12": "3c56d4016114",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/update_css.py",
+    "size": 10638,
+    "lines": 475,
+    "sha12": "7db592089d38",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/update_docs_v14.py",
+    "size": 2972,
+    "lines": 40,
+    "sha12": "dbf56f930414",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/update_players_html.py",
+    "size": 514,
+    "lines": 11,
+    "sha12": "8d65eb007886",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/update_players_js.py",
+    "size": 2835,
+    "lines": 91,
+    "sha12": "6f137e87a530",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/update_roster_html.py",
+    "size": 549,
+    "lines": 14,
+    "sha12": "2494293adfd9",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/update_roster_js.py",
+    "size": 1231,
+    "lines": 25,
+    "sha12": "2258b4970e2f",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/update_series_js.py",
+    "size": 21515,
+    "lines": 530,
+    "sha12": "d0cc717ec34e",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/update_series_page.py",
+    "size": 5495,
+    "lines": 83,
+    "sha12": "b8c27a8d7f64",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/update_teams.py",
+    "size": 2338,
+    "lines": 36,
+    "sha12": "a9f6ce17c4af",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/update_teams_js.py",
+    "size": 1248,
+    "lines": 33,
+    "sha12": "c8602d5d452d",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/update_trigger.py",
+    "size": 519,
+    "lines": 13,
+    "sha12": "50998454f0e5",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/verify_admin_full.js",
+    "size": 2801,
+    "lines": 61,
+    "sha12": "abf524487fd7",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/verify_admin_redesign.js",
+    "size": 5401,
+    "lines": 107,
+    "sha12": "6e2b97b62802",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/verify_all_modals.js",
+    "size": 7352,
+    "lines": 160,
+    "sha12": "b7881e9e2919",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/verify_all_removals.js",
+    "size": 6441,
+    "lines": 145,
+    "sha12": "90586e929efc",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/verify_db_clean.py",
+    "size": 573,
+    "lines": 10,
+    "sha12": "a80078db53e0",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/verify_in_app_series_squads.js",
+    "size": 6314,
+    "lines": 157,
+    "sha12": "d85468861ea3",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/verify_new_squad_modal.js",
+    "size": 8234,
+    "lines": 178,
+    "sha12": "2e65d9727cd5",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/verify_revert.js",
+    "size": 3283,
+    "lines": 76,
+    "sha12": "00556f83d41c",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/verify_series_modal_e2e.js",
+    "size": 7564,
+    "lines": 162,
+    "sha12": "38665b9ebab7",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/verify_series_squads.js",
+    "size": 8578,
+    "lines": 200,
+    "sha12": "f2c5be101585",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/verify_squad_refinement.js",
+    "size": 4838,
+    "lines": 114,
+    "sha12": "8a19b7f8b3a5",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/verify_ui_roles.py",
+    "size": 2601,
+    "lines": 64,
+    "sha12": "509bdb4c1437",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/verify_upgraded_squad_mix.js",
+    "size": 8097,
+    "lines": 182,
+    "sha12": "e2c5030fb31f",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/verify_view_squad_redesign.js",
+    "size": 4976,
+    "lines": 118,
+    "sha12": "56bc90ddea53",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/write_full_answers.py",
+    "size": 7595,
+    "lines": 118,
+    "sha12": "2022acfb3322",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/shots/01_squad_modal_initial_desktop.png",
+    "size": 230284,
+    "lines": 0,
+    "sha12": "6d6652fe26f7",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/shots/02_squad_modal_top15_desktop.png",
+    "size": 247227,
+    "lines": 0,
+    "sha12": "e9f836edbfe4",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/shots/03_squad_modal_bowlers_filter.png",
+    "size": 222793,
+    "lines": 0,
+    "sha12": "31d8dbd6d56f",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/shots/04_squad_modal_mobile.png",
+    "size": 76568,
+    "lines": 0,
+    "sha12": "e140613c8e5c",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/shots/current_view_squad_modal_100.png",
+    "size": 144619,
+    "lines": 0,
+    "sha12": "90f54ddf072a",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/shots/current_view_squad_modal_90.png",
+    "size": 134670,
+    "lines": 0,
+    "sha12": "90dfc4711a07",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/shots/opt_a_inside_90.png",
+    "size": 205002,
+    "lines": 0,
+    "sha12": "d73c91117cf3",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/shots/opt_a_inside_left_100.png",
+    "size": 56650,
+    "lines": 0,
+    "sha12": "f31c42adf40a",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/shots/opt_a_inside_left_90.png",
+    "size": 49846,
+    "lines": 0,
+    "sha12": "958e1a739ad0",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/shots/opt_b_card_left_100.png",
+    "size": 58418,
+    "lines": 0,
+    "sha12": "979cfc47be0d",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/shots/opt_b_card_left_90.png",
+    "size": 51595,
+    "lines": 0,
+    "sha12": "b5b92e40a98a",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/shots/opt_b_separate_90.png",
+    "size": 205798,
+    "lines": 0,
+    "sha12": "541e9a633326",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/shots/opt_b_top15_90.png",
+    "size": 216659,
+    "lines": 0,
+    "sha12": "a4d231e96854",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/shots/opt_c_direct_100.png",
+    "size": 56597,
+    "lines": 0,
+    "sha12": "c5c45763d253",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/shots/opt_c_direct_90.png",
+    "size": 49739,
+    "lines": 0,
+    "sha12": "52703734bde6",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/shots/select_modal_100.png",
+    "size": 210121,
+    "lines": 0,
+    "sha12": "fd59d17015af",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/shots/select_modal_90.png",
+    "size": 201747,
+    "lines": 0,
+    "sha12": "5434a4ba86ca",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "scratch/shots/view_modal_90.png",
+    "size": 123660,
+    "lines": 0,
+    "sha12": "55b8dfba2e36",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "series page/Series and Tournaments.html",
+    "size": 35867,
+    "lines": 425,
+    "sha12": "61a15a223af8",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "series squad/Series Squads (3).html",
+    "size": 15424,
+    "lines": 172,
+    "sha12": "4ad914f648a2",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_1.jpg",
+    "size": 225397,
+    "lines": 0,
+    "sha12": "add25bbe8375",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_10.jpg",
+    "size": 162577,
+    "lines": 0,
+    "sha12": "8d8898a98f91",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_11.jpg",
+    "size": 357640,
+    "lines": 0,
+    "sha12": "e60e8d7b8e75",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_12.jpg",
+    "size": 361256,
+    "lines": 0,
+    "sha12": "1a5f508e07e1",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_13.jpg",
+    "size": 106920,
+    "lines": 0,
+    "sha12": "dd5af6b9f08d",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_14.jpg",
+    "size": 337903,
+    "lines": 0,
+    "sha12": "28efc10a5ae8",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_15.jpg",
+    "size": 295635,
+    "lines": 0,
+    "sha12": "2fbad12fb3a6",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_16.jpg",
+    "size": 263659,
+    "lines": 0,
+    "sha12": "abd23b8e9deb",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_17.jpg",
+    "size": 221282,
+    "lines": 0,
+    "sha12": "b15756575599",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_18.jpg",
+    "size": 167700,
+    "lines": 0,
+    "sha12": "7cd45700c2bf",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_19.jpg",
+    "size": 204536,
+    "lines": 0,
+    "sha12": "40563a0dd01c",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_2.jpg",
+    "size": 343652,
+    "lines": 0,
+    "sha12": "78dd5e7456ba",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_20.jpg",
+    "size": 255601,
+    "lines": 0,
+    "sha12": "bec128d7dbc9",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_21.jpg",
+    "size": 288221,
+    "lines": 0,
+    "sha12": "dcd139084f96",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_22.jpg",
+    "size": 221017,
+    "lines": 0,
+    "sha12": "f7b1574f2c83",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_23.jpg",
+    "size": 235401,
+    "lines": 0,
+    "sha12": "9db843ab7c61",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_24.jpg",
+    "size": 178401,
+    "lines": 0,
+    "sha12": "a220d5e6f16f",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_25.jpg",
+    "size": 174151,
+    "lines": 0,
+    "sha12": "2f0b513b8f33",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_26.jpg",
+    "size": 157563,
+    "lines": 0,
+    "sha12": "549bcb3d06b7",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_27.jpg",
+    "size": 182531,
+    "lines": 0,
+    "sha12": "c8b31f8bb087",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_28.jpg",
+    "size": 163065,
+    "lines": 0,
+    "sha12": "288157f9c101",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_29.jpg",
+    "size": 223554,
+    "lines": 0,
+    "sha12": "73ca92d9b826",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_3.jpg",
+    "size": 230009,
+    "lines": 0,
+    "sha12": "6495f478fdda",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_30.jpg",
+    "size": 217141,
+    "lines": 0,
+    "sha12": "a9bfe06e04fb",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_31.jpg",
+    "size": 210814,
+    "lines": 0,
+    "sha12": "885043858cbe",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_32.jpg",
+    "size": 210456,
+    "lines": 0,
+    "sha12": "6e78632e716d",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_33.jpg",
+    "size": 317384,
+    "lines": 0,
+    "sha12": "5c0cc4fdda46",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_34.jpg",
+    "size": 215932,
+    "lines": 0,
+    "sha12": "37a3a1082825",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_35.jpg",
+    "size": 213635,
+    "lines": 0,
+    "sha12": "899a67205e57",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_36.jpg",
+    "size": 210461,
+    "lines": 0,
+    "sha12": "04d69959bf70",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_37.jpg",
+    "size": 212855,
+    "lines": 0,
+    "sha12": "21b5523a3530",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_38.jpg",
+    "size": 271686,
+    "lines": 0,
+    "sha12": "6606798376de",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_39.jpg",
+    "size": 148589,
+    "lines": 0,
+    "sha12": "283a174e903d",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_4.jpg",
+    "size": 320808,
+    "lines": 0,
+    "sha12": "51e4cafd8730",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_40.jpg",
+    "size": 124571,
+    "lines": 0,
+    "sha12": "1c0d33201fea",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_41.jpg",
+    "size": 232733,
+    "lines": 0,
+    "sha12": "58d135b90750",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_5.jpg",
+    "size": 495645,
+    "lines": 0,
+    "sha12": "a73e2c2a84f1",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_6.jpg",
+    "size": 513921,
+    "lines": 0,
+    "sha12": "9225203adaa2",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_7.jpg",
+    "size": 266526,
+    "lines": 0,
+    "sha12": "fda088a718a3",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_8.jpg",
+    "size": 271438,
+    "lines": 0,
+    "sha12": "077818ca06b0",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "SRS Report/Sports__Car_Showroom__Management_System(1.2)[1](3)(1)_9.jpg",
+    "size": 406074,
+    "lines": 0,
+    "sha12": "6d05321d430c",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/ANSWERS.md",
+    "size": 151754,
+    "lines": 2443,
+    "sha12": "79cf61587e53",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/ANSWERS_ROUND2.md",
+    "size": 56557,
+    "lines": 759,
+    "sha12": "c72a0ede25e1",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots/admin_branding_admin.png",
+    "size": 189007,
+    "lines": 0,
+    "sha12": "456bbbdbe579",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots/admin_console_admin.png",
+    "size": 149182,
+    "lines": 0,
+    "sha12": "d62675ddd7c9",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots/dashboard_admin.png",
+    "size": 621271,
+    "lines": 0,
+    "sha12": "686a2a0fff13",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots/dashboard_manager.png",
+    "size": 623281,
+    "lines": 0,
+    "sha12": "b33f32215761",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots/landing_guest.png",
+    "size": 409164,
+    "lines": 0,
+    "sha12": "3c6a5349b302",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots/login_guest.png",
+    "size": 616999,
+    "lines": 0,
+    "sha12": "c30239f055fa",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots/players_guest.png",
+    "size": 409133,
+    "lines": 0,
+    "sha12": "1e2e2cbf0c6f",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots/player_modal_guest.png",
+    "size": 94799,
+    "lines": 0,
+    "sha12": "3a057bd70347",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots/profile_admin.png",
+    "size": 95764,
+    "lines": 0,
+    "sha12": "a981266a86bc",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots/series_guest.png",
+    "size": 409243,
+    "lines": 0,
+    "sha12": "23feb0474d6b",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots/series_manager.png",
+    "size": 154262,
+    "lines": 0,
+    "sha12": "b028e711b9d6",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots/signup_guest.png",
+    "size": 640755,
+    "lines": 0,
+    "sha12": "9b98d5d4a769",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots/squad_select_modal_manager.png",
+    "size": 229605,
+    "lines": 0,
+    "sha12": "0651db61c38d",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots/teams_guest.png",
+    "size": 409180,
+    "lines": 0,
+    "sha12": "1249cdc7ab58",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots/view_squad_modal_guest.png",
+    "size": 144619,
+    "lines": 0,
+    "sha12": "90f54ddf072a",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots2/create_series_modal_admin.png",
+    "size": 184681,
+    "lines": 0,
+    "sha12": "32bb783db47b",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots2/delete_player_modal_admin.png",
+    "size": 89835,
+    "lines": 0,
+    "sha12": "2272227205fb",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots2/delete_series_modal_admin.png",
+    "size": 97277,
+    "lines": 0,
+    "sha12": "1a88b086927a",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots2/delete_team_modal_admin.png",
+    "size": 123861,
+    "lines": 0,
+    "sha12": "ec1ad209ccaf",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots2/index_fan.png",
+    "size": 185684,
+    "lines": 0,
+    "sha12": "015bd389531f",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots2/login_error_guest.png",
+    "size": 633088,
+    "lines": 0,
+    "sha12": "f3acfa0407be",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots2/mobile_nav_drawer.png",
+    "size": 66902,
+    "lines": 0,
+    "sha12": "ab9fdc08f0b7",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots2/player_add_modal_admin.png",
+    "size": 128690,
+    "lines": 0,
+    "sha12": "a87c54df322f",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots2/player_edit_modal_admin.png",
+    "size": 120365,
+    "lines": 0,
+    "sha12": "0cb748e65462",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots2/profile_fan.png",
+    "size": 73895,
+    "lines": 0,
+    "sha12": "f2ca6c41f306",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots2/register_manager_invalid.png",
+    "size": 38250,
+    "lines": 0,
+    "sha12": "1b0ec2d7ea11",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots2/register_manager_valid.png",
+    "size": 76614,
+    "lines": 0,
+    "sha12": "b5de13b11b9d",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots2/roster_fan.png",
+    "size": 224618,
+    "lines": 0,
+    "sha12": "74ad5d2fced6",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots2/roster_manager.png",
+    "size": 231850,
+    "lines": 0,
+    "sha12": "d2711d0ff8f5",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots2/series_fan.png",
+    "size": 146726,
+    "lines": 0,
+    "sha12": "5172933a477f",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots2/signup_validation_guest.png",
+    "size": 689824,
+    "lines": 0,
+    "sha12": "e3ed79cc353c",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots2/squad_view_modal_draft.png",
+    "size": 153971,
+    "lines": 0,
+    "sha12": "b4fd49b40ce7",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots2/squad_view_modal_final.png",
+    "size": 153088,
+    "lines": 0,
+    "sha12": "28878f063abd",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots2/team_add_modal_admin.png",
+    "size": 143263,
+    "lines": 0,
+    "sha12": "cfb76639fdec",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "srs_analysis/screenshots2/team_edit_modal_admin.png",
+    "size": 140175,
+    "lines": 0,
+    "sha12": "aa0538c030dc",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "Team Directory/Teams Directory (1).html",
+    "size": 24682,
+    "lines": 286,
+    "sha12": "e39f9ca487b6",
+    "classification": "LEGACY/UNUSED"
+  },
+  {
+    "path": "tests/test_rbac_constraints.py",
+    "size": 27989,
+    "lines": 562,
+    "sha12": "2548e2de3130",
+    "classification": "TEST"
+  },
+  {
+    "path": "verification/1/ANSWERS.md",
+    "size": 151754,
+    "lines": 2443,
+    "sha12": "79cf61587e53",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "verification/1/anti_gravity_verification_questions.md",
+    "size": 18022,
+    "lines": 161,
+    "sha12": "95d8177b661c",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "verification/2/ANSWERS_ROUND2.md",
+    "size": 56557,
+    "lines": 759,
+    "sha12": "c72a0ede25e1",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "verification/2/anti_gravity_followup_round2.md",
+    "size": 7760,
+    "lines": 56,
+    "sha12": "9e23df1f07d6",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "verification/2/verified_fact_sheet.md",
+    "size": 16076,
+    "lines": 128,
+    "sha12": "618570a89159",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "_verify/nav.js",
+    "size": 11536,
+    "lines": 197,
+    "sha12": "d49eb6f9bc04",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "_verify/serve.py",
+    "size": 229,
+    "lines": 6,
+    "sha12": "a2bb8228a26c",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "_verify/test_series_page.js",
+    "size": 8600,
+    "lines": 199,
+    "sha12": "f8cf2b769d6f",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "_verify/shots/index-1024.png",
+    "size": 38751,
+    "lines": 0,
+    "sha12": "e2bc42541bac",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "_verify/shots/index-1100.png",
+    "size": 39810,
+    "lines": 0,
+    "sha12": "24acfd51803c",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "_verify/shots/index-1180.png",
+    "size": 39831,
+    "lines": 0,
+    "sha12": "b9f7d2033f47",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "_verify/shots/index-1440.png",
+    "size": 40873,
+    "lines": 0,
+    "sha12": "681680be2734",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "_verify/shots/index-320.png",
+    "size": 29582,
+    "lines": 0,
+    "sha12": "b4353855fb3b",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "_verify/shots/index-375.png",
+    "size": 30456,
+    "lines": 0,
+    "sha12": "e6583f458422",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "_verify/shots/index-480.png",
+    "size": 32332,
+    "lines": 0,
+    "sha12": "4c18225a8dce",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "_verify/shots/index-768.png",
+    "size": 33986,
+    "lines": 0,
+    "sha12": "f6d9acc45ffb",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "_verify/shots/index-820.png",
+    "size": 33213,
+    "lines": 0,
+    "sha12": "c1567e1cbe9c",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "_verify/shots/landing-1024.png",
+    "size": 338266,
+    "lines": 0,
+    "sha12": "d5a734c780ab",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "_verify/shots/landing-1100.png",
+    "size": 317940,
+    "lines": 0,
+    "sha12": "ab2a0488e210",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "_verify/shots/landing-1180.png",
+    "size": 339513,
+    "lines": 0,
+    "sha12": "a6a804e7ebf6",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "_verify/shots/landing-1440.png",
+    "size": 393808,
+    "lines": 0,
+    "sha12": "4a0892b8d374",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "_verify/shots/landing-320.png",
+    "size": 129290,
+    "lines": 0,
+    "sha12": "0c6769c4d2ce",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "_verify/shots/landing-375.png",
+    "size": 164202,
+    "lines": 0,
+    "sha12": "25cb68cfdff9",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "_verify/shots/landing-480.png",
+    "size": 244096,
+    "lines": 0,
+    "sha12": "31f06b1ef733",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "_verify/shots/landing-768.png",
+    "size": 291713,
+    "lines": 0,
+    "sha12": "0b5ca64dfca3",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "_verify/shots/landing-820.png",
+    "size": 298228,
+    "lines": 0,
+    "sha12": "f2a10b19ca87",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "_verify/shots/login-1024.png",
+    "size": 253102,
+    "lines": 0,
+    "sha12": "4475c31493dc",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "_verify/shots/login-1100.png",
+    "size": 277125,
+    "lines": 0,
+    "sha12": "98ea85a34394",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "_verify/shots/login-1180.png",
+    "size": 302559,
+    "lines": 0,
+    "sha12": "daf5e582d16d",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "_verify/shots/login-1440.png",
+    "size": 386886,
+    "lines": 0,
+    "sha12": "ec39faf7b3b2",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "_verify/shots/login-320.png",
+    "size": 26954,
+    "lines": 0,
+    "sha12": "b167813f1745",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "_verify/shots/login-375.png",
+    "size": 27379,
+    "lines": 0,
+    "sha12": "b359689e756f",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "_verify/shots/login-480.png",
+    "size": 28230,
+    "lines": 0,
+    "sha12": "6327f7fe1ea5",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "_verify/shots/login-768.png",
+    "size": 37525,
+    "lines": 0,
+    "sha12": "7c2b37848c70",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "_verify/shots/login-820.png",
+    "size": 37827,
+    "lines": 0,
+    "sha12": "f52f02272871",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "_verify/shots/menu-app-375.png",
+    "size": 37792,
+    "lines": 0,
+    "sha12": "0c5b14218cd3",
+    "classification": "TOOLING"
+  },
+  {
+    "path": "_verify/shots/menu-landing-375.png",
+    "size": 125373,
+    "lines": 0,
+    "sha12": "ed33751dbd71",
+    "classification": "TOOLING"
+  }
+]

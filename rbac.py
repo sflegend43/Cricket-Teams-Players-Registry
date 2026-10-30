@@ -1,16 +1,108 @@
-import hashlib
-import secrets
-import datetime
+import os
+import re
 import time
+import sqlite3
+import secrets
+import hashlib
+import datetime
 from functools import wraps
+from contextlib import contextmanager
 from flask import request, jsonify, g
+from werkzeug.security import generate_password_hash
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DB_PATH = os.path.join(BASE_DIR, 'cricket_stats.db')
 
 LOGIN_ATTEMPTS = {}  # key -> [timestamps]
 
+CURRENT_DB_PATH_FUNC = None
+
+def register_db_path_getter(func):
+    global CURRENT_DB_PATH_FUNC
+    CURRENT_DB_PATH_FUNC = func
+
+def new_conn(db_path=None):
+    if db_path is None:
+        if CURRENT_DB_PATH_FUNC:
+            db_path = CURRENT_DB_PATH_FUNC()
+        else:
+            db_path = DB_PATH
+    conn = sqlite3.connect(db_path, timeout=5, isolation_level=None)
+    conn.row_factory = sqlite3.Row
+    conn.execute('PRAGMA foreign_keys = ON')
+    conn.execute('PRAGMA busy_timeout = 5000')
+    conn.execute('PRAGMA journal_mode = WAL')
+    return conn
+
+@contextmanager
+def write_txn(db_path=None):
+    """All write handlers use this. Guards and writes share one IMMEDIATE transaction."""
+    conn = new_conn(db_path)
+    try:
+        conn.execute('BEGIN IMMEDIATE')
+        yield conn
+        conn.execute('COMMIT')
+    except Exception:
+        if conn.in_transaction:
+            conn.execute('ROLLBACK')
+        raise
+    finally:
+        conn.close()
+
+# ---------------------------------------------------------------------
+# Errors and Validation Helpers (B12, B14, B15, B21)
+# ---------------------------------------------------------------------
+class ApiError(Exception):
+    def __init__(self, message, status=400, **extra):
+        super().__init__(message)
+        self.message = message
+        self.status = status
+        self.extra = extra
+
+def json_body():
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        raise ApiError('A JSON object body is required', 400)
+    return data
+
+def str_field(data, key, *, required=True, max_len=200):
+    v = data.get(key)
+    if v is None or v == '':
+        if required:
+            raise ApiError(f'{key} is required', 400)
+        return ''
+    if not isinstance(v, str):
+        raise ApiError(f'{key} must be text', 400)
+    v = v.strip()
+    if required and not v:
+        raise ApiError(f'{key} is required', 400)
+    if len(v) > max_len:
+        raise ApiError(f'{key} is too long (max {max_len})', 400)
+    return v
+
+EMAIL_RE = re.compile(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
+
+def email_field(data, key='email'):
+    v = str_field(data, key, max_len=254).lower()
+    if not EMAIL_RE.match(v):
+        raise ApiError('A valid email address is required', 400)
+    return v
+
+def password_field(data, key='password'):
+    v = data.get(key)
+    if not isinstance(v, str) or not (8 <= len(v) <= 128):
+        raise ApiError('Password must be 8 to 128 characters', 400)
+    return v
+
+def hash_password(pw):
+    return generate_password_hash(pw, method='pbkdf2:sha256')  # B15
+
+# ---------------------------------------------------------------------
+# Throttling & Public User Data
+# ---------------------------------------------------------------------
 def is_throttled(key, max_attempts=5, window_sec=60):
     now = time.time()
     history = LOGIN_ATTEMPTS.get(key, [])
-    # filter timestamps within window
     history = [t for t in history if now - t < window_sec]
     if len(history) >= max_attempts:
         LOGIN_ATTEMPTS[key] = history
@@ -76,11 +168,12 @@ def resolve_session(conn, raw_token):
         conn.execute("DELETE FROM sessions WHERE tokenHash = ?", (thash,))
         return None
 
-    # Sliding expiry: extend for another 7 days
-    new_expires = (datetime.datetime.now() + datetime.timedelta(days=7)).strftime('%Y-%m-%d %H:%M:%S')
+    # Sliding expiry (B20): in the session resolver, update only when stale (> 1 hour)
     conn.execute('''
-        UPDATE sessions SET lastSeen = datetime('now'), expiresAt = ? WHERE tokenHash = ?
-    ''', (new_expires, thash))
+        UPDATE sessions
+        SET lastSeen = datetime('now'), expiresAt = datetime('now', '+7 days')
+        WHERE tokenHash = ? AND lastSeen < datetime('now', '-1 hour')
+    ''', (thash,))
 
     return dict(row)
 
@@ -108,19 +201,21 @@ def record_audit(conn, user_id, action, target=None, detail=None, ip=None):
         VALUES (?, ?, ?, ?, ?)
     ''', (user_id, action, target, detail, ip))
 
+# ---------------------------------------------------------------------
+# RBAC Decorator & Startup Assertion (B01, D1)
+# ---------------------------------------------------------------------
 def access(*allowed_roles, public=False):
-    normalized_roles = [r.lower() for r in allowed_roles]
+    roles = frozenset(r.lower() for r in allowed_roles)
+    if not public and not roles:
+        raise ValueError("access() needs at least one role, or public=True")
+
     def decorator(f):
-        f._rbac_policy = {
-            'roles': normalized_roles,
-            'public': public
-        }
         @wraps(f)
         def wrapper(*args, **kwargs):
-            user = getattr(g, 'user', None)
             if public:
                 return f(*args, **kwargs)
 
+            user = getattr(g, 'user', None)
             if not user:
                 return jsonify({'error': 'Authentication required'}), 401
 
@@ -128,14 +223,45 @@ def access(*allowed_roles, public=False):
                 return jsonify({'error': 'Account revoked'}), 401
 
             user_role = str(user.get('role', '')).lower()
-            if normalized_roles and user_role not in normalized_roles:
-                return jsonify({'error': f'Forbidden. Required role: {", ".join(normalized_roles)}'}), 403
+            if user_role not in roles:
+                return jsonify({'error': 'Forbidden'}), 403
 
             return f(*args, **kwargs)
+
+        wrapper._rbac_policy = {'roles': sorted(roles), 'public': public}
+        f._rbac_policy = {'roles': sorted(roles), 'public': public}
         return wrapper
     return decorator
 
+PUBLIC_WRITE_ALLOWLIST = {'register', 'login', 'register_manager', 'handle_contact'}
+
+def assert_rbac_policies(app):
+    problems = []
+    for rule in app.url_map.iter_rules():
+        if not rule.rule.startswith('/api/'):
+            continue
+        fn = app.view_functions.get(rule.endpoint)
+        policy = getattr(fn, '_rbac_policy', None)
+        if policy is None:
+            problems.append(f"{rule.rule} has no @access policy")
+            continue
+        writes = rule.methods & {'POST', 'PUT', 'PATCH', 'DELETE'}
+        if writes and policy['public'] and rule.endpoint not in PUBLIC_WRITE_ALLOWLIST:
+            problems.append(f"{rule.rule} {sorted(writes)} must not be public")
+    if problems:
+        raise RuntimeError("RBAC policy violations:\n  " + "\n  ".join(problems))
+
 def setup_rbac(app, get_db_func):
+    @app.errorhandler(ApiError)
+    def _api_error(e):
+        payload = {'error': e.message}
+        payload.update(e.extra)
+        return jsonify(payload), e.status
+
+    @app.errorhandler(sqlite3.IntegrityError)
+    def _integrity(e):
+        return jsonify({'error': 'Conflict: the request violates a data constraint'}), 409
+
     @app.before_request
     def resolve_auth_context():
         # Extract Bearer token
@@ -160,19 +286,16 @@ def setup_rbac(app, get_db_func):
 
         # Deny-by-default on /api/ routes
         if request.path.startswith('/api/'):
-            # Allow OPTIONS preflight
             if request.method == 'OPTIONS':
                 return
 
             endpoint = request.endpoint
-            if not endpoint:
+            if endpoint is None or endpoint in ('static', 'serve_file'):
                 return jsonify({'error': 'Endpoint not found'}), 404
 
             view_func = app.view_functions.get(endpoint)
-            # Check if view function has _rbac_policy
             policy = getattr(view_func, '_rbac_policy', None)
             if policy is None:
-                # Deny by default: any /api route without @access decorator is blocked!
                 return jsonify({'error': 'Access policy undefined (deny-by-default)'}), 403
 
     @app.after_request

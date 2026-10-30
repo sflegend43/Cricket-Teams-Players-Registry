@@ -1,0 +1,1050 @@
+[
+  {
+    "line": 55,
+    "def_line": 56,
+    "path": "/",
+    "methods": [
+      "GET"
+    ],
+    "function": "serve_root",
+    "params": "",
+    "access": "public/none",
+    "decorators": [
+      "@app.route('/')"
+    ]
+  },
+  {
+    "line": 59,
+    "def_line": 61,
+    "path": "/landing",
+    "methods": [
+      "GET"
+    ],
+    "function": "serve_landing",
+    "params": "",
+    "access": "public/none",
+    "decorators": [
+      "@app.route('/landing')",
+      "@app.route('/landing.html')"
+    ]
+  },
+  {
+    "line": 60,
+    "def_line": 61,
+    "path": "/landing.html",
+    "methods": [
+      "GET"
+    ],
+    "function": "serve_landing",
+    "params": "",
+    "access": "public/none",
+    "decorators": [
+      "@app.route('/landing')",
+      "@app.route('/landing.html')"
+    ]
+  },
+  {
+    "line": 64,
+    "def_line": 66,
+    "path": "/dashboard",
+    "methods": [
+      "GET"
+    ],
+    "function": "serve_dashboard",
+    "params": "",
+    "access": "public/none",
+    "decorators": [
+      "@app.route('/dashboard')",
+      "@app.route('/index.html')"
+    ]
+  },
+  {
+    "line": 65,
+    "def_line": 66,
+    "path": "/index.html",
+    "methods": [
+      "GET"
+    ],
+    "function": "serve_dashboard",
+    "params": "",
+    "access": "public/none",
+    "decorators": [
+      "@app.route('/dashboard')",
+      "@app.route('/index.html')"
+    ]
+  },
+  {
+    "line": 69,
+    "def_line": 71,
+    "path": "/roster",
+    "methods": [
+      "GET"
+    ],
+    "function": "serve_roster",
+    "params": "",
+    "access": "public/none",
+    "decorators": [
+      "@app.route('/roster')",
+      "@app.route('/roster.html')"
+    ]
+  },
+  {
+    "line": 70,
+    "def_line": 71,
+    "path": "/roster.html",
+    "methods": [
+      "GET"
+    ],
+    "function": "serve_roster",
+    "params": "",
+    "access": "public/none",
+    "decorators": [
+      "@app.route('/roster')",
+      "@app.route('/roster.html')"
+    ]
+  },
+  {
+    "line": 74,
+    "def_line": 75,
+    "path": "/teams/<path:team_name>/roster",
+    "methods": [
+      "GET"
+    ],
+    "function": "serve_team_roster_route",
+    "params": "team_name",
+    "access": "public/none",
+    "decorators": [
+      "@app.route('/teams/<path:team_name>/roster')"
+    ]
+  },
+  {
+    "line": 78,
+    "def_line": 80,
+    "path": "/series",
+    "methods": [
+      "GET"
+    ],
+    "function": "serve_series",
+    "params": "",
+    "access": "public/none",
+    "decorators": [
+      "@app.route('/series')",
+      "@app.route('/series.html')"
+    ]
+  },
+  {
+    "line": 79,
+    "def_line": 80,
+    "path": "/series.html",
+    "methods": [
+      "GET"
+    ],
+    "function": "serve_series",
+    "params": "",
+    "access": "public/none",
+    "decorators": [
+      "@app.route('/series')",
+      "@app.route('/series.html')"
+    ]
+  },
+  {
+    "line": 83,
+    "def_line": 84,
+    "path": "/favicon.ico",
+    "methods": [
+      "GET"
+    ],
+    "function": "favicon",
+    "params": "",
+    "access": "public/none",
+    "decorators": [
+      "@app.route('/favicon.ico')"
+    ]
+  },
+  {
+    "line": 87,
+    "def_line": 89,
+    "path": "/admin",
+    "methods": [
+      "GET"
+    ],
+    "function": "serve_admin",
+    "params": "",
+    "access": "public/none",
+    "decorators": [
+      "@app.route('/admin')",
+      "@app.route('/admin.html')"
+    ]
+  },
+  {
+    "line": 88,
+    "def_line": 89,
+    "path": "/admin.html",
+    "methods": [
+      "GET"
+    ],
+    "function": "serve_admin",
+    "params": "",
+    "access": "public/none",
+    "decorators": [
+      "@app.route('/admin')",
+      "@app.route('/admin.html')"
+    ]
+  },
+  {
+    "line": 92,
+    "def_line": 94,
+    "path": "/profile",
+    "methods": [
+      "GET"
+    ],
+    "function": "serve_profile",
+    "params": "",
+    "access": "public/none",
+    "decorators": [
+      "@app.route('/profile')",
+      "@app.route('/profile.html')"
+    ]
+  },
+  {
+    "line": 93,
+    "def_line": 94,
+    "path": "/profile.html",
+    "methods": [
+      "GET"
+    ],
+    "function": "serve_profile",
+    "params": "",
+    "access": "public/none",
+    "decorators": [
+      "@app.route('/profile')",
+      "@app.route('/profile.html')"
+    ]
+  },
+  {
+    "line": 97,
+    "def_line": 99,
+    "path": "/register-manager",
+    "methods": [
+      "GET"
+    ],
+    "function": "serve_register_manager",
+    "params": "",
+    "access": "public/none",
+    "decorators": [
+      "@app.route('/register-manager')",
+      "@app.route('/register-manager.html')"
+    ]
+  },
+  {
+    "line": 98,
+    "def_line": 99,
+    "path": "/register-manager.html",
+    "methods": [
+      "GET"
+    ],
+    "function": "serve_register_manager",
+    "params": "",
+    "access": "public/none",
+    "decorators": [
+      "@app.route('/register-manager')",
+      "@app.route('/register-manager.html')"
+    ]
+  },
+  {
+    "line": 105,
+    "def_line": 107,
+    "path": "/api/register",
+    "methods": [
+      "POST"
+    ],
+    "function": "register",
+    "params": "",
+    "access": "public=True",
+    "decorators": [
+      "@app.route('/api/register', methods=['POST'])",
+      "@access(public=True)"
+    ]
+  },
+  {
+    "line": 134,
+    "def_line": 136,
+    "path": "/api/login",
+    "methods": [
+      "POST"
+    ],
+    "function": "login",
+    "params": "",
+    "access": "public=True",
+    "decorators": [
+      "@app.route('/api/login', methods=['POST'])",
+      "@access(public=True)"
+    ]
+  },
+  {
+    "line": 165,
+    "def_line": 167,
+    "path": "/api/logout",
+    "methods": [
+      "POST"
+    ],
+    "function": "logout",
+    "params": "",
+    "access": "'fan', 'manager', 'admin'",
+    "decorators": [
+      "@app.route('/api/logout', methods=['POST'])",
+      "@access('fan', 'manager', 'admin')"
+    ]
+  },
+  {
+    "line": 173,
+    "def_line": 176,
+    "path": "/api/me",
+    "methods": [
+      "GET"
+    ],
+    "function": "get_me_profile",
+    "params": "",
+    "access": "'fan', 'manager', 'admin'",
+    "decorators": [
+      "@app.route('/api/me', methods=['GET'])",
+      "@app.route('/api/auth/me', methods=['GET'])",
+      "@access('fan', 'manager', 'admin')"
+    ]
+  },
+  {
+    "line": 174,
+    "def_line": 176,
+    "path": "/api/auth/me",
+    "methods": [
+      "GET"
+    ],
+    "function": "get_me_profile",
+    "params": "",
+    "access": "'fan', 'manager', 'admin'",
+    "decorators": [
+      "@app.route('/api/me', methods=['GET'])",
+      "@app.route('/api/auth/me', methods=['GET'])",
+      "@access('fan', 'manager', 'admin')"
+    ]
+  },
+  {
+    "line": 179,
+    "def_line": 181,
+    "path": "/api/me",
+    "methods": [
+      "PUT"
+    ],
+    "function": "update_me_profile",
+    "params": "",
+    "access": "'fan', 'manager', 'admin'",
+    "decorators": [
+      "@app.route('/api/me', methods=['PUT'])",
+      "@access('fan', 'manager', 'admin')"
+    ]
+  },
+  {
+    "line": 201,
+    "def_line": 203,
+    "path": "/api/me/password",
+    "methods": [
+      "PUT"
+    ],
+    "function": "change_password",
+    "params": "",
+    "access": "'fan', 'manager', 'admin'",
+    "decorators": [
+      "@app.route('/api/me/password', methods=['PUT'])",
+      "@access('fan', 'manager', 'admin')"
+    ]
+  },
+  {
+    "line": 221,
+    "def_line": 223,
+    "path": "/api/me/avatar",
+    "methods": [
+      "POST"
+    ],
+    "function": "upload_avatar",
+    "params": "",
+    "access": "'fan', 'manager', 'admin'",
+    "decorators": [
+      "@app.route('/api/me/avatar', methods=['POST'])",
+      "@access('fan', 'manager', 'admin')"
+    ]
+  },
+  {
+    "line": 240,
+    "def_line": 242,
+    "path": "/api/me/avatar",
+    "methods": [
+      "DELETE"
+    ],
+    "function": "delete_avatar",
+    "params": "",
+    "access": "'fan', 'manager', 'admin'",
+    "decorators": [
+      "@app.route('/api/me/avatar', methods=['DELETE'])",
+      "@access('fan', 'manager', 'admin')"
+    ]
+  },
+  {
+    "line": 251,
+    "def_line": 253,
+    "path": "/api/settings",
+    "methods": [
+      "GET"
+    ],
+    "function": "get_public_settings",
+    "params": "",
+    "access": "public=True",
+    "decorators": [
+      "@app.route('/api/settings', methods=['GET'])",
+      "@access(public=True)"
+    ]
+  },
+  {
+    "line": 262,
+    "def_line": 264,
+    "path": "/api/admin/settings",
+    "methods": [
+      "PUT"
+    ],
+    "function": "update_branding_settings",
+    "params": "",
+    "access": "'admin'",
+    "decorators": [
+      "@app.route('/api/admin/settings', methods=['PUT'])",
+      "@access('admin')"
+    ]
+  },
+  {
+    "line": 285,
+    "def_line": 287,
+    "path": "/api/admin/settings/logo",
+    "methods": [
+      "POST"
+    ],
+    "function": "upload_branding_logo",
+    "params": "",
+    "access": "'admin'",
+    "decorators": [
+      "@app.route('/api/admin/settings/logo', methods=['POST'])",
+      "@access('admin')"
+    ]
+  },
+  {
+    "line": 311,
+    "def_line": 313,
+    "path": "/api/admin/managers",
+    "methods": [
+      "GET"
+    ],
+    "function": "list_managers",
+    "params": "",
+    "access": "'admin'",
+    "decorators": [
+      "@app.route('/api/admin/managers', methods=['GET'])",
+      "@access('admin')"
+    ]
+  },
+  {
+    "line": 323,
+    "def_line": 325,
+    "path": "/api/admin/managers/invite",
+    "methods": [
+      "POST"
+    ],
+    "function": "invite_manager",
+    "params": "",
+    "access": "'admin'",
+    "decorators": [
+      "@app.route('/api/admin/managers/invite', methods=['POST'])",
+      "@access('admin')"
+    ]
+  },
+  {
+    "line": 375,
+    "def_line": 377,
+    "path": "/api/admin/invitations",
+    "methods": [
+      "GET"
+    ],
+    "function": "list_invitations",
+    "params": "",
+    "access": "'admin'",
+    "decorators": [
+      "@app.route('/api/admin/invitations', methods=['GET'])",
+      "@access('admin')"
+    ]
+  },
+  {
+    "line": 388,
+    "def_line": 390,
+    "path": "/api/admin/invitations/<int:invite_id>",
+    "methods": [
+      "DELETE"
+    ],
+    "function": "revoke_invitation",
+    "params": "invite_id",
+    "access": "'admin'",
+    "decorators": [
+      "@app.route('/api/admin/invitations/<int:invite_id>', methods=['DELETE'])",
+      "@access('admin')"
+    ]
+  },
+  {
+    "line": 400,
+    "def_line": 402,
+    "path": "/api/admin/managers/<int:manager_id>/revoke",
+    "methods": [
+      "POST"
+    ],
+    "function": "revoke_manager",
+    "params": "manager_id",
+    "access": "'admin'",
+    "decorators": [
+      "@app.route('/api/admin/managers/<int:manager_id>/revoke', methods=['POST'])",
+      "@access('admin')"
+    ]
+  },
+  {
+    "line": 416,
+    "def_line": 418,
+    "path": "/api/admin/managers/<int:manager_id>/reinstate",
+    "methods": [
+      "POST"
+    ],
+    "function": "reinstate_manager",
+    "params": "manager_id",
+    "access": "'admin'",
+    "decorators": [
+      "@app.route('/api/admin/managers/<int:manager_id>/reinstate', methods=['POST'])",
+      "@access('admin')"
+    ]
+  },
+  {
+    "line": 438,
+    "def_line": 440,
+    "path": "/api/admin/managers/<int:manager_id>",
+    "methods": [
+      "DELETE"
+    ],
+    "function": "delete_manager",
+    "params": "manager_id",
+    "access": "'admin'",
+    "decorators": [
+      "@app.route('/api/admin/managers/<int:manager_id>', methods=['DELETE'])",
+      "@access('admin')"
+    ]
+  },
+  {
+    "line": 459,
+    "def_line": 461,
+    "path": "/api/invitations/<token>",
+    "methods": [
+      "GET"
+    ],
+    "function": "validate_invitation",
+    "params": "token",
+    "access": "public=True",
+    "decorators": [
+      "@app.route('/api/invitations/<token>', methods=['GET'])",
+      "@access(public=True)"
+    ]
+  },
+  {
+    "line": 488,
+    "def_line": 490,
+    "path": "/api/register/manager",
+    "methods": [
+      "POST"
+    ],
+    "function": "register_manager",
+    "params": "",
+    "access": "public=True",
+    "decorators": [
+      "@app.route('/api/register/manager', methods=['POST'])",
+      "@access(public=True)"
+    ]
+  },
+  {
+    "line": 529,
+    "def_line": 531,
+    "path": "/api/teams",
+    "methods": [
+      "GET"
+    ],
+    "function": "list_teams",
+    "params": "",
+    "access": "'fan', 'manager', 'admin'",
+    "decorators": [
+      "@app.route('/api/teams', methods=['GET'])",
+      "@access('fan', 'manager', 'admin')"
+    ]
+  },
+  {
+    "line": 536,
+    "def_line": 538,
+    "path": "/api/teams",
+    "methods": [
+      "POST"
+    ],
+    "function": "create_team",
+    "params": "",
+    "access": "'admin'",
+    "decorators": [
+      "@app.route('/api/teams', methods=['POST'])",
+      "@access('admin')"
+    ]
+  },
+  {
+    "line": 560,
+    "def_line": 562,
+    "path": "/api/teams/<name>",
+    "methods": [
+      "GET"
+    ],
+    "function": "get_team_detail",
+    "params": "name",
+    "access": "'fan', 'manager', 'admin'",
+    "decorators": [
+      "@app.route('/api/teams/<name>', methods=['GET'])",
+      "@access('fan', 'manager', 'admin')"
+    ]
+  },
+  {
+    "line": 572,
+    "def_line": 574,
+    "path": "/api/teams/<name>",
+    "methods": [
+      "PUT"
+    ],
+    "function": "update_team",
+    "params": "name",
+    "access": "'admin'",
+    "decorators": [
+      "@app.route('/api/teams/<name>', methods=['PUT'])",
+      "@access('admin')"
+    ]
+  },
+  {
+    "line": 598,
+    "def_line": 600,
+    "path": "/api/teams/<name>",
+    "methods": [
+      "DELETE"
+    ],
+    "function": "delete_team",
+    "params": "name",
+    "access": "'admin'",
+    "decorators": [
+      "@app.route('/api/teams/<name>', methods=['DELETE'])",
+      "@access('admin')"
+    ]
+  },
+  {
+    "line": 622,
+    "def_line": 624,
+    "path": "/api/teams/<name>/flag",
+    "methods": [
+      "POST"
+    ],
+    "function": "upload_team_flag",
+    "params": "name",
+    "access": "'admin'",
+    "decorators": [
+      "@app.route('/api/teams/<name>/flag', methods=['POST'])",
+      "@access('admin')"
+    ]
+  },
+  {
+    "line": 683,
+    "def_line": 685,
+    "path": "/api/players",
+    "methods": [
+      "GET"
+    ],
+    "function": "list_players",
+    "params": "",
+    "access": "'fan', 'manager', 'admin'",
+    "decorators": [
+      "@app.route('/api/players', methods=['GET'])",
+      "@access('fan', 'manager', 'admin')"
+    ]
+  },
+  {
+    "line": 722,
+    "def_line": 724,
+    "path": "/api/players",
+    "methods": [
+      "POST"
+    ],
+    "function": "create_player",
+    "params": "",
+    "access": "'admin', 'manager'",
+    "decorators": [
+      "@app.route('/api/players', methods=['POST'])",
+      "@access('admin', 'manager')"
+    ]
+  },
+  {
+    "line": 773,
+    "def_line": 775,
+    "path": "/api/players/<pid>",
+    "methods": [
+      "GET"
+    ],
+    "function": "get_player",
+    "params": "pid",
+    "access": "'fan', 'manager', 'admin'",
+    "decorators": [
+      "@app.route('/api/players/<pid>', methods=['GET'])",
+      "@access('fan', 'manager', 'admin')"
+    ]
+  },
+  {
+    "line": 792,
+    "def_line": 794,
+    "path": "/api/players/<pid>",
+    "methods": [
+      "PUT"
+    ],
+    "function": "update_player",
+    "params": "pid",
+    "access": "'admin', 'manager'",
+    "decorators": [
+      "@app.route('/api/players/<pid>', methods=['PUT'])",
+      "@access('admin', 'manager')"
+    ]
+  },
+  {
+    "line": 821,
+    "def_line": 823,
+    "path": "/api/players/<pid>",
+    "methods": [
+      "DELETE"
+    ],
+    "function": "delete_player",
+    "params": "pid",
+    "access": "'admin', 'manager'",
+    "decorators": [
+      "@app.route('/api/players/<pid>', methods=['DELETE'])",
+      "@access('admin', 'manager')"
+    ]
+  },
+  {
+    "line": 844,
+    "def_line": 846,
+    "path": "/api/players/<pid>/portrait",
+    "methods": [
+      "POST"
+    ],
+    "function": "upload_player_portrait",
+    "params": "pid",
+    "access": "'admin', 'manager'",
+    "decorators": [
+      "@app.route('/api/players/<pid>/portrait', methods=['POST'])",
+      "@access('admin', 'manager')"
+    ]
+  },
+  {
+    "line": 870,
+    "def_line": 872,
+    "path": "/api/players/<pid>/assignment",
+    "methods": [
+      "PUT"
+    ],
+    "function": "reassign_player",
+    "params": "pid",
+    "access": "'admin'",
+    "decorators": [
+      "@app.route('/api/players/<pid>/assignment', methods=['PUT'])",
+      "@access('admin')"
+    ]
+  },
+  {
+    "line": 979,
+    "def_line": 981,
+    "path": "/api/series",
+    "methods": [
+      "GET"
+    ],
+    "function": "list_series",
+    "params": "",
+    "access": "'fan', 'manager', 'admin'",
+    "decorators": [
+      "@app.route('/api/series', methods=['GET'])",
+      "@access('fan', 'manager', 'admin')"
+    ]
+  },
+  {
+    "line": 1030,
+    "def_line": 1032,
+    "path": "/api/series",
+    "methods": [
+      "POST"
+    ],
+    "function": "create_series",
+    "params": "",
+    "access": "'admin'",
+    "decorators": [
+      "@app.route('/api/series', methods=['POST'])",
+      "@access('admin')"
+    ]
+  },
+  {
+    "line": 1079,
+    "def_line": 1081,
+    "path": "/api/series/<int:series_id>",
+    "methods": [
+      "GET"
+    ],
+    "function": "get_series_detail",
+    "params": "series_id",
+    "access": "'fan', 'manager', 'admin'",
+    "decorators": [
+      "@app.route('/api/series/<int:series_id>', methods=['GET'])",
+      "@access('fan', 'manager', 'admin')"
+    ]
+  },
+  {
+    "line": 1136,
+    "def_line": 1138,
+    "path": "/api/series/<int:series_id>",
+    "methods": [
+      "PUT"
+    ],
+    "function": "update_series",
+    "params": "series_id",
+    "access": "'admin'",
+    "decorators": [
+      "@app.route('/api/series/<int:series_id>', methods=['PUT'])",
+      "@access('admin')"
+    ]
+  },
+  {
+    "line": 1202,
+    "def_line": 1204,
+    "path": "/api/series/<int:series_id>",
+    "methods": [
+      "DELETE"
+    ],
+    "function": "delete_series",
+    "params": "series_id",
+    "access": "'admin'",
+    "decorators": [
+      "@app.route('/api/series/<int:series_id>', methods=['DELETE'])",
+      "@access('admin')"
+    ]
+  },
+  {
+    "line": 1223,
+    "def_line": 1225,
+    "path": "/api/series/<int:series_id>/squad/own",
+    "methods": [
+      "GET"
+    ],
+    "function": "get_own_squad",
+    "params": "series_id",
+    "access": "'manager'",
+    "decorators": [
+      "@app.route('/api/series/<int:series_id>/squad/own', methods=['GET'])",
+      "@access('manager')"
+    ]
+  },
+  {
+    "line": 1257,
+    "def_line": 1259,
+    "path": "/api/series/<int:series_id>/squad/own",
+    "methods": [
+      "PUT"
+    ],
+    "function": "save_own_squad_draft",
+    "params": "series_id",
+    "access": "'manager'",
+    "decorators": [
+      "@app.route('/api/series/<int:series_id>/squad/own', methods=['PUT'])",
+      "@access('manager')"
+    ]
+  },
+  {
+    "line": 1265,
+    "def_line": 1267,
+    "path": "/api/series/<int:series_id>/squad/own/submit",
+    "methods": [
+      "POST"
+    ],
+    "function": "submit_own_squad_final",
+    "params": "series_id",
+    "access": "'manager'",
+    "decorators": [
+      "@app.route('/api/series/<int:series_id>/squad/own/submit', methods=['POST'])",
+      "@access('manager')"
+    ]
+  },
+  {
+    "line": 1273,
+    "def_line": 1275,
+    "path": "/api/series/<int:series_id>/teams/<path:team_name>/squad",
+    "methods": [
+      "GET"
+    ],
+    "function": "view_series_squad_readonly",
+    "params": "series_id, team_name",
+    "access": "'fan', 'manager', 'admin'",
+    "decorators": [
+      "@app.route('/api/series/<int:series_id>/teams/<path:team_name>/squad', methods=['GET'])",
+      "@access('fan', 'manager', 'admin')"
+    ]
+  },
+  {
+    "line": 1319,
+    "def_line": 1321,
+    "path": "/api/manager/squad-requests",
+    "methods": [
+      "GET"
+    ],
+    "function": "manager_squad_requests",
+    "params": "",
+    "access": "'manager'",
+    "decorators": [
+      "@app.route('/api/manager/squad-requests', methods=['GET'])",
+      "@access('manager')"
+    ]
+  },
+  {
+    "line": 1337,
+    "def_line": 1339,
+    "path": "/api/events/ticket",
+    "methods": [
+      "POST"
+    ],
+    "function": "issue_events_ticket",
+    "params": "",
+    "access": "'fan', 'manager', 'admin'",
+    "decorators": [
+      "@app.route('/api/events/ticket', methods=['POST'])",
+      "@access('fan', 'manager', 'admin')"
+    ]
+  },
+  {
+    "line": 1351,
+    "def_line": 1353,
+    "path": "/api/events",
+    "methods": [
+      "GET"
+    ],
+    "function": "events_stream",
+    "params": "",
+    "access": "public=True",
+    "decorators": [
+      "@app.route('/api/events', methods=['GET'])",
+      "@access(public=True)"
+    ]
+  },
+  {
+    "line": 1425,
+    "def_line": 1427,
+    "path": "/api/changes",
+    "methods": [
+      "GET"
+    ],
+    "function": "poll_changes",
+    "params": "",
+    "access": "'fan', 'manager', 'admin'",
+    "decorators": [
+      "@app.route('/api/changes', methods=['GET'])",
+      "@access('fan', 'manager', 'admin')"
+    ]
+  },
+  {
+    "line": 1470,
+    "def_line": 1472,
+    "path": "/api/stats/overview",
+    "methods": [
+      "GET"
+    ],
+    "function": "stats_overview",
+    "params": "",
+    "access": "'fan', 'manager', 'admin'",
+    "decorators": [
+      "@app.route('/api/stats/overview', methods=['GET'])",
+      "@access('fan', 'manager', 'admin')"
+    ]
+  },
+  {
+    "line": 1485,
+    "def_line": 1487,
+    "path": "/api/squads",
+    "methods": [
+      "GET"
+    ],
+    "function": "list_squads",
+    "params": "",
+    "access": "'fan', 'manager', 'admin'",
+    "decorators": [
+      "@app.route('/api/squads', methods=['GET'])",
+      "@access('fan', 'manager', 'admin')"
+    ]
+  },
+  {
+    "line": 1498,
+    "def_line": 1500,
+    "path": "/api/contact",
+    "methods": [
+      "POST"
+    ],
+    "function": "handle_contact",
+    "params": "",
+    "access": "public=True",
+    "decorators": [
+      "@app.route('/api/contact', methods=['POST'])",
+      "@access(public=True)"
+    ]
+  },
+  {
+    "line": 1512,
+    "def_line": 1514,
+    "path": "/api/seed",
+    "methods": [
+      "POST"
+    ],
+    "function": "admin_seed",
+    "params": "",
+    "access": "'admin'",
+    "decorators": [
+      "@app.route('/api/seed', methods=['POST'])",
+      "@access('admin')"
+    ]
+  },
+  {
+    "line": 1518,
+    "def_line": 1520,
+    "path": "/api/dev/reset",
+    "methods": [
+      "POST"
+    ],
+    "function": "dev_reset",
+    "params": "",
+    "access": "'admin'",
+    "decorators": [
+      "@app.route('/api/dev/reset', methods=['POST'])",
+      "@access('admin')"
+    ]
+  },
+  {
+    "line": 1527,
+    "def_line": 1528,
+    "path": "/<path:path>",
+    "methods": [
+      "GET"
+    ],
+    "function": "serve_file",
+    "params": "path",
+    "access": "public/none",
+    "decorators": [
+      "@app.route('/<path:path>')"
+    ]
+  }
+]

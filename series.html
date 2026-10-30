@@ -1,272 +1,701 @@
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Cricket Registry | Series & Tournaments</title>
-    <meta name="description" content="Manage cricket series, tournaments, team participating squads and status tags.">
+
+    <meta name="description" content="Manage cricket series, tournaments, and team participating squads.">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
+
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="app.css">
+
     <link rel="stylesheet" href="navbar.css">
+
     <script>if (!localStorage.getItem('cricketUser')) window.location.href = 'landing.html';</script>
+
 </head>
+
 <body>
+
+    <!-- Flag & Symbol Sprite -->
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+
+      <defs>
+
+        <symbol id="uj" viewBox="0 0 60 40"><rect width="60" height="40" fill="#0b2a7a"/><path d="M0 0 60 40M60 0 0 40" stroke="#fff" stroke-width="8"/><path d="M0 0 60 40M60 0 0 40" stroke="#d6262e" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#d6262e" stroke-width="8"/></symbol>
+
+        <symbol id="star" viewBox="-5 -5 10 10"><path d="M0-4.6 1.1-1.5 4.4-1.4 1.8.6 2.7 3.7 0 1.9-2.7 3.7-1.8.6-4.4-1.4-1.1-1.5Z"/></symbol>
+
+        <symbol id="f-india" viewBox="0 0 60 40"><rect width="60" height="13.4" fill="#ff9933"/><rect y="13.3" width="60" height="13.4" fill="#fff"/><rect y="26.6" width="60" height="13.4" fill="#138808"/><circle cx="30" cy="20" r="5.2" fill="none" stroke="#1a2a8c" stroke-width="1.2"/><circle cx="30" cy="20" r="1.1" fill="#1a2a8c"/><path d="M30 14.8v10.4M24.8 20h10.4M26.3 16.3l7.4 7.4M33.7 16.3l-7.4 7.4" stroke="#1a2a8c" stroke-width=".6"/></symbol>
+
+        <symbol id="f-australia" viewBox="0 0 60 40"><rect width="60" height="40" fill="#0b2a7a"/><svg x="0" y="0" width="30" height="20" viewBox="0 0 60 40"><use href="#uj"/></svg><g fill="#fff"><use href="#star" x="15" y="30" width="9" height="9" transform="translate(-4.5 -4.5)"/><use href="#star" x="45" y="8" width="4.4" height="4.4" transform="translate(-2.2 -2.2)"/><use href="#star" x="52" y="17" width="4.4" height="4.4" transform="translate(-2.2 -2.2)"/><use href="#star" x="45" y="31" width="4.4" height="4.4" transform="translate(-2.2 -2.2)"/><use href="#star" x="38" y="19" width="4.4" height="4.4" transform="translate(-2.2 -2.2)"/></g></symbol>
+
+        <symbol id="f-pakistan" viewBox="0 0 60 40"><rect width="60" height="40" fill="#01411c"/><rect width="15" height="40" fill="#fff"/><circle cx="38" cy="20" r="10" fill="#fff"/><circle cx="41" cy="18.4" r="8.4" fill="#01411c"/><use href="#star" x="45.5" y="14.5" width="7" height="7" transform="translate(-3.5 -3.5) rotate(18 45.5 14.5)" fill="#fff"/></symbol>
+
+        <symbol id="f-newzealand" viewBox="0 0 60 40"><rect width="60" height="40" fill="#00247d"/><svg x="0" y="0" width="30" height="20" viewBox="0 0 60 40"><use href="#uj"/></svg><g fill="#cc142b" stroke="#fff" stroke-width=".7"><use href="#star" x="45" y="8" width="5.4" height="5.4" transform="translate(-2.7 -2.7)"/><use href="#star" x="52" y="19" width="5.4" height="5.4" transform="translate(-2.7 -2.7)"/><use href="#star" x="40" y="21" width="5" height="5" transform="translate(-2.5 -2.5)"/><use href="#star" x="46" y="32" width="5.8" height="5.8" transform="translate(-2.9 -2.9)"/></g></symbol>
+
+        <symbol id="f-england" viewBox="0 0 60 40"><rect width="60" height="40" fill="#fff"/><path d="M30 0v40M0 20h60" stroke="#cf142b" stroke-width="8"/></symbol>
+
+        <symbol id="f-srilanka" viewBox="0 0 60 40"><rect width="60" height="40" fill="#f5b800"/><rect x="4" y="4" width="6" height="32" fill="#00534e"/><rect x="11" y="4" width="6" height="32" fill="#eb7400"/><rect x="19" y="4" width="37" height="32" fill="#8d153a"/><path d="M26 28V14h5l3 2 3-2h5v14M30 22h10" stroke="#f5b800" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+
+        <symbol id="f-bangladesh" viewBox="0 0 60 40"><rect width="60" height="40" fill="#006a4e"/><circle cx="27" cy="20" r="11" fill="#f42a41"/></symbol>
+
+        <symbol id="f-afghanistan" viewBox="0 0 60 40"><rect width="20" height="40" fill="#000"/><rect x="20" width="20" height="40" fill="#d32011"/><rect x="40" width="20" height="40" fill="#007a36"/><circle cx="30" cy="20" r="7" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="30" cy="20" r="2.4" fill="#fff"/></symbol>
+
+        <symbol id="f-southafrica" viewBox="0 0 60 40"><rect width="60" height="40" fill="#007a3d"/><path d="M0 0h60v20H0z" fill="#de3831"/><path d="M0 20h60v20H0z" fill="#002395"/><path d="M0 0 30 20 0 40z" fill="#000"/><path d="M0 0 30 20 0 40z" stroke="#fcb514" stroke-width="3" fill="none"/><path d="M0 20h60" stroke="#fff" stroke-width="4"/><path d="M0 20 30 20" stroke="#007a3d" stroke-width="6"/></symbol>
+
+        <symbol id="f-westindies" viewBox="0 0 60 40"><rect width="60" height="40" fill="#7b1113"/><circle cx="30" cy="20" r="10" fill="#f9d616"/><path d="M30 14v12M24 20h12" stroke="#007a3d" stroke-width="2"/></symbol>
+
+      </defs>
+
+    </svg>
+
+
+
     <div id="app-header" data-variant="app" data-current="series.html"></div>
+
     <div id="flash-container" role="status" aria-live="polite"></div>
 
+
+
     <main class="page">
+
         <!-- Series Hero Header -->
-        <section class="series-hero-head">
+
+        <section class="head">
+
             <div>
-                <span class="tag">TOURNAMENTS &amp; SERIES</span>
-                <h1 class="series-page-title">Series &amp; <span class="text-lime">Tournaments</span></h1>
-                <p class="series-page-sub" id="series-subtitle">Track tournaments, schedule statuses, and select team squads from player rosters.</p>
-                <div class="series-kpi-bar" id="series-kpi-bar">
-                    <div class="series-kpi-chip active" data-status="all" role="button" tabindex="0">
-                        <span class="kpi-label">All Series</span>
-                        <span class="kpi-val" id="kpi-all-count">-</span>
-                    </div>
-                    <div class="series-kpi-chip chip-running" data-status="Running" role="button" tabindex="0">
-                        <span class="status-pulse-dot"></span>
-                        <span class="kpi-label">Running</span>
-                        <span class="kpi-val" id="kpi-running-count">-</span>
-                    </div>
-                    <div class="series-kpi-chip chip-upcoming" data-status="Upcoming" role="button" tabindex="0">
-                        <span class="kpi-label">Upcoming</span>
-                        <span class="kpi-val" id="kpi-upcoming-count">-</span>
-                    </div>
-                    <div class="series-kpi-chip chip-finished" data-status="Finished" role="button" tabindex="0">
-                        <span class="kpi-label">Finished</span>
-                        <span class="kpi-val" id="kpi-finished-count">-</span>
-                    </div>
-                </div>
+
+                <span class="eyebrow">Tournaments &amp; series</span>
+
+                <h1>Series &amp; <span>Tournaments</span></h1>
+
+                <p id="sub">Track tournaments and select team squads from player rosters.</p>
+
             </div>
-            <button type="button" class="btn-add-series admin-only" id="create-series-btn" hidden>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-                <span>Create Series</span>
+
+            <button class="create admin-only" type="button" id="create-series-btn" hidden>
+
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+
+                Create Series
+
             </button>
+
         </section>
 
-        <!-- Series Toolbar -->
-        <section class="series-toolbar" aria-label="Search and filter series">
-            <div class="search-box">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                <input type="search" id="series-search" placeholder="Search by series name, team or season…" autocomplete="off" aria-label="Search series">
+
+
+        <!-- Search Toolbar -->
+
+        <section aria-label="Search series">
+
+            <div class="bar">
+
+                <label class="box search">
+
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+
+                    <input id="q" type="search" placeholder="Search by series or team name…" autocomplete="off" aria-label="Search series">
+
+                </label>
+
             </div>
-            <div class="format-filter-box">
-                <svg class="sort-icon-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>
-                <select id="series-format-filter" aria-label="Filter by format">
-                    <option value="">All Formats</option>
-                    <option value="T20">T20 Format</option>
-                    <option value="ODI">ODI Format</option>
-                    <option value="Test">Test Format</option>
-                </select>
-            </div>
-            <div class="sort-box">
-                <svg class="sort-icon-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg>
-                <select id="series-sort" aria-label="Sort series">
-                    <option value="id-desc">Newest First</option>
-                    <option value="id-asc">Oldest First</option>
-                    <option value="name-asc">Name A – Z</option>
-                    <option value="name-desc">Name Z – A</option>
-                    <option value="teams-desc">Most Teams</option>
-                </select>
-                <svg class="sort-icon-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </div>
+
         </section>
+
+
 
         <!-- Series Cards Grid -->
-        <section class="series-grid-section" aria-label="Series Directory">
-            <div class="series-cards-grid" id="series-grid" aria-live="polite">
-                <div class="state"><div class="spinner" aria-hidden="true"></div><h3>Loading series &amp; tournaments...</h3></div>
-            </div>
+
+        <section class="grid" id="grid" aria-live="polite">
+
+            <div class="state"><div class="spinner" aria-hidden="true"></div><p>Loading tournaments &amp; series...</p></div>
+
         </section>
+
+        <p class="note" id="role-hint-note">Real-time tournaments and participating team squads from database.</p>
+
     </main>
 
-    <!-- Create / Edit Series Modal (Admin) -->
-    <div id="seriesFormModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="seriesModalTitle">
-        <div class="modal series-form-dialog">
-            <button type="button" class="modal-close" data-close="seriesFormModal" aria-label="Close dialog">&times;</button>
-            <div class="series-form-header">
-                <span class="tag" id="seriesFormTag">TOURNAMENT SETUP</span>
-                <h3 id="seriesModalTitle">Create New Series</h3>
-                <p class="modal-sub">Configure tournament details, status tag, and participating cricket teams.</p>
-            </div>
 
-            <form id="series-form" class="series-form-body">
-                <input type="hidden" id="sf-id" value="">
-                
-                <div class="form-row">
-                    <label for="sf-name">Series / Tournament Name <span class="required">*</span></label>
-                    <input type="text" id="sf-name" required placeholder="e.g. ICC Champions Trophy, Asia Cup 2026, Bilateral Series" autocomplete="off">
-                </div>
 
-                <div class="form-grid-2">
-                    <div class="form-row">
-                        <label for="sf-type">Series Type <span class="required">*</span></label>
-                        <select id="sf-type" required>
-                            <option value="Bilateral">Bilateral (2 Teams)</option>
-                            <option value="Tri-Series">Tri-Series (3 Teams)</option>
-                            <option value="Quad-Series">Quad-Series (4 Teams)</option>
-                            <option value="Tournament">Multi-Team Tournament</option>
-                            <option value="League">Franchise / League</option>
-                            <option value="ICC Event">ICC Championship Event</option>
-                        </select>
-                    </div>
+    <!-- Floating Toast with Undo -->
 
-                    <div class="form-row">
-                        <label for="sf-format">Match Format <span class="required">*</span></label>
-                        <select id="sf-format" required>
-                            <option value="T20">T20 (20 Overs)</option>
-                            <option value="ODI">ODI (50 Overs)</option>
-                            <option value="Test">Test Match</option>
-                        </select>
-                    </div>
-                </div>
+    <div class="toast" id="toast" role="status" aria-live="polite">
 
-                <div class="form-grid-2">
-                    <div class="form-row">
-                        <label for="sf-status">Status Tag <span class="required">*</span></label>
-                        <select id="sf-status" required>
-                            <option value="Running">● Running (Ongoing / Live)</option>
-                            <option value="Upcoming">Upcoming (Scheduled)</option>
-                            <option value="Finished">✓ Finished (Completed)</option>
-                        </select>
-                    </div>
+        <span id="tmsg"></span>
 
-                    <div class="form-row">
-                        <label for="sf-season">Season / Year</label>
-                        <input type="text" id="sf-season" value="2026/27" placeholder="e.g. 2026/27" autocomplete="off">
-                    </div>
-                </div>
+        <button type="button" id="undo" hidden>Undo</button>
 
-                <div class="form-row">
-                    <div class="teams-picker-header">
-                        <label>Select Participating Teams <span class="required">*</span></label>
-                        <span class="selected-teams-counter" id="teams-selected-count">0 teams selected</span>
-                    </div>
-                    <div class="teams-multi-selector" id="sf-teams-selector" role="group" aria-label="Participating teams">
-                        <div class="state"><div class="spinner" aria-hidden="true"></div><p>Loading teams...</p></div>
-                    </div>
-                </div>
-
-                <div class="modal-actions">
-                    <button type="button" class="btn-cancel" data-close="seriesFormModal">Cancel</button>
-                    <button type="submit" class="btn-save-series" id="sf-submit-btn">
-                        <span>Save Series</span>
-                    </button>
-                </div>
-            </form>
-        </div>
     </div>
+
+
+
+    <!-- Create / Edit Series Modal (Admin) -->
+
+    <div id="seriesFormModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="seriesModalTitle">
+
+        <div class="modal series-form-dialog">
+
+            <header class="series-dialog-hd">
+
+                <span class="series-trophy-icon" aria-hidden="true">
+
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+
+                        <path d="M8 4h8v6a4 4 0 0 1-8 0V4ZM8 6H4.5c0 3 1.2 4.5 3.5 4.8M16 6h3.5c0 3-1.2 4.5-3.5 4.8M12 14v3.5M8.5 20h7M10 17.5h4"/>
+
+                    </svg>
+
+                </span>
+
+                <div class="series-dialog-hd-text">
+
+                    <span class="series-dialog-eyebrow" id="seriesFormTag">TOURNAMENT SETUP</span>
+
+                    <h2 class="series-dialog-title" id="seriesModalTitle">Create New <span class="text-lime">Series</span></h2>
+
+                    <p class="series-dialog-desc">Configure tournament details and participating teams.</p>
+
+                </div>
+
+                <button type="button" class="series-dialog-close" data-close="seriesFormModal" aria-label="Close dialog">
+
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+
+                        <path d="M6 6l12 12M18 6 6 18"/>
+
+                    </svg>
+
+                </button>
+
+            </header>
+
+
+
+            <form id="series-form" class="series-form-wrapper" novalidate>
+
+                <input type="hidden" id="sf-id" value="">
+
+
+
+                <div class="series-dialog-body">
+
+                    <div class="series-dialog-cols">
+
+                        <!-- Left Column: Tournament Configuration Fields -->
+
+                        <div class="series-dialog-box series-form-box">
+
+                            <div class="series-fld" id="sf-name-fld">
+
+                                <div class="series-fld-head">
+
+                                    <span class="series-fld-ic" aria-hidden="true">
+
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+
+                                            <path d="M8 4h8v6a4 4 0 0 1-8 0V4ZM8 6H4.5c0 3 1.2 4.5 3.5 4.8M16 6h3.5c0 3-1.2 4.5-3.5 4.8M12 14v3.5M8.5 20h7M10 17.5h4"/>
+
+                                        </svg>
+
+                                    </span>
+
+                                    <label class="series-fld-lbl" for="sf-name">Series / Tournament Name <span class="required">*</span></label>
+
+                                </div>
+
+                                <div class="series-ctl">
+
+                                    <input type="text" id="sf-name" class="series-input" required maxlength="80" placeholder="e.g. ICC Champions Trophy, Asia Cup 2026" autocomplete="off">
+
+                                </div>
+
+                                <p class="series-fld-err" id="nameErr">Enter a name for the series.</p>
+
+                            </div>
+
+
+
+                            <div class="series-fld">
+
+                                <div class="series-fld-head">
+
+                                    <span class="series-fld-ic" aria-hidden="true">
+
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+
+                                            <path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/>
+
+                                            <path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/>
+
+                                        </svg>
+
+                                    </span>
+
+                                    <label class="series-fld-lbl" for="sf-type">Series Type <span class="required">*</span></label>
+
+                                </div>
+
+                                <div class="series-ctl">
+
+                                    <select id="sf-type" class="series-input series-select" required>
+
+                                        <option value="Tournament">Multi-Team Tournament</option>
+
+                                        <option value="Bilateral">Bilateral Series (2 Teams)</option>
+
+                                        <option value="Tri-Series">Tri-Series (3 Teams)</option>
+
+                                        <option value="Quad-Series">Quad-Series (4 Teams)</option>
+
+                                        <option value="Knockout">Knockout Tournament</option>
+
+                                        <option value="League">Franchise / League</option>
+
+                                        <option value="ICC Event">ICC Championship Event</option>
+
+                                    </select>
+
+                                    <svg class="series-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+
+                                </div>
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                        <!-- Right Column: Dedicated Participating Teams Selection Panel -->
+
+                        <section class="series-dialog-box series-teams-box" aria-labelledby="teamsPanelHeading">
+
+                            <div class="series-teams-th">
+
+                                <svg class="series-people-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+
+                                    <circle cx="9" cy="8" r="3.4"/>
+
+                                    <path d="M2.5 19.5c0-3.4 2.9-5.5 6.5-5.5s6.5 2.1 6.5 5.5V20h-13v-.5Z"/>
+
+                                    <circle cx="17.2" cy="9" r="2.6"/>
+
+                                    <path d="M16.6 14.2c3 0 4.9 1.7 4.9 4.6V20h-4.4v-1.2c0-1.7-.6-3.2-1.8-4.4.4-.1.8-.2 1.3-.2Z"/>
+
+                                </svg>
+
+                                <div class="series-teams-th-text">
+
+                                    <h3 id="teamsPanelHeading">Participating Teams</h3>
+
+                                    <p>Select the teams competing in this series.</p>
+
+                                </div>
+
+                                <span class="series-teams-count" id="teams-selected-count" aria-live="polite">0 teams selected</span>
+
+                            </div>
+
+
+
+                            <!-- Search and Quick Action Controls -->
+
+                            <div class="series-teams-toolbar">
+
+                                <div class="series-search-wrap">
+
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+
+                                        <circle cx="11" cy="11" r="7"/>
+
+                                        <path d="m20 20-3.8-3.8"/>
+
+                                    </svg>
+
+                                    <input type="search" id="sf-team-search" class="series-search-input" placeholder="Search teams by name or country..." autocomplete="off" aria-label="Search teams">
+
+                                </div>
+
+                                <div class="series-quick-actions">
+
+                                    <button type="button" class="btn-quick-act" id="sf-select-all-btn">Select All</button>
+
+                                    <button type="button" class="btn-quick-act" id="sf-clear-all-btn">Clear</button>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <p class="series-teams-hint" id="sf-team-hint">Select participating teams for this tournament.</p>
+
+
+
+                            <!-- Scrollable Team Card List -->
+
+                            <div class="series-teams-list" id="sf-teams-selector" role="group" aria-label="Participating teams">
+
+                                <div class="state"><div class="spinner" aria-hidden="true"></div><p>Loading teams...</p></div>
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+                </div>
+
+
+
+                <footer class="series-dialog-ft">
+
+                    <div class="series-ft-note">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+
+                            <circle cx="12" cy="12" r="9"/>
+
+                            <path d="M12 11v5.5M12 7.8v.01" stroke-width="2"/>
+
+                        </svg>
+
+                        <span>Squads can be drafted or submitted by team managers from the Series Dashboard.</span>
+
+                    </div>
+
+                    <div class="series-ft-btns">
+
+                        <button type="button" class="btn-dialog-cancel" data-close="seriesFormModal">Cancel</button>
+
+                        <button type="submit" class="btn-dialog-save" id="sf-submit-btn">
+
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                                <path d="M5 4h11l3 3v13H5V4Z"/>
+
+                                <path d="M8 4v5h7V4M8 20v-6h8v6"/>
+
+                            </svg>
+
+                            <span id="sf-submit-txt">Save Series</span>
+
+                        </button>
+
+                    </div>
+
+                </footer>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
 
     <!-- Squad Selector Modal (Select squad members from roster) -->
+
     <div id="squadSelectModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="squadSelectTitle">
+
         <div class="modal squad-select-dialog">
-            <button type="button" class="modal-close" data-close="squadSelectModal" aria-label="Close dialog">&times;</button>
-            <div class="squad-select-header">
-                <div class="squad-header-crest-wrap">
-                    <img id="ss-team-crest" src="images/teams/pakistan-cricket-logo.png" alt="Team Crest" class="squad-header-crest" onerror="this.src='dummy.png'">
+
+            <div id="ss-form-view" class="squad-select-split">
+
+                <!-- Left Pane: Info, Controls, Progress, Filters & Actions -->
+
+                <div class="squad-select-side">
+
+                    <!-- Header -->
+
+                    <header class="squad-select-hd">
+
+                        <span class="squad-select-crest" id="ss-crest-wrap">
+
+                            <img id="ss-team-crest" src="images/teams/pakistan-cricket-logo.png" alt="Team Crest" class="squad-header-crest" onerror="this.src='dummy.png'">
+
+                        </span>
+
+                        <div class="squad-select-hd-info">
+
+                            <span class="squad-select-chip"><i></i><span id="ss-series-badge">SERIES SQUAD SELECTION</span></span>
+
+                            <h2 id="squadSelectTitle">Select Tournament Squad</h2>
+
+                            <p id="ss-team-info">Choose the squad for <strong id="ss-team-strong">Your Team</strong> from their full roster.</p>
+
+                        </div>
+
+                        <button class="squad-select-x" type="button" data-close="squadSelectModal" aria-label="Close dialog">
+
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+
+                        </button>
+
+                    </header>
+
+
+
+                    <!-- Summary Card -->
+
+                    <div class="squad-summary-box">
+
+                        <div class="sum-top-row">
+
+                            <div class="squad-count-pill">
+
+                                <b class="highlight-count tnum" id="ss-selected-count">0</b>
+
+                                <span class="total-text tnum">/ <span id="ss-max-count">25</span> selected</span>
+
+                                <em class="min-note" id="ss-min-note">min 11</em>
+
+                            </div>
+
+                            <div class="squad-quick-actions">
+
+                                <button type="button" class="btn-pill-action" id="ss-btn-top15" title="Select a balanced 15 (1 keeper, 5 batters, 3 all-rounders, 6 bowlers)">Select Top 15</button>
+
+                                <button type="button" class="btn-pill-action" id="ss-btn-all" title="Select up to squad maximum">Select All (Max 25)</button>
+
+                                <button type="button" class="btn-pill-action clear" id="ss-btn-clear" title="Clear selection">Clear</button>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Progress Bar -->
+
+                        <div class="squad-progress-wrap">
+
+                            <div class="squad-meter" id="ss-progress-track" role="progressbar" aria-label="Progress to minimum squad size" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0">
+
+                                <i id="ss-progress-fill"></i>
+
+                            </div>
+
+                            <div class="squad-meter-labels">
+
+                                <span id="ss-progress-status">Pick at least 11 players to submit.</span>
+
+                                <span class="tnum" id="ss-progress-step">0 of 11</span>
+
+                            </div>
+
+                        </div>
+
+
+
+                                            <!-- Role Mix Pills -->
+                        <div class="squad-mix-strip" id="ss-role-mix-strip" aria-label="Role mix"></div>
+                    </div>
+
+
+
+                    <!-- Footer Feedback & Action Buttons -->
+
+                    <footer class="squad-select-footer">
+
+                        <div class="footer-feedback msg" id="ss-footer-summary" aria-live="polite">0 players selected for this tournament squad.</div>
+
+                        <div class="footer-buttons">
+
+                            <button type="button" class="btn-action ghost" data-close="squadSelectModal" id="ss-btn-cancel">Cancel</button>
+
+                            <button type="button" class="btn-action draft" id="ss-btn-draft">
+
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5V4Z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>
+
+                                <span>Save Draft</span>
+
+                            </button>
+
+                            <button type="button" class="btn-action primary go" id="ss-btn-save" disabled aria-disabled="true">
+
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>
+
+                                <span>Finalize &amp; Submit Squad</span>
+
+                            </button>
+
+                        </div>
+
+                    </footer>
+
                 </div>
-                <div class="squad-header-text">
-                    <span class="tag" id="ss-series-badge">SERIES SQUAD SELECTION</span>
-                    <h3 id="squadSelectTitle">Select Tournament Squad</h3>
-                    <p class="modal-sub" id="ss-team-info">Pick participating squad players from this team's roster.</p>
-                </div>
+
+
+
+                <!-- Right Pane: Scrollable Roster Player List -->
+
+                <section class="squad-select-pane" aria-label="Roster">
+
+                    <div class="squad-pane-h">
+
+                        <span>FULL ROSTER</span>
+
+                        <span><b class="tnum" id="ss-selected-count-2">0</b> SELECTED</span>
+
+                    </div>
+
+                    <div class="squad-roster-list" id="ss-roster-list" role="list">
+
+                        <div class="state"><div class="spinner" aria-hidden="true"></div><p>Loading team roster...</p></div>
+
+                    </div>
+
+                </section>
+
             </div>
 
-            <!-- Squad Selection Stats & Filter Toolbar -->
-            <div class="squad-controls-bar">
-                <div class="squad-count-pill" id="ss-count-pill">
-                    <span class="highlight-count" id="ss-selected-count">0</span>
-                    <span class="total-text" id="ss-total-roster-count">/ 25 Selected</span>
-                </div>
-                <div class="squad-quick-actions">
-                    <button type="button" class="btn-pill-action" id="ss-btn-top15">Select Top 15</button>
-                    <button type="button" class="btn-pill-action" id="ss-btn-all">Select All</button>
-                    <button type="button" class="btn-pill-action" id="ss-btn-clear">Clear</button>
-                </div>
+
+
+            <!-- Confirmation / Done View -->
+
+            <div class="squad-done-view" id="ss-done-view" hidden>
+
+                <span class="done-ok">
+
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>
+
+                </span>
+
+                <h2 id="ss-done-title">Squad Submitted Successfully</h2>
+
+                <p id="ss-done-desc">Your tournament squad is locked and recorded in the database.</p>
+
+                <button class="btn-action primary go" type="button" id="ss-btn-reopen">View &amp; Edit Squad</button>
+
             </div>
 
-            <div class="squad-filter-strip">
-                <div class="squad-search-wrap">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                    <input type="search" id="ss-player-search" placeholder="Filter roster by player name..." autocomplete="off">
-                </div>
-                <div class="squad-role-tabs" id="ss-role-tabs">
-                    <button type="button" class="role-tab active" data-role="all">All</button>
-                    <button type="button" class="role-tab" data-role="batsman">Batsman</button>
-                    <button type="button" class="role-tab" data-role="bowler">Bowler</button>
-                    <button type="button" class="role-tab" data-role="all-rounder">All-Rounder</button>
-                    <button type="button" class="role-tab" data-role="wicket-keeper">Wicket-Keeper</button>
-                </div>
-            </div>
-
-            <!-- Scrollable Roster Player List with Checkboxes -->
-            <div class="squad-roster-list" id="ss-roster-list" role="list">
-                <div class="state"><div class="spinner" aria-hidden="true"></div><p>Loading team roster...</p></div>
-            </div>
-
-            <div class="modal-actions squad-modal-footer">
-                <div class="footer-summary" id="ss-footer-summary">0 players selected</div>
-                <div class="footer-buttons">
-                    <button type="button" class="btn-cancel" data-close="squadSelectModal">Cancel</button>
-                    <button type="button" class="btn-cancel" id="ss-btn-draft" style="border: 1px solid #36423B; color: #98A49C;">Save Draft</button>
-                    <button type="button" class="btn-save-series" id="ss-btn-save">
-                        <span>Finalize & Submit Squad</span>
-                    </button>
-                </div>
-            </div>
         </div>
+
     </div>
 
-    <!-- View Squads Modal (Inspect confirmed squad players) -->
-    <div id="squadViewModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="squadViewTitle">
+
+
+    <!-- View Squads Modal (Inspect confirmed squad players - New 2-Pane Split Dialog) -->
+
+    <div id="squadViewModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="sv-title">
+
         <div class="modal squad-view-dialog">
-            <button type="button" class="modal-close" data-close="squadViewModal" aria-label="Close dialog">&times;</button>
-            <div class="squad-view-header">
-                <div>
-                    <span class="tag" id="sv-series-status-tag">RUNNING</span>
-                    <h3 id="squadViewTitle">Tournament Squads</h3>
-                    <p class="modal-sub" id="sv-series-meta">Participating squads confirmed for this tournament.</p>
-                </div>
-                <div class="squad-view-header-actions">
-                    <button type="button" class="btn-export-squad" id="sv-btn-export-csv">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                        <span>Export CSV</span>
-                    </button>
-                </div>
-            </div>
 
-            <!-- Team Tabs inside Squad Viewer -->
-            <div class="squad-view-team-tabs" id="sv-team-tabs" role="tablist">
-                <!-- Injected dynamically -->
-            </div>
+            <button class="x" type="button" data-close="squadViewModal" id="sv-close" aria-label="Close dialog">
 
-            <!-- Selected Squad Grid -->
-            <div class="squad-view-cards-grid" id="sv-cards-grid">
-                <!-- Injected dynamically -->
-            </div>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+
+            </button>
+
+            <aside class="side">
+
+                <h1 id="sv-title"><span id="sv-series-name">Tournament</span><span class="squad-sub">Squads</span></h1>
+
+                <div class="meta" id="sv-series-meta">
+
+                    <span class="tag" id="sv-type-tag">Tournament</span>
+
+                </div>
+
+                <div class="sv-mix-container">
+                    <!-- Total Squad Strength Summary Card -->
+                    <div class="sv-squad-summary-card">
+                        <div class="sv-sum-top">
+                            <div class="sv-sum-info">
+                                <span class="sv-sum-label">SQUAD STRENGTH</span>
+                                <div class="sv-sum-num-row">
+                                    <b class="tnum sv-sum-count" id="sv-stat-total">0</b>
+                                    <span class="sv-sum-unit">Players selected</span>
+                                </div>
+                            </div>
+                            <span class="sv-squad-status-badge" id="sv-stat-badge">Squad Ready</span>
+                        </div>
+                        <!-- Segmented distribution meter -->
+                        <div class="sv-seg-meter" id="sv-seg-meter" title="Squad Role Composition">
+                            <span id="sv-seg-wk" style="width: 0%; background: var(--lime, #b4ff2c);" title="Keepers"></span>
+                            <span id="sv-seg-bat" style="width: 0%; background: var(--sky, #6fd3ff);" title="Batters"></span>
+                            <span id="sv-seg-ar" style="width: 0%; background: var(--amber, #ffb84d);" title="All-rounders"></span>
+                            <span id="sv-seg-bowl" style="width: 0%; background: var(--rose, #ff8fa3);" title="Bowlers"></span>
+                        </div>
+                    </div>
+
+                    <!-- Role Composition Breakdown -->
+                    <div class="sv-breakdown-section">
+                        <div class="lbl">Role Composition</div>
+                        <div class="sv-role-list" id="sv-roles"></div>
+                    </div>
+                </div>
+
+            </aside>
+
+            <section class="main">
+
+                <div class="mh">
+
+                    <div class="teams" id="sv-team-tabs" role="tablist" aria-label="Teams"></div>
+
+                </div>
+
+                <div class="scroll" id="sv-scroll"></div>
+
+            </section>
+
         </div>
+
     </div>
+
+
 
     <!-- Delete Confirmation Modal (Admin) -->
-    <div id="deleteSeriesModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="deleteSeriesTitle">
-        <div class="modal confirm-dialog">
+
+    <div id="deleteSeriesModal" class="modal-overlay" role="alertdialog" aria-modal="true" aria-labelledby="deleteSeriesTitle">
+
+        <div class="modal-box">
+
             <button type="button" class="modal-close" data-close="deleteSeriesModal" aria-label="Close dialog">&times;</button>
-            <h3 id="deleteSeriesTitle">Delete Series</h3>
-            <p>Are you sure you want to delete <strong id="del-series-name">this series</strong>? All participating squad assignments for this series will also be removed. This action cannot be undone.</p>
+
+            <h3 id="deleteSeriesTitle">Delete series?</h3>
+
+            <p style="color:var(--muted);font-size:15px" id="del-series-text"></p>
+
             <div class="modal-actions">
-                <button type="button" class="btn-cancel" data-close="deleteSeriesModal">Cancel</button>
-                <button type="button" class="btn-delete" id="confirm-delete-series-btn">Delete</button>
+
+                <button type="button" class="btn btn-o btn-sm" data-close="deleteSeriesModal">Cancel</button>
+
+                <button type="button" class="btn btn-d btn-sm" id="confirm-delete-series-btn">Delete</button>
+
             </div>
+
         </div>
+
     </div>
 
+
+
     <script src="shell.js"></script>
+
     <script src="navbar.js"></script>
+
     <script src="series.js"></script>
+
 </body>
+
 </html>
+

@@ -1,6 +1,6 @@
 // teams.js: Teams Directory
 // Displays authentic cricket team crests and distinct country flags.
-// Supports search, sort, local image picking for logos, and dedicated roster navigation.
+// Supports search, local image picking for logos, and dedicated roster navigation.
 
 const { getUser, esc, toast } = window.CricketShell;
 
@@ -8,7 +8,6 @@ let allTeams = [];
 let allPlayers = [];
 let pendingDelete = null;
 let searchQuery = '';
-let currentSort = 'team-asc';
 
 const COUNTRY_CODE = {
     'pakistan': 'pk',
@@ -209,7 +208,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setupLocalFilePicker('edit-t-logo-file', 'edit-t-logo', 'edit-t-logo-status', 'edit-t-logo-preview');
     setupLocalFilePicker('edit-t-country-logo-file', 'edit-t-country-logo', 'edit-t-country-logo-status', 'edit-t-country-logo-preview');
 
-    // Search and Sort inputs
+    // Search input
     const searchInput = document.getElementById('teams-search');
     if (searchInput) {
         searchInput.addEventListener('input', (e) => {
@@ -218,13 +217,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    const sortSelect = document.getElementById('teams-sort');
-    if (sortSelect) {
-        sortSelect.addEventListener('change', (e) => {
-            currentSort = e.target.value;
-            renderTeams();
-        });
-    }
+
 
     // Add button
     document.getElementById('add-team-btn')?.addEventListener('click', () => {
@@ -309,14 +302,8 @@ function renderTeams() {
         return haystack.includes(searchQuery);
     });
 
-    // Sort teams
-    filtered.sort((a, b) => {
-        if (currentSort === 'team-asc') return (a.teamName || '').localeCompare(b.teamName || '');
-        if (currentSort === 'team-desc') return (b.teamName || '').localeCompare(a.teamName || '');
-        if (currentSort === 'country-asc') return (a.country || '').localeCompare(b.country || '');
-        if (currentSort === 'coach-asc') return (a.headCoach || '').localeCompare(b.headCoach || '');
-        return 0;
-    });
+    // Sort teams alphabetically
+    filtered.sort((a, b) => (a.teamName || '').localeCompare(b.teamName || ''));
 
     if (!filtered.length) {
         grid.innerHTML = '<div class="teams-empty-state"><b>No teams match your search</b><p>Try searching for a different team, country or coach.</p></div>';

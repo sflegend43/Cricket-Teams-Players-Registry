@@ -1,0 +1,30 @@
+Return code: 0
+STDOUT:
+============================= test session starts =============================
+platform win32 -- Python 3.14.2, pytest-9.1.1, pluggy-1.7.0 -- C:\Users\E-TIME\AppData\Local\Programs\Python\Python314\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\E-TIME\Cricket Team & Player Registry\dossier_work\project_copy
+collecting ... collected 17 items
+
+tests/test_rbac_constraints.py::test_policy_coverage PASSED              [  5%]
+tests/test_rbac_constraints.py::test_unauthenticated_requests_fail_d1 PASSED [ 11%]
+tests/test_rbac_constraints.py::test_fan_registration_privilege_escalation PASSED [ 17%]
+tests/test_rbac_constraints.py::test_fan_forbidden_mutations PASSED      [ 23%]
+tests/test_rbac_constraints.py::test_profile_update_cannot_escalate_role PASSED [ 29%]
+tests/test_rbac_constraints.py::test_manager_cannot_modify_other_team_players PASSED [ 35%]
+tests/test_rbac_constraints.py::test_manager_cannot_reassign_own_player_team PASSED [ 41%]
+tests/test_rbac_constraints.py::test_manager_cannot_modify_teams PASSED  [ 47%]
+tests/test_rbac_constraints.py::test_one_active_manager_and_one_open_invite_per_team PASSED [ 52%]
+tests/test_rbac_constraints.py::test_stale_expired_invitation_auto_revoked PASSED [ 58%]
+tests/test_rbac_constraints.py::test_manager_revocation_kills_session PASSED [ 64%]
+tests/test_rbac_constraints.py::test_delete_manager_with_submitted_squads_succeeds PASSED [ 70%]
+tests/test_rbac_constraints.py::test_squad_validation_and_lock_guards PASSED [ 76%]
+tests/test_rbac_constraints.py::test_squad_section8_ui_flags_and_access PASSED [ 82%]
+tests/test_rbac_constraints.py::test_series_status_transitions_and_terminal SKIPPED [ 88%]
+tests/test_rbac_constraints.py::test_change_log_propagation_and_draft_scoping PASSED [ 94%]
+tests/test_rbac_constraints.py::test_no_sensitive_leakage PASSED         [100%]
+
+======================= 16 passed, 1 skipped in 33.34s ========================
+
+STDERR:
+

@@ -183,7 +183,7 @@
                 if (status === 200 && data.success) {
                     localStorage.setItem('cricketToken', data.token);
                     localStorage.setItem('cricketUser', JSON.stringify(data.user));
-                    window.location.href = 'inbox.html';
+                    window.location.href = 'index.html';
                 } else {
                     btn.disabled = false;
                     btn.textContent = 'Activate Manager Account';

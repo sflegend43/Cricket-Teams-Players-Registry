@@ -1,0 +1,349 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Select Tournament Squad</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Layout: one centred dialog split in two panes. Left pane: header, summary, search and role filters, actions. Right pane: the roster list, which scrolls on its own so nothing is cut off at 90 to 100 percent zoom. Original note: one centred dialog. Header (team flag, series chip, title, close), a sticky summary bar (count, minimum progress, role mix, quick picks), a search + role filter row, a scrollable roster of selectable player rows, then a footer with Cancel, Save Draft and Finalize & Submit. Dark only, lime accent. */
+  :root{
+    --bg:#050806;
+    --panel:#0a100c;
+    --panel-2:#0f1712;
+    --field:#0d1510;
+    --line:#1e2b22;
+    --line-2:#2a3b30;
+    --fg:#f3f7f1;
+    --muted:#98a89d;
+    --lime:#b4ff2c;
+    --lime-soft:rgba(180,255,44,.12);
+    --lime-line:rgba(180,255,44,.42);
+    --amber:#ffb84d;
+    --sky:#6fd3ff;
+    --rose:#ff8fa3;
+    --danger:#ff7b7b;
+    --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;min-height:100vh;color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;
+    background:radial-gradient(900px 480px at 50% -10%,rgba(180,255,44,.08),transparent 70%),linear-gradient(180deg,#070b08,#040604);
+    display:grid;place-items:center;
+    padding-left:max(16px,env(safe-area-inset-left,0px));
+    padding-right:max(16px,env(safe-area-inset-right,0px));
+    padding-block:24px;
+  }
+  svg{display:block}
+  button,input{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:10px}
+  [hidden]{display:none!important}
+  .tnum{font-variant-numeric:tabular-nums}
+
+  .dialog{width:100%;max-width:1180px;border-radius:26px;background:linear-gradient(180deg,rgba(11,17,13,.98),rgba(7,11,8,.99));border:1px solid var(--line-2);box-shadow:0 0 0 1px rgba(180,255,44,.05),0 0 70px rgba(180,255,44,.08),0 50px 90px -40px #000;padding:22px;min-width:0}
+
+  .split{display:grid;grid-template-columns:minmax(330px,400px) minmax(0,1fr);gap:22px;height:min(720px,calc(100vh - 48px));min-height:0}
+  .side{display:grid;gap:14px;align-content:start;overflow-y:auto;min-height:0;padding-right:6px;margin-right:-6px;scrollbar-width:thin;scrollbar-color:#2c4033 transparent}
+  .pane{display:flex;flex-direction:column;min-height:0;min-width:0;border-left:1px solid var(--line);padding-left:22px}
+  .pane-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:12px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .pane-h b{color:var(--lime)}
+  .pane .list{flex:1;max-height:none;min-height:0}
+  .side .hd{flex-wrap:wrap;gap:14px}
+  .side .hd>div{flex:1;min-width:0;padding-right:30px}
+  .side .x{position:absolute;top:16px;right:16px;z-index:2}
+  .dialog{position:relative}
+  .side .crest{width:56px;height:56px}
+  .side .hd h1{font-size:24px}
+  .side .hd p{font-size:14px}
+  .side .sum{padding:14px 16px;gap:12px}
+  .side .big b{font-size:34px}
+  .side .quick{margin-left:0;width:100%}
+  .side .qb{flex:1;padding:0 8px;height:36px}
+  .side .search{min-width:0;flex:1 1 100%;height:44px}
+  .side .search input{height:42px}
+  .side .filters{gap:10px}
+  .side .rb{height:36px;font-size:13.5px;padding:0 5px 0 13px}
+  .side .ft{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:2px}
+  .side .msg{grid-column:1/-1;min-width:0;font-size:14px}
+  .side .btn{height:46px;padding:0 14px;font-size:14.5px}
+  .side .btn.go{grid-column:1/-1}
+  /* header */
+  .hd{display:flex;align-items:flex-start;gap:18px}
+  .crest{width:72px;height:72px;border-radius:50%;overflow:hidden;border:2px solid var(--lime);box-shadow:0 0 26px rgba(180,255,44,.22);flex:none}
+  .crest svg{width:100%;height:100%}
+  .chip{display:inline-flex;align-items:center;gap:9px;padding:5px 13px;border-radius:999px;border:1px solid var(--lime-line);background:var(--lime-soft);color:var(--lime);font-size:12.5px;font-weight:700;letter-spacing:.04em}
+  .chip i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime)}
+  .hd h1{margin:8px 0 4px;font-size:clamp(25px,3.2vw,32px);line-height:1.1;letter-spacing:-.03em;font-weight:800}
+  .hd p{margin:0;color:var(--muted);font-size:15.5px}
+  .hd p b{color:var(--fg);font-weight:600}
+  .x{margin-left:auto;width:42px;height:42px;border-radius:12px;border:1px solid transparent;background:transparent;display:grid;place-items:center;cursor:pointer;transition:.2s;flex:none}
+  .x:hover{border-color:var(--line-2);background:var(--panel-2);color:var(--lime)}
+  .x svg{width:22px;height:22px}
+
+  /* summary */
+  .sum{display:grid;gap:14px;padding:18px 20px;border-radius:18px;border:1px solid var(--line);background:rgba(8,13,10,.8)}
+  .sum-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .big{display:flex;align-items:baseline;gap:8px}
+  .big b{font-size:40px;line-height:1;font-weight:800;letter-spacing:-.03em;color:var(--lime)}
+  .big span{font-size:16px;color:var(--muted)}
+  .big em{font-style:normal;font-size:14px;color:var(--muted);margin-left:6px}
+  .quick{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .qb{height:38px;padding:0 16px;border-radius:11px;border:1px solid var(--line-2);background:transparent;font-size:13.5px;font-weight:600;cursor:pointer;transition:.2s;white-space:nowrap}
+  .qb:hover{border-color:var(--lime-line);color:var(--lime)}
+  .qb.clr:hover{border-color:rgba(255,123,123,.6);color:var(--danger)}
+  .meter{height:8px;border-radius:5px;background:#18221b;position:relative;overflow:hidden}
+  .meter i{position:absolute;inset:0 auto 0 0;width:0;border-radius:5px;background:var(--amber);transition:width .25s,background .25s}
+  .meter.ok i{background:var(--lime);box-shadow:0 0 12px rgba(180,255,44,.5)}
+  .meter-l{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  .mix{display:flex;gap:8px;flex-wrap:wrap}
+  .mix span{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:var(--panel-2);border:1px solid var(--line);font-size:13px;color:#d6dfd9}
+  .mix b{font-weight:700}
+  .mix span.warn{border-color:rgba(255,184,77,.5);color:var(--amber)}
+
+  /* filters */
+  .filters{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .search{flex:1;min-width:220px;display:flex;align-items:center;gap:12px;height:48px;padding:0 16px;border-radius:13px;border:1px solid var(--line-2);background:var(--field);transition:.2s}
+  .search:focus-within{border-color:var(--lime);box-shadow:0 0 0 4px var(--lime-soft)}
+  .search svg{width:20px;height:20px;color:#c3cec7;flex:none}
+  .search input{flex:1;min-width:0;height:46px;background:transparent;border:0;outline:0;font-size:15px}
+  .search input::placeholder{color:#6f7f75}
+  .roles{display:flex;gap:8px;flex-wrap:wrap}
+  .rb{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 6px 0 16px;border-radius:999px;border:1px solid var(--line-2);background:transparent;font-size:14px;font-weight:500;cursor:pointer;transition:.2s;white-space:nowrap}
+  .rb span{min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:var(--panel-2);color:var(--muted);font-size:12px;font-weight:700;display:grid;place-items:center}
+  .rb:hover{border-color:var(--lime-line)}
+  .rb[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:#0a100c;font-weight:700}
+  .rb[aria-pressed="true"] span{background:#0a100c;color:var(--lime)}
+
+  /* roster */
+  .list{display:grid;gap:10px;align-content:start;overflow-y:auto;max-height:min(480px,52vh);padding-right:6px;margin-right:-6px;scrollbar-width:thin;scrollbar-color:#2c4033 transparent}
+  .p{display:flex;align-items:center;gap:14px;width:100%;padding:14px 18px 14px 16px;border-radius:15px;border:1px solid var(--line);background:rgba(11,17,13,.9);cursor:pointer;text-align:left;transition:border-color .2s,background .2s}
+  .p:hover{border-color:#3a4c40}
+  .p[aria-checked="true"]{border-color:var(--lime-line);background:rgba(180,255,44,.06)}
+  .cb{width:24px;height:24px;border-radius:7px;border:1.5px solid #3d5044;display:grid;place-items:center;flex:none;transition:.2s}
+  .cb svg{width:14px;height:14px;color:#0a100c;opacity:0;transform:scale(.6);transition:.2s}
+  .p[aria-checked="true"] .cb{background:var(--lime);border-color:var(--lime)}
+  .p[aria-checked="true"] .cb svg{opacity:1;transform:none}
+  .av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:700;color:var(--lime);background:linear-gradient(180deg,#14221a,#0e1812);border:1.5px solid var(--line-2);flex:none}
+  .p[aria-checked="true"] .av{border-color:var(--lime-line)}
+  .info{min-width:0;flex:1}
+  .l1{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .l1 b{font-size:16.5px;font-weight:600;letter-spacing:-.01em}
+  .rl{padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid}
+  .rl[data-r="Batsman"]{color:var(--sky);border-color:rgba(111,211,255,.4);background:rgba(111,211,255,.08)}
+  .rl[data-r="Bowler"]{color:var(--rose);border-color:rgba(255,143,163,.4);background:rgba(255,143,163,.08)}
+  .rl[data-r="AllRounder"]{color:var(--amber);border-color:rgba(255,184,77,.4);background:rgba(255,184,77,.08)}
+  .rl[data-r="WicketKeeper"]{color:var(--lime);border-color:var(--lime-line);background:var(--lime-soft)}
+  .pos{font-size:12.5px;color:var(--muted)}
+  .l2{margin-top:4px;font-size:13.5px;color:var(--muted);overflow-wrap:anywhere}
+  .l2 i{font-style:normal;margin:0 7px;opacity:.5}
+  .st{display:flex;gap:18px;flex:none}
+  .st div{text-align:right}
+  .st small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .st b{font-size:16px;font-weight:700}
+  .none{padding:44px 12px;text-align:center;color:var(--muted);border:1px dashed var(--line-2);border-radius:15px}
+
+  /* footer */
+  .ft{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:4px}
+  .msg{flex:1;min-width:220px;font-size:14.5px;color:var(--muted)}
+  .msg.bad{color:var(--amber)}
+  .msg.good{color:var(--lime)}
+  .btn{height:52px;padding:0 26px;border-radius:14px;font-size:15.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:.2s;white-space:nowrap}
+  .btn svg{width:20px;height:20px}
+  .btn.ghost{border:1px solid var(--line-2);background:transparent}
+  .btn.ghost:hover{border-color:var(--lime-line);color:var(--lime)}
+  .btn.draft{border:1px solid var(--lime-line);background:rgba(180,255,44,.06);color:var(--lime)}
+  .btn.draft:hover{background:var(--lime-soft)}
+  .btn.go{border:0;background:var(--lime);color:#0a100c;box-shadow:0 0 26px rgba(180,255,44,.22)}
+  .btn.go:hover{transform:translateY(-1px);box-shadow:0 0 38px rgba(180,255,44,.45)}
+  .btn.go[aria-disabled="true"]{background:#223027;color:#7d8e83;box-shadow:none;cursor:not-allowed;transform:none}
+
+  /* states */
+  .done{display:grid;gap:18px;justify-items:start;padding:8px 4px}
+  .done .ok{width:64px;height:64px;border-radius:50%;background:var(--lime);color:#0a100c;display:grid;place-items:center;box-shadow:0 0 36px rgba(180,255,44,.4)}
+  .done .ok svg{width:32px;height:32px}
+  .done h2{margin:0;font-size:28px;font-weight:800;letter-spacing:-.03em}
+  .done p{margin:0;color:var(--muted);max-width:60ch}
+  .closed{text-align:center;display:grid;gap:14px;justify-items:center}
+  .closed p{margin:0;color:var(--muted)}
+  .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);padding:12px 22px;border-radius:999px;background:#101a13;border:1px solid var(--lime-line);font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100vw - 32px);text-align:center;z-index:8}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:900px) and (min-width:761px){.split{grid-template-columns:minmax(300px,340px) minmax(0,1fr);gap:16px}.pane{padding-left:16px}}
+  @media (max-width:760px){
+    body{align-items:start}
+    .dialog{padding:18px 14px;border-radius:20px}
+    .crest{width:54px;height:54px}
+    .hd{gap:12px}
+    .quick{margin-left:0;width:100%}
+    .qb{flex:1}
+    .st{display:none}
+    .roles{width:100%}
+    .btn{flex:1 1 100%}
+    .split{grid-template-columns:1fr;height:auto}
+    .side{overflow:visible;margin-right:0;padding-right:0}
+    .pane{border-left:0;padding-left:0}
+    .pane .list{max-height:56vh;flex:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<main>
+  <section class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="ttl">
+    <div id="formView" class="split">
+      <div class="side">
+      <header class="hd">
+        <span class="crest"><svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="60" height="13.4" fill="#ff9933"/><rect y="13.3" width="60" height="13.4" fill="#fff"/><rect y="26.6" width="60" height="13.4" fill="#138808"/><circle cx="30" cy="20" r="5.2" fill="none" stroke="#1a2a8c" stroke-width="1.2"/><circle cx="30" cy="20" r="1.1" fill="#1a2a8c"/><path d="M30 14.8v10.4M24.8 20h10.4M26.3 16.3l7.4 7.4M33.7 16.3l-7.4 7.4" stroke="#1a2a8c" stroke-width=".6"/></svg></span>
+        <div>
+          <span class="chip"><i></i>Asia Champions Trophy 2026</span>
+          <h1 id="ttl">Select Tournament Squad</h1>
+          <p>Choose the squad for <b>Indian Cricket Team</b> from their full roster.</p>
+        </div>
+        <button class="x" type="button" id="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </header>
+
+      <div class="sum">
+        <div class="sum-top">
+          <div class="big"><b class="tnum" id="n">0</b><span class="tnum">/ <span id="max">25</span> selected</span><em id="minNote"></em></div>
+        </div>
+        <div>
+          <div class="meter" id="meter" role="progressbar" aria-label="Progress to minimum squad size" aria-valuemin="0" aria-valuemax="11"><i></i></div>
+          <div class="meter-l"><span id="meterL">Pick at least 11 players to submit.</span><span id="meterR"></span></div>
+        </div>
+        <div class="mix" id="mix" aria-label="Role mix"></div>
+      </div>
+
+      <footer class="ft">
+        <div class="msg" id="msg" aria-live="polite"></div>
+        <button class="btn ghost" type="button" id="cancel">Cancel</button>
+        <button class="btn draft" type="button" id="draft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5V4Z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>Save Draft</button>
+        <button class="btn go" type="button" id="go" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Finalize &amp; Submit Squad</button>
+      </footer>
+      </div>
+      <section class="pane" aria-label="Roster"><div class="pane-h"><span>Full roster</span><span><b class="tnum" id="n2">0</b> selected</span></div><div class="list" id="list" role="group" aria-label="Roster"></div></section>
+    </div>
+
+    <div class="done" id="doneView" hidden>
+      <span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>
+      <h2 id="doneT"></h2>
+      <p id="doneP"></p>
+      <button class="btn go" type="button" id="edit">Reopen squad (admin only)</button>
+    </div>
+  </section>
+
+  <div class="closed" id="closed" hidden>
+    <p>Squad selection closed.</p>
+    <button class="btn go" type="button" id="reopen">Select Squad</button>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var MIN=11,MAX=25;
+  var R=[
+    ["Virat Kohli","Batsman","Top Order","Right-Hand","Right-arm Medium"],
+    ["Rohit Sharma","Batsman","Top Order","Right-Hand","Right-arm Off Break"],
+    ["Shubman Gill","Batsman","Top Order","Right-Hand","—"],
+    ["Yashasvi Jaiswal","Batsman","Top Order","Left-Hand","Right-arm Leg Break"],
+    ["Ruturaj Gaikwad","Batsman","Top Order","Right-Hand","—"],
+    ["Suryakumar Yadav","Batsman","Middle Order","Right-Hand","—"],
+    ["Shreyas Iyer","Batsman","Middle Order","Right-Hand","—"],
+    ["Tilak Varma","Batsman","Middle Order","Left-Hand","Right-arm Off Break"],
+    ["Ishan Kishan","WicketKeeper","Top Order","Left-Hand","—"],
+    ["Sanju Samson","WicketKeeper","Top Order","Right-Hand","—"],
+    ["KL Rahul","WicketKeeper","Middle Order","Right-Hand","—"],
+    ["Rishabh Pant","WicketKeeper","Middle Order","Left-Hand","—"],
+    ["Hardik Pandya","AllRounder","Middle Order","Right-Hand","Right-arm Fast-Medium"],
+    ["Ravindra Jadeja","AllRounder","Lower Order","Left-Hand","Slow Left-arm Orthodox"],
+    ["Axar Patel","AllRounder","Lower Order","Left-Hand","Slow Left-arm Orthodox"],
+    ["Washington Sundar","AllRounder","Lower Order","Left-Hand","Right-arm Off Break"],
+    ["Shardul Thakur","AllRounder","Lower Order","Right-Hand","Right-arm Medium-Fast"],
+    ["Jasprit Bumrah","Bowler","Tail","Right-Hand","Right-arm Fast"],
+    ["Mohammed Shami","Bowler","Tail","Right-Hand","Right-arm Fast-Medium"],
+    ["Mohammed Siraj","Bowler","Tail","Right-Hand","Right-arm Fast-Medium"],
+    ["Arshdeep Singh","Bowler","Tail","Left-Hand","Left-arm Medium-Fast"],
+    ["Deepak Chahar","Bowler","Tail","Right-Hand","Right-arm Medium-Fast"],
+    ["Kuldeep Yadav","Bowler","Tail","Left-Hand","Left-arm Wrist Spin"],
+    ["Yuzvendra Chahal","Bowler","Tail","Right-Hand","Right-arm Leg Break"],
+    ["Varun Chakravarthy","Bowler","Tail","Right-Hand","Right-arm Leg Break"]
+  ].map(function(r,i){return {id:i,name:r[0],role:r[1],pos:r[2],bat:r[3],bowl:r[4],runs:0,wkts:0}});
+  var ROLE_L={Batsman:"Batsman",Bowler:"Bowler",AllRounder:"All-Rounder",WicketKeeper:"Wicket-Keeper"};
+  var SHORT={Batsman:"Batters",Bowler:"Bowlers",AllRounder:"All-rounders",WicketKeeper:"Keepers"};
+  var $=function(i){return document.getElementById(i)};
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})};
+  var sel={},role="All",timer,lastSaved=null;
+  var tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
+  var count=function(){return R.filter(function(p){return sel[p.id]}).length};
+  var byRole=function(r){return R.filter(function(p){return sel[p.id]&&p.role===r}).length};
+  var initials=function(n){return n.split(' ').map(function(w){return w[0]}).slice(0,2).join('')};
+
+  function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){t.classList.remove('show')},2400)}
+
+  function issues(){
+    var n=count(),out=[];
+    if(n<MIN)out.push('Pick '+(MIN-n)+' more player'+(MIN-n>1?'s':'')+' (minimum '+MIN+').');
+    if(byRole('WicketKeeper')<1)out.push('Include at least one wicket-keeper.');
+    return out;
+  }
+
+  function summary(){
+    var n=count(),is=issues();
+    $('n').textContent=n;$('n2').textContent=n;$('max').textContent=MAX;
+    $('minNote').textContent=n>=MIN?'':'min '+MIN;
+    var pct=Math.min(100,n/MIN*100),m=$('meter');
+    m.firstElementChild.style.width=pct+'%';m.classList.toggle('ok',n>=MIN);
+    m.setAttribute('aria-valuenow',Math.min(n,MIN));
+    $('meterL').textContent=n>=MIN?'Minimum squad size reached.':'Pick at least '+MIN+' players to submit.';
+    $('meterR').textContent=n>=MIN?'':n+' of '+MIN;
+    $('mix').innerHTML=['WicketKeeper','Batsman','AllRounder','Bowler'].map(function(r){
+      var c=byRole(r);return '<span'+(r==='WicketKeeper'&&c<1?' class="warn"':'')+'><b class="tnum">'+c+'</b>'+SHORT[r]+'</span>';
+    }).join('');
+    var ok=is.length===0;
+    $('go').setAttribute('aria-disabled',String(!ok));
+    var msg=$('msg');
+    msg.className='msg'+(ok?' good':(n>0?' bad':''));
+    msg.textContent=ok?n+' players selected. Ready to submit.':(n===0?'0 players selected for this tournament squad.':is[0]);
+  }
+
+  function list(){
+    var rows=R;
+    $('list').innerHTML=rows.length?rows.map(function(p){
+      return '<button type="button" class="p" role="checkbox" aria-checked="'+(!!sel[p.id])+'" data-id="'+p.id+'">'+
+        '<span class="cb">'+tick+'</span>'+
+        '<span class="info"><span class="l1"><b>'+esc(p.name)+'</b></span></span>'+
+        '<span class="rl" data-r="'+p.role+'">'+ROLE_L[p.role]+'</span></button>';
+    }).join(''):'<div class="none">No players match your filter.</div>';
+  }
+
+  function all(){list();summary()}
+
+  $('list').addEventListener('click',function(e){
+    var b=e.target.closest('.p');if(!b)return;
+    var id=+b.dataset.id;
+    if(!sel[id]&&count()>=MAX){toast('Squad is full ('+MAX+' players). Deselect someone first.');return}
+    sel[id]=!sel[id];b.setAttribute('aria-checked',String(!!sel[id]));summary();
+  });
+
+  $('draft').addEventListener('click',function(){
+    if(count()===0){toast('Select at least one player to save a draft.');return}
+    lastSaved=count();toast('Draft saved with '+lastSaved+' players.');
+  });
+  $('go').addEventListener('click',function(){
+    var is=issues();
+    if(is.length){toast(is[0]);return}
+    $('doneT').textContent='Squad submitted';
+    $('doneP').textContent=count()+' players submitted for Indian Cricket Team. The squad is locked and visible to others once an admin finalizes it. Preview only: nothing is stored until this is connected to your backend.';
+    $('formView').hidden=true;$('doneView').hidden=false;
+  });
+  $('edit').addEventListener('click',function(){$('doneView').hidden=true;$('formView').hidden=false});
+  function close(){$('dialog').hidden=true;$('closed').hidden=false;$('reopen').focus()}
+  $('close').addEventListener('click',close);$('cancel').addEventListener('click',close);
+  $('reopen').addEventListener('click',function(){$('closed').hidden=true;$('dialog').hidden=false});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('dialog').hidden)close()});
+
+  all();
+})();
+</script>
+
+</body></html>

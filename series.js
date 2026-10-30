@@ -1,1049 +1,6624 @@
 // series.js: Tournaments & Series Management
+
+
+
 // Enables creating tournaments/series with total teams, selecting squads from team rosters,
+
+
+
 // and tagging statuses: Running (Live), Upcoming, Finished.
 
+
+
+
+
+
+
 (function () {
+
+
+
     'use strict';
+
+
+
+
+
+
 
     const { getUser, esc, toast } = window.CricketShell;
 
+
+
+
+
+
+
     let allSeries = [];
+
+
+
     let allTeams = [];
-    let activeStatusFilter = 'all';
-    let searchQuery = '';
-    let formatFilter = '';
-    let currentSort = 'id-desc';
+
+
+
+
+
+
+
+    // View & filter state
+
+
+
+    let state = {
+
+
+
+        search: '',
+
+
+
+        open: {},
+removed: null,
+
+
+
+        timer: null
+
+
+
+    };
+
+
+
+
+
+
 
     let currentEditingId = null;
+
+
+
     let pendingDelete = null;
 
+
+
+
+
+
+
     // Squad selection state
+
+
+
     let activeSquadModalData = {
+
+
+
         seriesId: null,
+
+
+
         seriesName: '',
+
+
+
         teamName: '',
+
+
+
         roster: [],
+
+
+
         selectedIds: new Set(),
+
+
+
         activeRoleFilter: 'all',
+
+
+
         playerSearch: ''
+
+
+
     };
+
+
+
+
+
+
 
     // Squad view modal state
+
+
+
     let activeSquadViewData = {
+
+
+
         seriesId: null,
+
+
+
         series: null,
-        activeTeamName: ''
+
+
+
+        activeTeamName: '',
+
+
+
+        role: 'All',
+
+
+
+        q: '',
+
+
+
+        sort: 'order',
+
+
+
+        view: 'cards'
+
+
+
     };
+
+
+
+
+
+
+
+    const ICON = {
+
+
+
+        trophy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v6a4 4 0 0 1-8 0V4ZM8 6H4.5c0 3 1.2 4.5 3.5 4.8M16 6h3.5c0 3-1.2 4.5-3.5 4.8M12 14v3.5M8.5 20h7M10 17.5h4"/></svg>',
+
+
+
+        cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>',
+
+
+
+        users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14.2c2.4 0 4 1.7 4 4.2"/></svg>',
+
+
+
+        edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17l-1 3Z"/></svg>',
+
+
+
+        del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12.5h9.4L17.5 7"/></svg>',
+
+
+
+        eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>',
+
+
+
+        pick: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M18 8v6M15 11h6"/></svg>'
+
+
+
+    };
+
+
+
+
+
+
+
+    const SQL = { none: "Not started", draft: "Draft", submitted: "Submitted", finalized: "Finalized" };
+const FLAG_SYMBOLS = {
+
+
+
+        'afghanistan': 'f-afghanistan',
+
+
+
+        'afghanistan cricket team': 'f-afghanistan',
+
+
+
+        'australia': 'f-australia',
+
+
+
+        'australian cricket team': 'f-australia',
+
+
+
+        'bangladesh': 'f-bangladesh',
+
+
+
+        'bangladesh cricket team': 'f-bangladesh',
+
+
+
+        'england': 'f-england',
+
+
+
+        'england cricket team': 'f-england',
+
+
+
+        'india': 'f-india',
+
+
+
+        'indian cricket team': 'f-india',
+
+
+
+        'new zealand': 'f-newzealand',
+
+
+
+        'new zealand cricket team': 'f-newzealand',
+
+
+
+        'pakistan': 'f-pakistan',
+
+
+
+        'pakistan cricket team': 'f-pakistan',
+
+
+
+        'south africa': 'f-southafrica',
+
+
+
+        'south africa cricket team': 'f-southafrica',
+
+
+
+        'sri lanka': 'f-srilanka',
+
+
+
+        'sri lanka cricket team': 'f-srilanka',
+
+
+
+        'west indies': 'f-westindies',
+
+
+
+        'west indies cricket team': 'f-westindies'
+
+
+
+    };
+
+
+
+
+
+
 
     const COUNTRY_CODE = {
+
+
+
         'pakistan': 'pk',
+
+
+
         'india': 'in',
+
+
+
         'australia': 'au',
+
+
+
         'england': 'gb-eng',
+
+
+
         'south africa': 'za',
+
+
+
         'new zealand': 'nz',
+
+
+
         'west indies': 'jm',
+
+
+
         'sri lanka': 'lk',
+
+
+
         'bangladesh': 'bd',
+
+
+
         'afghanistan': 'af'
+
+
+
     };
+
+
+
+
+
+
 
     const TEAM_CREST_MAP = {
+
+
+
         'afghanistan': 'images/teams/afghanistan-cricket-logo.png',
+
+
+
         'afghanistan cricket team': 'images/teams/afghanistan-cricket-logo.png',
+
+
+
         'australia': 'images/teams/australia-cricket-logo.png',
+
+
+
         'australian cricket team': 'images/teams/australia-cricket-logo.png',
+
+
+
         'bangladesh': 'images/teams/bangladesh-cricket-logo.png',
+
+
+
         'bangladesh cricket team': 'images/teams/bangladesh-cricket-logo.png',
+
+
+
         'england': 'images/teams/england-cricket-logo.png',
+
+
+
         'england cricket team': 'images/teams/england-cricket-logo.png',
+
+
+
         'india': 'images/teams/india-cricket-logo.png',
+
+
+
         'indian cricket team': 'images/teams/india-cricket-logo.png',
+
+
+
         'new zealand': 'images/teams/new-zealand-cricket-logo.png',
+
+
+
         'new zealand cricket team': 'images/teams/new-zealand-cricket-logo.png',
+
+
+
         'pakistan': 'images/teams/pakistan-cricket-logo.png',
+
+
+
         'pakistan cricket team': 'images/teams/pakistan-cricket-logo.png',
+
+
+
         'south africa': 'images/teams/south-africa-cricket-logo.png',
+
+
+
         'south africa cricket team': 'images/teams/south-africa-cricket-logo.png',
+
+
+
         'sri lanka': 'images/teams/sri-lanka-cricket-logo.png',
+
+
+
         'sri lanka cricket team': 'images/teams/sri-lanka-cricket-logo.png',
+
+
+
         'west indies': 'images/teams/west-indies-cricket-logo.png',
+
+
+
         'west indies cricket team': 'images/teams/west-indies-cricket-logo.png'
+
+
+
     };
 
+
+
+
+
+
+
     function authHeaders() {
+
+
+
         const u = getUser();
+
+
+
         const token = (u && u.token) || localStorage.getItem('cricketToken') || '';
+
+
+
         return {
+
+
+
             'Content-Type': 'application/json',
+
+
+
             'Authorization': token ? `Bearer ${token}` : ''
+
+
+
         };
+
+
+
     }
+
+
+
+
+
+
+
+    function say(m, undo) {
+
+
+
+        const t = document.getElementById('toast');
+
+
+
+        const msg = document.getElementById('tmsg');
+
+
+
+        const uBtn = document.getElementById('undo');
+
+
+
+        if (!t || !msg) return;
+
+
+
+        msg.textContent = m;
+
+
+
+        if (uBtn) uBtn.hidden = !undo;
+
+
+
+        t.classList.add('show');
+
+
+
+        clearTimeout(state.timer);
+
+
+
+        state.timer = setTimeout(() => {
+
+
+
+            t.classList.remove('show');
+
+
+
+        }, undo ? 5200 : 2600);
+
+
+
+    }
+
+
+
+
+
+
 
     function getTeamCrest(teamName, customLogo) {
+
+
+
         if (customLogo && customLogo.trim()) return customLogo.trim();
+
+
+
         const key = (teamName || '').toLowerCase().trim();
+
+
+
         return TEAM_CREST_MAP[key] || 'dummy.png';
+
+
+
     }
+
+
+
+
+
+
 
     function getCountryFlag(country, customCountryLogo) {
+
+
+
         if (customCountryLogo && customCountryLogo.trim()) return customCountryLogo.trim();
+
+
+
         const key = (country || '').toLowerCase().trim();
+
+
+
         const code = COUNTRY_CODE[key];
+
+
+
         return code ? `https://flagcdn.com/w80/${code}.png` : 'dummy.png';
+
+
+
     }
+
+
+
+
+
+
+
+    function renderTeamMedal(teamName, country, logo, countryLogo) {
+
+
+
+        const key = (teamName || '').toLowerCase().trim();
+
+
+
+        const cKey = (country || '').toLowerCase().trim();
+
+
+
+        const sym = FLAG_SYMBOLS[key] || FLAG_SYMBOLS[cKey];
+
+
+
+        if (sym && !logo) {
+
+
+
+            return `<span class="medal"><svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#${sym}"/></svg></span>`;
+
+
+
+        }
+
+
+
+        const crest = getTeamCrest(teamName, logo);
+
+
+
+        return `<span class="medal"><img src="${esc(crest)}" alt="${esc(teamName)}" onerror="this.src='dummy.png'"></span>`;
+
+
+
+    }
+
+
+
+
+
+
+
+    function getSquadStatusKey(squadStatus, squadCount) {
+
+
+
+        const s = (squadStatus || '').toLowerCase();
+
+
+
+        if (s === 'final' || s === 'finalized') return 'finalized';
+
+
+
+        if (s === 'submitted') return 'submitted';
+
+
+
+        if (s === 'draft' || squadCount > 0) return 'draft';
+
+
+
+        return 'none';
+
+
+
+    }
+
+
+
+
+
+
 
     function getRoleBadgeClass(role) {
+
+
+
         const r = (role || '').toLowerCase();
+
+
+
         if (r.includes('bat')) return 'badge-role-batsman';
+
+
+
         if (r.includes('bowl')) return 'badge-role-bowler';
+
+
+
         if (r.includes('all')) return 'badge-role-allrounder';
+
+
+
         if (r.includes('keep') || r.includes('wk')) return 'badge-role-keeper';
+
+
+
         return 'badge-role-batsman';
+
+
+
     }
+
+
+
+
+
+
 
     function openModal(id) {
+
+
+
         const el = document.getElementById(id);
+
+
+
         if (el) {
+
+
+
             el.classList.add('active');
+
+
+
             el.classList.add('open');
+
+
+
             document.body.style.overflow = 'hidden';
+
+
+
         }
+
+
+
     }
+
+
+
+
+
+
 
     function closeModal(id) {
+
+
+
         const el = document.getElementById(id);
+
+
+
         if (el) {
+
+
+
             el.classList.remove('active');
+
+
+
             el.classList.remove('open');
+
+
+
             if (!document.querySelector('.modal-overlay.active, .modal-overlay.open')) {
+
+
+
                 document.body.style.overflow = '';
+
+
+
             }
+
+
+
         }
+
+
+
     }
+
+
+
+
+
+
 
     // Initialize UI & load data
+
+
+
     async function init() {
+
+
+
         const user = getUser();
+
+
+
         const role = (user && user.role ? user.role.toLowerCase() : 'fan');
+
+
+
         const isAdmin = role === 'admin';
+
+
+
         const isManager = role === 'manager';
 
+
+
+
+
+
+
         // Toggle admin buttons
+
+
+
         document.querySelectorAll('.admin-only').forEach(el => {
+
+
+
             el.hidden = !isAdmin;
+
+
+
         });
+
+
+
+
+
+
+
+        // Set role-tailored subtitle
+
+
+
+        const sub = document.getElementById('sub');
+
+
+
+        if (sub) {
+
+
+
+            sub.textContent = role === 'fan'
+
+
+
+                ? 'Browse tournaments, statuses and finalized squads.'
+
+
+
+                : role === 'manager'
+
+
+
+                ? 'Follow your series and submit squads for your team.'
+
+
+
+                : 'Track tournaments, schedule statuses, and select team squads from player rosters.';
+
+
+
+        }
+
+
+
+
+
+
 
         setupEventListeners();
+
+
+
         await Promise.all([loadTeams(), loadSeries()]);
+
+
+
     }
+
+
+
+
+
+
 
     function setupEventListeners() {
-        // Status filter tabs on KPI bar
-        const kpiChips = document.querySelectorAll('.series-kpi-chip');
-        kpiChips.forEach(chip => {
-            chip.addEventListener('click', () => {
-                kpiChips.forEach(c => c.classList.remove('active'));
-                chip.classList.add('active');
-                activeStatusFilter = chip.dataset.status;
-                renderSeriesGrid();
-            });
-            chip.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    chip.click();
-                }
-            });
-        });
+
+
 
         // Search input
-        const searchInput = document.getElementById('series-search');
+
+
+
+        const searchInput = document.getElementById('q');
+
+
+
         if (searchInput) {
+
+
+
             searchInput.addEventListener('input', (e) => {
-                searchQuery = e.target.value.trim().toLowerCase();
+
+
+
+                state.search = e.target.value.trim().toLowerCase();
+
+
+
                 renderSeriesGrid();
+
+
+
             });
+
+
+
         }
 
-        // Format filter
-        const formatSelect = document.getElementById('series-format-filter');
-        if (formatSelect) {
-            formatSelect.addEventListener('change', (e) => {
-                formatFilter = e.target.value;
-                renderSeriesGrid();
-            });
-        }
 
-        // Sort select
-        const sortSelect = document.getElementById('series-sort');
-        if (sortSelect) {
-            sortSelect.addEventListener('change', (e) => {
-                currentSort = e.target.value;
-                renderSeriesGrid();
-            });
-        }
+
+
+
+
 
         // Create Series Button
+
+
+
         const createBtn = document.getElementById('create-series-btn');
+
+
+
         if (createBtn) {
+
+
+
             createBtn.addEventListener('click', () => {
+
+
+
                 openCreateSeriesModal();
+
+
+
             });
+
+
+
         }
+
+
+
+
+
+
+
+        // Undo button on Toast
+
+
+
+        const undoBtn = document.getElementById('undo');
+
+
+
+        if (undoBtn) {
+
+
+
+            undoBtn.addEventListener('click', handleUndoDelete);
+
+
+
+        }
+
+
+
+
+
+
+
+        // Grid clicks delegation (menu, set status, more, edit, del, pick, view, conf)
+
+
+
+        const grid = document.getElementById('grid');
+
+
+
+        if (grid) {
+
+
+
+            grid.addEventListener('click', async (e) => {
+
+
+
+                const b = e.target.closest('[data-a]');
+
+
+
+                if (!b) return;
+
+
+
+                const a = b.dataset.a;
+
+
+
+                const id = Number(b.dataset.id);
+
+
+
+                const x = allSeries.find(s => s.seriesID === id);
+
+
+
+                if (!x) return;
+
+
+
+
+
+
+
+                
+
+
+
+
+
+
+
+                
+
+
+
+
+
+
+
+                if (a === 'more') {
+
+
+
+                    state.open[x.seriesID] = !state.open[x.seriesID];
+
+
+
+                    renderSeriesGrid();
+
+
+
+                    return;
+
+
+
+                }
+
+
+
+
+
+
+
+                if (a === 'edit' || a === 'conf') {
+
+
+
+                    openEditSeriesModal(x.seriesID);
+
+
+
+                    return;
+
+
+
+                }
+
+
+
+
+
+
+
+                if (a === 'del') {
+
+
+
+                    openDeleteModal(x.seriesID);
+
+
+
+                    return;
+
+
+
+                }
+
+
+
+
+
+
+
+                if (a === 'view') {
+
+
+
+                    openSquadViewModal(x.seriesID);
+
+
+
+                    return;
+
+
+
+                }
+
+
+
+
+
+
+
+                if (a === 'pick') {
+
+
+
+                    const teamName = b.dataset.t;
+
+
+
+                    openSquadSelectorModal(x.seriesID, teamName);
+
+
+
+                    return;
+
+
+
+                }
+
+
+
+            });
+
+
+
+        }
+
+
+
+
+
+
+
+        // Close dropdown when clicking outside or pressing Escape
+
+
 
         // Series Form Submit
+
+
+
         const seriesForm = document.getElementById('series-form');
+
+
+
         if (seriesForm) {
+
+
+
             seriesForm.addEventListener('submit', handleSeriesFormSubmit);
+
+
+
         }
 
-        // Modal Close triggers
-        document.addEventListener('click', (e) => {
-            const closeBtn = e.target.closest('[data-close]');
-            if (closeBtn) {
-                closeModal(closeBtn.dataset.close);
-                return;
-            }
-            if (e.target.classList.contains('modal-overlay')) {
-                closeModal(e.target.id);
-            }
+
+
+
+
+
+
+        // Series Type change
+
+
+
+        const typeSelect = document.getElementById('sf-type');
+
+
+
+        if (typeSelect) {
+
+
+
+            typeSelect.addEventListener('change', () => {
+
+
+
+                const rule = getActiveRule();
+
+
+
+                if (rule.max !== null && selectedTeamsSet.size > rule.max) {
+
+
+
+                    const arr = Array.from(selectedTeamsSet).slice(0, rule.max);
+
+
+
+                    selectedTeamsSet = new Set(arr);
+
+
+
+                    toast(`Selection adjusted to ${rule.max} teams for ${typeSelect.value}`);
+
+
+
+                }
+
+
+
+                renderFilteredTeams();
+
+
+
+            });
+
+
+
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        // Teams search input inside modal
+
+
+
+        const teamSearch = document.getElementById('sf-team-search');
+
+
+
+        if (teamSearch) {
+
+
+
+            teamSearch.addEventListener('input', (e) => {
+
+
+
+                teamFilterQuery = e.target.value.trim().toLowerCase();
+
+
+
+                renderFilteredTeams();
+
+
+
+            });
+
+
+
+        }
+
+
+
+
+
+
+
+        // Select All Teams
+
+
+
+        const selectAllBtn = document.getElementById('sf-select-all-btn');
+
+
+
+        if (selectAllBtn) {
+
+
+
+            selectAllBtn.addEventListener('click', () => {
+
+
+
+                const rule = getActiveRule();
+
+
+
+                const visibleTeams = getVisibleTeams();
+
+
+
+                let limit = visibleTeams.length;
+
+
+
+                if (rule.max !== null) limit = Math.min(rule.max, limit);
+
+
+
+                selectedTeamsSet.clear();
+
+
+
+                for (let i = 0; i < limit; i++) {
+
+
+
+                    selectedTeamsSet.add(visibleTeams[i].teamName);
+
+
+
+                }
+
+
+
+                renderFilteredTeams();
+
+
+
+            });
+
+
+
+        }
+
+
+
+
+
+
+
+        // Clear All Teams
+
+
+
+        const clearAllBtn = document.getElementById('sf-clear-all-btn');
+
+
+
+        if (clearAllBtn) {
+
+
+
+            clearAllBtn.addEventListener('click', () => {
+
+
+
+                selectedTeamsSet.clear();
+
+
+
+                renderFilteredTeams();
+
+
+
+            });
+
+
+
+        }
+
+
+
+
+
+
+
+        // Modal Close handlers (buttons with data-close)
+
+
+
+        document.querySelectorAll('[data-close]').forEach(btn => {
+
+
+
+            btn.addEventListener('click', () => {
+
+
+
+                const targetModal = btn.dataset.close;
+
+
+
+                closeModal(targetModal);
+
+
+
+            });
+
+
+
         });
 
-        // ESC key closes modals
+
+
+
+
+
+
+        // Close on overlay backdrop click
+
+
+
+        document.querySelectorAll('.modal-overlay').forEach(modal => {
+
+
+
+            modal.addEventListener('click', (e) => {
+
+
+
+                if (e.target === modal) {
+
+
+
+                    closeModal(modal.id);
+
+
+
+                }
+
+
+
+            });
+
+
+
+        });
+
+
+
+
+
+
+
+        // Close modal on Escape key
+
+
+
         document.addEventListener('keydown', (e) => {
+
+
+
             if (e.key === 'Escape') {
-                const openOverlay = document.querySelector('.modal-overlay.active, .modal-overlay.open');
-                if (openOverlay) closeModal(openOverlay.id);
+
+
+
+                const activeModal = document.querySelector('.modal-overlay.active, .modal-overlay.open');
+
+
+
+                if (activeModal) {
+
+
+
+                    closeModal(activeModal.id);
+
+
+
+                }
+
+
+
             }
+
+
+
         });
 
-        // Delete confirmation
+
+
+
+
+
+
+        // Delete Series Confirmation
+
+
+
         const confirmDeleteBtn = document.getElementById('confirm-delete-series-btn');
+
+
+
         if (confirmDeleteBtn) {
+
+
+
             confirmDeleteBtn.addEventListener('click', handleConfirmDelete);
+
+
+
         }
+
+
+
+
+
+
 
         // Squad Selector Quick Actions
+
+
+
         const btnTop15 = document.getElementById('ss-btn-top15');
+
+
+
         if (btnTop15) {
+
+
+
             btnTop15.addEventListener('click', () => {
-                const currentFiltered = getFilteredRoster();
+
+
+
+                const roster = activeSquadModalData.roster;
+
+
+
                 activeSquadModalData.selectedIds.clear();
-                const limit = Math.min(15, currentFiltered.length);
-                for (let i = 0; i < limit; i++) {
-                    activeSquadModalData.selectedIds.add(currentFiltered[i].playerID);
+
+
+
+                // Target balanced composition: 1 keeper, 5 batters, 3 all-rounders, 6 bowlers
+
+
+
+                const quotas = [
+
+
+
+                    { pattern: r => r.includes('keep') || r.includes('wk'), max: 1 },
+
+
+
+                    { pattern: r => r.includes('bat') && !r.includes('bowl') && !r.includes('keep') && !r.includes('wk'), max: 5 },
+
+
+
+                    { pattern: r => r.includes('all'), max: 3 },
+
+
+
+                    { pattern: r => r.includes('bowl') && !r.includes('all'), max: 6 }
+
+
+
+                ];
+
+
+
+                quotas.forEach(q => {
+
+
+
+                    const matched = roster.filter(p => q.pattern((p.playerRole || '').toLowerCase()));
+
+
+
+                    matched.slice(0, q.max).forEach(p => {
+
+
+
+                        if (activeSquadModalData.selectedIds.size < 15) {
+
+
+
+                            activeSquadModalData.selectedIds.add(p.playerID);
+
+
+
+                        }
+
+
+
+                    });
+
+
+
+                });
+
+
+
+                // If any quota under-filled, add from remaining roster up to 15
+
+
+
+                if (activeSquadModalData.selectedIds.size < 15) {
+
+
+
+                    for (const p of roster) {
+
+
+
+                        if (activeSquadModalData.selectedIds.size >= 15) break;
+
+
+
+                        activeSquadModalData.selectedIds.add(p.playerID);
+
+
+
+                    }
+
+
+
                 }
+
+
+
                 updateSquadSelectorView();
+
+
+
+                toast('Balanced 15 players selected.');
+
+
+
             });
+
+
+
         }
+
+
+
+
+
+
 
         const btnSelectAll = document.getElementById('ss-btn-all');
+
+
+
         if (btnSelectAll) {
+
+
+
             btnSelectAll.addEventListener('click', () => {
-                const currentFiltered = getFilteredRoster();
-                currentFiltered.forEach(p => activeSquadModalData.selectedIds.add(p.playerID));
+
+
+
+                const roster = activeSquadModalData.roster;
+
+
+
+                activeSquadModalData.selectedIds.clear();
+
+
+
+                const limit = Math.min(25, roster.length);
+
+
+
+                for (let i = 0; i < limit; i++) {
+
+
+
+                    activeSquadModalData.selectedIds.add(roster[i].playerID);
+
+
+
+                }
+
+
+
                 updateSquadSelectorView();
+
+
+
+                if (roster.length > 25) {
+
+
+
+                    toast('Selected first 25 players (squad maximum limit).');
+
+
+
+                } else {
+
+
+
+                    toast(`Selected all ${limit} players.`);
+
+
+
+                }
+
+
+
             });
+
+
+
         }
+
+
+
+
+
+
 
         const btnClear = document.getElementById('ss-btn-clear');
+
+
+
         if (btnClear) {
+
+
+
             btnClear.addEventListener('click', () => {
+
+
+
                 activeSquadModalData.selectedIds.clear();
+
+
+
                 updateSquadSelectorView();
+
+
+
+                toast('Squad selection cleared.');
+
+
+
             });
+
+
+
         }
+
+
+
+
+
+
 
         // Squad search inside modal
+
+
+
         const ssSearch = document.getElementById('ss-player-search');
+
+
+
         if (ssSearch) {
+
+
+
             ssSearch.addEventListener('input', (e) => {
+
+
+
                 activeSquadModalData.playerSearch = e.target.value.trim().toLowerCase();
+
+
+
                 renderSquadRosterList();
+
+
+
             });
+
+
+
         }
+
+
+
+
+
+
 
         // Squad role tabs inside modal
+
+
+
         const roleTabs = document.querySelectorAll('#ss-role-tabs .role-tab');
+
+
+
         roleTabs.forEach(tab => {
+
+
+
             tab.addEventListener('click', () => {
-                roleTabs.forEach(t => t.classList.remove('active'));
+
+
+
+                roleTabs.forEach(t => {
+
+
+
+                    t.classList.remove('active');
+
+
+
+                    t.setAttribute('aria-pressed', 'false');
+
+
+
+                });
+
+
+
                 tab.classList.add('active');
+
+
+
+                tab.setAttribute('aria-pressed', 'true');
+
+
+
                 activeSquadModalData.activeRoleFilter = tab.dataset.role;
+
+
+
                 renderSquadRosterList();
+
+
+
             });
+
+
+
         });
+
+
+
+
+
+
 
         // Squad Save and Draft buttons
+
+
+
         const btnSaveSquad = document.getElementById('ss-btn-save');
+
+
+
         if (btnSaveSquad) {
+
+
+
             btnSaveSquad.addEventListener('click', () => handleSaveSquad(true));
+
+
+
         }
+
+
+
         const btnDraftSquad = document.getElementById('ss-btn-draft');
+
+
+
         if (btnDraftSquad) {
+
+
+
             btnDraftSquad.addEventListener('click', () => handleSaveSquad(false));
+
+
+
         }
+
+
+
+        const btnReopenSquad = document.getElementById('ss-btn-reopen');
+
+
+
+        if (btnReopenSquad) {
+
+
+
+            btnReopenSquad.addEventListener('click', () => {
+
+
+
+                const formView = document.getElementById('ss-form-view');
+
+
+
+                const doneView = document.getElementById('ss-done-view');
+
+
+
+                if (formView && doneView) {
+
+
+
+                    doneView.hidden = true;
+
+
+
+                    formView.hidden = false;
+
+
+
+                }
+
+
+
+            });
+
+
+
+        }
+
+
+
+
+
+
 
         // Export Squad CSV
+
+
+
         const btnExportCsv = document.getElementById('sv-btn-export-csv');
+
+
+
         if (btnExportCsv) {
+
+
+
             btnExportCsv.addEventListener('click', handleExportSquadCSV);
+
+
+
         }
+
+
+
     }
+
+
+
+
+
+
 
     async function loadTeams() {
+
+
+
         try {
+
+
+
             const res = await fetch('/api/teams', { headers: authHeaders() });
+
+
+
             if (!res.ok) throw new Error('Failed to load teams');
+
+
+
             allTeams = await res.json();
+
+
+
         } catch (err) {
+
+
+
             console.error('Error loading teams:', err);
+
+
+
         }
+
+
+
     }
+
+
+
+
+
+
 
     async function loadSeries() {
-        const grid = document.getElementById('series-grid');
-        grid.innerHTML = '<div class="state"><div class="spinner" aria-hidden="true"></div><h3>Loading series &amp; tournaments...</h3></div>';
+
+
+
+        const grid = document.getElementById('grid');
+
+
+
+        if (grid) {
+
+
+
+            grid.innerHTML = '<div class="state"><div class="spinner" aria-hidden="true"></div><p>Loading tournaments &amp; series...</p></div>';
+
+
+
+        }
+
+
 
         try {
+
+
+
             const res = await fetch('/api/series', { headers: authHeaders() });
+
+
+
             if (!res.ok) throw new Error('Failed to fetch series');
+
+
+
             allSeries = await res.json();
-            updateKPIs();
+
+
+
             renderSeriesGrid();
+
+
+
         } catch (err) {
+
+
+
             console.error('Error loading series:', err);
-            grid.innerHTML = '<div class="state"><p>Could not load series. Please try again.</p></div>';
+
+
+
+            if (grid) {
+
+
+
+                grid.innerHTML = '<div class="empty"><b>Could not load series</b>Please verify the backend server is running and try again.</div>';
+
+
+
+            }
+
+
+
         }
+
+
+
     }
 
-    function updateKPIs() {
-        const total = allSeries.length;
-        const running = allSeries.filter(s => s.status === 'Running').length;
-        const upcoming = allSeries.filter(s => s.status === 'Upcoming').length;
-        const finished = allSeries.filter(s => s.status === 'Finished').length;
 
-        document.getElementById('kpi-all-count').textContent = total;
-        document.getElementById('kpi-running-count').textContent = running;
-        document.getElementById('kpi-upcoming-count').textContent = upcoming;
-        document.getElementById('kpi-finished-count').textContent = finished;
-    }
+
+
+
+
+
+    function renderTabs() {}
+
+
+
+
+
+
 
     function getFilteredSeries() {
-        return allSeries.filter(s => {
-            // Status filter
-            if (activeStatusFilter !== 'all' && s.status !== activeStatusFilter) {
-                return false;
+
+
+
+        const t = (state.search || '').trim().toLowerCase();
+
+
+
+
+
+
+
+        let list = allSeries.filter(x => {
+
+
+
+            if (t) {
+
+
+
+                const teamNames = (x.teams || []).map(y => y.teamName || '').join(' ');
+
+
+
+                const hay = `${x.seriesName || ''} ${x.seriesType || ''} ${teamNames}`.toLowerCase();
+
+
+
+                if (!hay.includes(t)) return false;
+
+
+
             }
-            // Format filter
-            if (formatFilter && s.format !== formatFilter) {
-                return false;
-            }
-            // Search query
-            if (searchQuery) {
-                const name = (s.seriesName || '').toLowerCase();
-                const type = (s.seriesType || '').toLowerCase();
-                const season = (s.season || '').toLowerCase();
-                const teamMatch = (s.teams || []).some(t => (t.teamName || '').toLowerCase().includes(searchQuery));
-                if (!name.includes(searchQuery) && !type.includes(searchQuery) && !season.includes(searchQuery) && !teamMatch) {
-                    return false;
-                }
-            }
+
+
+
             return true;
-        }).sort((a, b) => {
-            if (currentSort === 'id-desc') return b.seriesID - a.seriesID;
-            if (currentSort === 'id-asc') return a.seriesID - b.seriesID;
-            if (currentSort === 'name-asc') return a.seriesName.localeCompare(b.seriesName);
-            if (currentSort === 'name-desc') return b.seriesName.localeCompare(a.seriesName);
-            if (currentSort === 'teams-desc') return (b.teamsCount || 0) - (a.teamsCount || 0);
-            return 0;
+
+
+
         });
+
+
+
+
+
+
+
+        // Default newest first
+
+
+
+        list.sort((a, b) => ((b.seriesID || 0) - (a.seriesID || 0)));
+
+
+
+        return list;
+
+
+
     }
+
+
+
+
+
+
+
+    function teamRow(x, t, userRole, managedTeam) {
+
+
+
+        const sqKey = getSquadStatusKey(t.squadStatus, t.squadCount);
+
+
+
+        const isMine = userRole === 'manager' && (managedTeam || '').toLowerCase() === (t.teamName || '').toLowerCase();
+
+
+
+        // Section 8.1 rule: render button ONLY when server flag canSelectSquad is true
+
+
+
+        const canPick = Boolean(t.canSelectSquad);
+
+
+
+        const pickLabel = (sqKey === 'none') ? 'Select squad' : 'Edit squad';
+
+
+
+
+
+
+
+        const btn = canPick ? `
+
+
+
+            <button type="button" class="act" data-a="pick" data-id="${x.seriesID}" data-t="${esc(t.teamName)}" title="${pickLabel} for ${esc(t.teamName)}">
+
+
+
+                ${ICON.pick}${pickLabel}
+
+
+
+            </button>
+
+
+
+        ` : '';
+
+
+
+
+
+
+
+        return `
+
+
+
+            <div class="tr${isMine ? ' mine' : ''}">
+
+
+
+                ${renderTeamMedal(t.teamName, t.country, t.teamLogo, t.countryLogo)}
+
+
+
+                <b>${esc(t.teamName)}${isMine ? ' <span style="color:var(--lime);font-weight:500;font-size:12.5px">· your team</span>' : ''}</b>
+
+
+
+                <span class="sq" data-s="${sqKey}"><i></i>${SQL[sqKey]}</span>
+
+
+
+                ${btn}
+
+
+
+            </div>
+
+
+
+        `;
+
+
+
+    }
+
+
+
+
+
+
+
+    function card(x, userRole, managedTeam) {
+
+
+
+        const open = !!state.open[x.seriesID];
+
+
+
+        const LIM = 4;
+
+
+
+        const teamsList = x.teams || [];
+
+
+
+        const shown = open ? teamsList : teamsList.slice(0, LIM);
+
+
+
+        const ready = teamsList.filter(t => {
+
+
+
+            const k = getSquadStatusKey(t.squadStatus, t.squadCount);
+
+
+
+            return k === 'submitted' || k === 'finalized';
+
+
+
+        }).length;
+
+
+
+        const isAdmin = userRole === 'admin';
+
+
+
+
+
+
+
+        const tools = isAdmin ? `
+
+
+
+            <div class="tools">
+
+
+
+                <button class="ib ed" type="button" data-a="edit" data-id="${x.seriesID}" aria-label="Edit ${esc(x.seriesName)}">${ICON.edit}</button>
+
+
+
+                <button class="ib rm" type="button" data-a="del" data-id="${x.seriesID}" aria-label="Delete ${esc(x.seriesName)}">${ICON.del}</button>
+
+
+
+            </div>
+
+
+
+        ` : '';
+
+
+
+
+
+
+
+        return `
+
+
+
+            <article class="card" data-id="${x.seriesID}">
+
+
+
+                <div class="top">
+
+
+
+                    <span class="tag mut">${esc(x.seriesType || 'Tournament')}</span>
+
+
+
+                    ${tools}
+
+
+
+                </div>
+
+
+
+                <div class="ttl">
+
+
+
+                    <span class="trophy">${ICON.trophy}</span>
+
+
+
+                    <div>
+
+
+
+                        <h3>${esc(x.seriesName)}</h3>
+
+
+
+                        <div class="meta">
+
+
+
+                            <span>${ICON.users}${teamsList.length} participating teams</span>
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+                <div class="prog">
+
+
+
+                    <div class="lab">
+
+
+
+                        <span>Squads ready</span>
+
+
+
+                        <b class="tnum">${ready} of ${teamsList.length}</b>
+
+
+
+                    </div>
+
+
+
+                    <div class="segs">
+
+
+
+                        ${teamsList.map(t => {
+
+
+
+                            const k = getSquadStatusKey(t.squadStatus, t.squadCount);
+
+
+
+                            return `<i data-s="${k}" title="${esc(t.teamName)}: ${SQL[k]}"></i>`;
+
+
+
+                        }).join('')}
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+                <div class="teams">
+
+
+
+                    ${shown.map(t => teamRow(x, t, userRole, managedTeam)).join('')}
+
+
+
+                    ${teamsList.length > LIM ? `
+
+
+
+                        <button type="button" class="more" data-a="more" data-id="${x.seriesID}">
+
+
+
+                            ${open ? 'Show fewer teams' : `Show ${teamsList.length - LIM} more team${(teamsList.length - LIM) > 1 ? 's' : ''}`}
+
+
+
+                        </button>
+
+
+
+                    ` : ''}
+
+
+
+                </div>
+
+
+
+                <div class="foot${isAdmin ? '' : ' one'}">
+
+
+
+                    <button type="button" class="fb pri" data-a="view" data-id="${x.seriesID}">
+
+
+
+                        ${ICON.eye}View full squads
+
+
+
+                    </button>
+
+
+
+                    ${isAdmin ? `
+
+
+
+                        <button type="button" class="fb sec" data-a="conf" data-id="${x.seriesID}">
+
+
+
+                            ${ICON.users}Configure teams
+
+
+
+                        </button>
+
+
+
+                    ` : ''}
+
+
+
+                </div>
+
+
+
+            </article>
+
+
+
+        `;
+
+
+
+    }
+
+
+
+
+
+
 
     function renderSeriesGrid() {
-        const grid = document.getElementById('series-grid');
-        const list = getFilteredSeries();
+
+
+
+        const grid = document.getElementById('grid');
+
+
+
+        if (!grid) return;
+
+
+
+        renderTabs();
+
+
+
+
+
+
+
         const user = getUser();
+
+
+
         const role = (user && user.role ? user.role.toLowerCase() : 'fan');
+
+
+
+        const managedTeam = (user && (user.managedTeam || user.teamName)) || '';
+
+
+
         const isAdmin = role === 'admin';
-        const isManager = role === 'manager' || role === 'teammanager';
+
+
+
+
+
+
+
+        const list = getFilteredSeries();
+
+
+
+
+
+
 
         if (!list.length) {
+
+
+
             grid.innerHTML = `
-                <div class="series-empty-state">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/>
-                    </svg>
-                    <h3>No Series Found</h3>
-                    <p>No cricket tournaments or series match your current filter criteria.</p>
-                    ${isAdmin ? '<button type="button" class="btn-create-empty" onclick="window.CricketSeries.openCreateModal()">+ Create New Series</button>' : ''}
+
+
+
+                <div class="empty">
+
+
+
+                    <b>No series found</b>
+
+
+
+                    ${allSeries.length ? 'Try another status, format or search query.' : (isAdmin ? 'Create the first series to get started.' : 'No series have been created yet.')}
+
+
+
                 </div>
+
+
+
             `;
-            return;
+
+
+
+        } else {
+
+
+
+            grid.innerHTML = list.map(x => card(x, role, managedTeam)).join('');
+
+
+
         }
 
-        grid.innerHTML = list.map(s => {
-            const statusClass = s.status === 'Running' ? 'status-running' : (s.status === 'Finished' ? 'status-finished' : 'status-upcoming');
-            const statusLabel = s.status === 'Running' ? '<span class="status-pulse-dot"></span> Running' : (s.status === 'Finished' ? '✓ Finished' : 'Upcoming');
-            const teamsList = s.teams || [];
 
-            return `
-                <article class="series-card" data-id="${s.seriesID}">
-                    <div class="series-card-topbar">
-                        <div class="series-badge-group">
-                            <span class="series-status-tag ${statusClass}">${statusLabel}</span>
-                            <span class="series-format-pill">${esc(s.format)}</span>
-                            <span class="series-type-pill">${esc(s.seriesType)}</span>
-                        </div>
-                        ${isAdmin ? `
-                            <div class="series-card-admin-actions">
-                                <button type="button" class="btn-card-icon edit-series-btn" data-id="${s.seriesID}" title="Edit Series" aria-label="Edit Series">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                                </button>
-                                <button type="button" class="btn-card-icon del-series-btn" data-id="${s.seriesID}" title="Delete Series" aria-label="Delete Series">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-                                </button>
-                            </div>
-                        ` : ''}
-                    </div>
 
-                    <div class="series-card-main">
-                        <h3 class="series-card-title">${esc(s.seriesName)}</h3>
-                        <div class="series-card-meta">
-                            <span class="meta-season"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> ${esc(s.season || '2026/27')}</span>
-                            <span class="meta-teams-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg> ${s.teamsCount || teamsList.length} Participating Teams</span>
-                        </div>
-                    </div>
 
-                    <div class="series-card-teams-strip">
-                        <div class="teams-strip-title">PARTICIPATING TEAMS &amp; SQUADS:</div>
-                        <div class="teams-strip-list">
-                            ${teamsList.length ? teamsList.map(t => {
-                                const crest = getTeamCrest(t.teamName, t.teamLogo);
-                                const flag = getCountryFlag(t.country, t.countryLogo);
-                                const count = t.squadCount || 0;
-                                const isUserTeamManager = isManager && (user.managedTeam || '').toLowerCase() === (t.teamName || '').toLowerCase();
-                                const canEditSquad = isAdmin || isUserTeamManager;
 
-                                return `
-                                    <div class="team-strip-item">
-                                        <div class="team-strip-avatar">
-                                            <img src="${esc(crest)}" alt="${esc(t.teamName)}" class="crest-img" onerror="this.src='dummy.png'">
-                                        </div>
-                                        <div class="team-strip-info">
-                                            <span class="team-strip-name">${esc(t.teamName)}</span>
-                                            <span class="team-strip-squad-badge ${count > 0 ? 'badge-has-squad' : 'badge-no-squad'}">
-                                                ${count > 0 ? `<strong>${count}</strong> Squad Players` : 'Squad Not Selected'}
-                                            </span>
-                                        </div>
-                                        ${canEditSquad ? `
-                                            <button type="button" class="btn-strip-squad-select" data-series-id="${s.seriesID}" data-team="${esc(t.teamName)}" title="Select Squad for ${esc(t.teamName)}">
-                                                <span>Select Squad</span>
-                                            </button>
-                                        ` : ''}
-                                    </div>
-                                `;
-                            }).join('') : '<p class="no-teams-note">No teams assigned yet. Click Edit to add participating teams.</p>'}
-                        </div>
-                    </div>
 
-                    <div class="series-card-footer">
-                        <button type="button" class="btn-card-view-squads" data-series-id="${s.seriesID}">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                            <span>View Full Squads</span>
-                        </button>
-                        ${isAdmin ? `
-                            <button type="button" class="btn-card-manage-teams edit-series-btn" data-id="${s.seriesID}">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                                <span>Configure Teams</span>
-                            </button>
-                        ` : ''}
-                    </div>
-                </article>
-            `;
-        }).join('');
 
-        // Attach event listeners to card buttons
-        grid.querySelectorAll('.edit-series-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const id = Number(btn.dataset.id);
-                openEditSeriesModal(id);
-            });
-        });
+        const createBtn = document.getElementById('create-series-btn');
 
-        grid.querySelectorAll('.del-series-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const id = Number(btn.dataset.id);
-                openDeleteModal(id);
-            });
-        });
 
-        grid.querySelectorAll('.btn-strip-squad-select').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const seriesId = Number(btn.dataset.seriesId);
-                const teamName = btn.dataset.team;
-                openSquadSelectorModal(seriesId, teamName);
-            });
-        });
 
-        grid.querySelectorAll('.btn-card-view-squads').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const seriesId = Number(btn.dataset.seriesId);
-                openSquadViewModal(seriesId);
-            });
-        });
+        if (createBtn) createBtn.hidden = !isAdmin;
+
+
+
     }
 
-    // ── CREATE / EDIT SERIES MODAL ──
+
+
+
+
+
+
+    
+// ── CREATE / EDIT SERIES MODAL ──
+
+
+
+
+
+
+
+    const SERIES_RULES = {
+
+
+
+        'Bilateral': { min: 2, max: 2, hint: 'A bilateral series needs exactly 2 participating teams.' },
+
+
+
+        'Tri-Series': { min: 3, max: 3, hint: 'A tri-series needs exactly 3 participating teams.' },
+
+
+
+        'Quad-Series': { min: 4, max: 4, hint: 'A quad-series needs exactly 4 participating teams.' },
+
+
+
+        'Tournament': { min: 3, max: null, hint: 'Select at least 3 teams for a multi-team tournament.' },
+
+
+
+        'Knockout': { min: 4, max: null, hint: 'Select at least 4 teams for a knockout tournament.' },
+
+
+
+        'League': { min: 4, max: null, hint: 'Select at least 4 teams for a franchise league.' },
+
+
+
+        'ICC Event': { min: 4, max: null, hint: 'Select at least 4 teams for an ICC Championship event.' }
+
+
+
+    };
+
+
+
+
+
+
+
+    let selectedTeamsSet = new Set();
+
+
+
+    let teamFilterQuery = '';
+
+
+
+
+
+
+
+    function getActiveRule() {
+
+
+
+        const typeSelect = document.getElementById('sf-type');
+
+
+
+        const val = typeSelect ? typeSelect.value : 'Tournament';
+
+
+
+        return SERIES_RULES[val] || { min: 1, max: null, hint: 'Select participating teams for this tournament.' };
+
+
+
+    }
+
+
+
+
+
+
+
+    function updateTeamsCounterAndHint(isSubmitted) {
+
+
+
+        const counterEl = document.getElementById('teams-selected-count');
+
+
+
+        const hintEl = document.getElementById('sf-team-hint');
+
+
+
+        const rule = getActiveRule();
+
+
+
+        const count = selectedTeamsSet.size;
+
+
+
+
+
+
+
+        if (counterEl) {
+
+
+
+            counterEl.textContent = `${count} of ${allTeams.length} selected`;
+
+
+
+            const isBad = isSubmitted && (count < rule.min || (rule.max !== null && count > rule.max));
+
+
+
+            counterEl.classList.toggle('bad', isBad);
+
+
+
+        }
+
+
+
+
+
+
+
+        if (hintEl) {
+
+
+
+            hintEl.textContent = rule.hint;
+
+
+
+            const isBad = isSubmitted && (count < rule.min || (rule.max !== null && count > rule.max));
+
+
+
+            hintEl.classList.toggle('bad', isBad);
+
+
+
+        }
+
+
+
+    }
+
+
+
+
+
+
+
+    
+function clearFormErrors() {
+
+
+
+        const nameFld = document.getElementById('sf-name-fld');
+
+
+
+        if (nameFld) nameFld.classList.remove('bad');
+
+
+
+        const counterEl = document.getElementById('teams-selected-count');
+
+
+
+        const hintEl = document.getElementById('sf-team-hint');
+
+
+
+        if (counterEl) counterEl.classList.remove('bad');
+
+
+
+        if (hintEl) hintEl.classList.remove('bad');
+
+
+
+    }
+
+
+
+
+
+
 
     function openCreateSeriesModal() {
+
+
+
         currentEditingId = null;
-        document.getElementById('seriesModalTitle').textContent = 'Create New Series';
+
+
+
+        document.getElementById('seriesModalTitle').innerHTML = 'Create New <span class="text-lime">Series</span>';
+
+
+
         document.getElementById('seriesFormTag').textContent = 'TOURNAMENT SETUP';
+
+
+
         document.getElementById('sf-id').value = '';
+
+
+
         document.getElementById('sf-name').value = '';
+
+
+
         document.getElementById('sf-type').value = 'Tournament';
-        document.getElementById('sf-format').value = 'T20';
-        document.getElementById('sf-status').value = 'Running';
-        document.getElementById('sf-season').value = '2026/27';
+
+
+
+        const submitTxt = document.getElementById('sf-submit-txt');
+
+
+
+        if (submitTxt) submitTxt.textContent = 'Save Series';
+
+
+
+
+
+
+
+        clearFormErrors();
+
+
 
         renderTeamsMultiSelector([]);
+
+
+
         openModal('seriesFormModal');
+
+
+
+        setTimeout(() => {
+
+
+
+            const nameInput = document.getElementById('sf-name');
+
+
+
+            if (nameInput) nameInput.focus();
+
+
+
+        }, 120);
+
+
+
     }
+
+
+
+
+
+
 
     function openEditSeriesModal(seriesId) {
+
+
+
         const s = allSeries.find(item => item.seriesID === seriesId);
+
+
+
         if (!s) return;
 
+
+
+
+
+
+
         currentEditingId = seriesId;
-        document.getElementById('seriesModalTitle').textContent = 'Edit Series & Tournament';
+
+
+
+        document.getElementById('seriesModalTitle').innerHTML = 'Edit Series &amp; <span class="text-lime">Tournament</span>';
+
+
+
         document.getElementById('seriesFormTag').textContent = 'UPDATE CONFIGURATION';
+
+
+
         document.getElementById('sf-id').value = s.seriesID;
+
+
+
         document.getElementById('sf-name').value = s.seriesName || '';
+
+
+
         document.getElementById('sf-type').value = s.seriesType || 'Tournament';
-        document.getElementById('sf-format').value = s.format || 'T20';
-        document.getElementById('sf-status').value = s.status || 'Running';
-        document.getElementById('sf-season').value = s.season || '2026/27';
+
+
+
+        const submitTxt = document.getElementById('sf-submit-txt');
+
+
+
+        if (submitTxt) submitTxt.textContent = 'Save Changes';
+
+
+
+
+
+
+
+        clearFormErrors();
+
+
 
         const selectedTeamNames = (s.teams || []).map(t => t.teamName);
+
+
+
         renderTeamsMultiSelector(selectedTeamNames);
+
+
+
         openModal('seriesFormModal');
+
+
+
+        setTimeout(() => {
+
+
+
+            const nameInput = document.getElementById('sf-name');
+
+
+
+            if (nameInput) nameInput.focus();
+
+
+
+        }, 120);
+
+
+
     }
 
-    function renderTeamsMultiSelector(preSelectedTeamNames) {
+
+
+
+
+
+
+    function renderFilteredTeams() {
+
+
+
         const container = document.getElementById('sf-teams-selector');
-        const counterEl = document.getElementById('teams-selected-count');
-        const selectedSet = new Set((preSelectedTeamNames || []).map(n => (n || '').toLowerCase()));
+
+
+
+        if (!container) return;
+
+
+
+
+
+
 
         if (!allTeams.length) {
-            container.innerHTML = '<p class="state">No teams found in database. Add teams first.</p>';
-            counterEl.textContent = '0 teams selected';
+
+
+
+            container.innerHTML = '<div class="series-teams-none">No teams found in database. Add teams first.</div>';
+
+
+
+            updateTeamsCounterAndHint(false);
+
+
+
             return;
+
+
+
         }
 
-        container.innerHTML = allTeams.map(t => {
-            const isChecked = selectedSet.has(t.teamName.toLowerCase());
-            const crest = getTeamCrest(t.teamName, t.teamLogo);
-            const flag = getCountryFlag(t.country, t.countryLogo);
 
-            return `
-                <label class="team-checkbox-card ${isChecked ? 'selected' : ''}" data-team="${esc(t.teamName)}">
-                    <input type="checkbox" name="selectedTeams" value="${esc(t.teamName)}" ${isChecked ? 'checked' : ''}>
-                    <img src="${esc(crest)}" alt="${esc(t.teamName)}" class="crest-mini" onerror="this.src='dummy.png'">
-                    <div class="team-checkbox-meta">
-                        <span class="team-checkbox-name">${esc(t.teamName)}</span>
-                        <span class="team-checkbox-country">${esc(t.country)}</span>
-                    </div>
-                    <span class="checkbox-indicator"></span>
-                </label>
-            `;
-        }).join('');
 
-        const updateCount = () => {
-            const checkedBoxes = container.querySelectorAll('input[type="checkbox"]:checked');
-            counterEl.textContent = `${checkedBoxes.length} teams selected`;
-        };
 
-        container.querySelectorAll('input[type="checkbox"]').forEach(box => {
-            box.addEventListener('change', (e) => {
-                const card = e.target.closest('.team-checkbox-card');
-                if (e.target.checked) card.classList.add('selected');
-                else card.classList.remove('selected');
-                updateCount();
-            });
+
+
+
+        const q = (teamFilterQuery || '').toLowerCase();
+
+
+
+        const filtered = allTeams.filter(t => {
+
+
+
+            if (!q) return true;
+
+
+
+            const haystack = `${t.teamName || ''} ${t.country || ''}`.toLowerCase();
+
+
+
+            return haystack.includes(q);
+
+
+
         });
 
-        updateCount();
-    }
 
-    async function handleSeriesFormSubmit(e) {
-        e.preventDefault();
-        const submitBtn = document.getElementById('sf-submit-btn');
-        submitBtn.disabled = true;
 
-        const seriesId = document.getElementById('sf-id').value;
-        const seriesName = document.getElementById('sf-name').value.trim();
-        const seriesType = document.getElementById('sf-type').value;
-        const format = document.getElementById('sf-format').value;
-        const status = document.getElementById('sf-status').value;
-        const season = document.getElementById('sf-season').value.trim() || '2026/27';
 
-        const checkedTeams = Array.from(document.querySelectorAll('#sf-teams-selector input[name="selectedTeams"]:checked'))
-            .map(cb => cb.value);
 
-        if (!seriesName) {
-            toast('Please enter a series / tournament name', 'error');
-            submitBtn.disabled = false;
+
+
+        if (!filtered.length) {
+
+
+
+            container.innerHTML = '<div class="series-teams-none">No teams match your search query.</div>';
+
+
+
+            updateTeamsCounterAndHint(false);
+
+
+
             return;
+
+
+
         }
 
-        if (checkedTeams.length === 0) {
-            toast('Please select at least one participating team', 'error');
-            submitBtn.disabled = false;
-            return;
-        }
 
-        const payload = {
-            seriesName,
-            seriesType,
-            format,
-            status,
-            season,
-            teams: checkedTeams,
-            teamsCount: checkedTeams.length
-        };
 
-        try {
-            const url = seriesId ? `/api/series/${seriesId}` : '/api/series';
-            const method = seriesId ? 'PUT' : 'POST';
 
-            const res = await fetch(url, {
-                method,
-                headers: authHeaders(),
-                body: JSON.stringify(payload)
+
+
+
+        container.innerHTML = filtered.map(t => {
+
+
+
+            const isChecked = selectedTeamsSet.has(t.teamName);
+
+
+
+            const crest = getTeamCrest(t.teamName, t.teamLogo);
+
+
+
+            const flag = getCountryFlag(t.country, t.countryLogo);
+
+
+
+
+
+
+
+            return `
+
+
+
+                <div class="team-row-card ${isChecked ? 'selected' : ''}" role="checkbox" aria-checked="${isChecked}" tabindex="0" data-team="${esc(t.teamName)}">
+
+
+
+                    <span class="team-crest-medal">
+
+
+
+                        <img src="${esc(crest)}" alt="${esc(t.teamName)}" onerror="this.onerror=null;this.src='dummy.png';">
+
+
+
+                    </span>
+
+
+
+                    <div class="team-row-meta">
+
+
+
+                        <b>${esc(t.teamName)}</b>
+
+
+
+                        <span>
+
+
+
+                            <img src="${esc(flag)}" alt="${esc(t.country)}" class="team-flag-mini" onerror="this.style.display='none';">
+
+
+
+                            ${esc(t.country)}
+
+
+
+                        </span>
+
+
+
+                    </div>
+
+
+
+                    <span class="team-cb-indicator" aria-hidden="true">
+
+
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+
+
+
+                            <path d="m5 12 5 5 9-10"/>
+
+
+
+                        </svg>
+
+
+
+                    </span>
+
+
+
+                </div>
+
+
+
+            `;
+
+
+
+        }).join('');
+
+
+
+
+
+
+
+        container.querySelectorAll('.team-row-card').forEach(card => {
+
+
+
+            const toggleTeam = () => {
+
+
+
+                const teamName = card.dataset.team;
+
+
+
+                const rule = getActiveRule();
+
+
+
+                const currentlySelected = selectedTeamsSet.has(teamName);
+
+
+
+
+
+
+
+                if (!currentlySelected && rule.max !== null && selectedTeamsSet.size >= rule.max) {
+
+
+
+                    toast(`This series type allows only ${rule.max} teams. Deselect one first.`, 'error');
+
+
+
+                    return;
+
+
+
+                }
+
+
+
+
+
+
+
+                if (currentlySelected) {
+
+
+
+                    selectedTeamsSet.delete(teamName);
+
+
+
+                    card.classList.remove('selected');
+
+
+
+                    card.setAttribute('aria-checked', 'false');
+
+
+
+                } else {
+
+
+
+                    selectedTeamsSet.add(teamName);
+
+
+
+                    card.classList.add('selected');
+
+
+
+                    card.setAttribute('aria-checked', 'true');
+
+
+
+                }
+
+
+
+                updateTeamsCounterAndHint(false);
+
+
+
+            };
+
+
+
+
+
+
+
+            card.addEventListener('click', toggleTeam);
+
+
+
+            card.addEventListener('keydown', (e) => {
+
+
+
+                if (e.key === ' ' || e.key === 'Enter') {
+
+
+
+                    e.preventDefault();
+
+
+
+                    toggleTeam();
+
+
+
+                }
+
+
+
             });
 
+
+
+        });
+
+
+
+
+
+
+
+        updateTeamsCounterAndHint(false);
+
+
+
+    }
+
+
+
+
+
+
+
+    function renderTeamsMultiSelector(preSelectedTeamNames) {
+
+
+
+        selectedTeamsSet = new Set((preSelectedTeamNames || []).map(n => (n || '').trim()));
+
+
+
+        teamFilterQuery = '';
+
+
+
+
+
+
+
+        const searchInput = document.getElementById('sf-team-search');
+
+
+
+        if (searchInput) searchInput.value = '';
+
+
+
+
+
+
+
+        renderFilteredTeams();
+
+
+
+    }
+
+
+
+
+
+
+
+    async function handleSeriesFormSubmit(e) {
+
+
+
+        e.preventDefault();
+
+
+
+        const submitBtn = document.getElementById('sf-submit-btn');
+
+
+
+        const submitTxt = document.getElementById('sf-submit-txt');
+
+
+
+
+
+
+
+        const seriesId = document.getElementById('sf-id').value;
+
+
+
+        const seriesName = document.getElementById('sf-name').value.trim();
+
+
+
+        const seriesType = document.getElementById('sf-type').value;
+
+
+
+
+
+
+
+        // Validation 1: Series Name
+
+
+
+        if (!seriesName) {
+
+
+
+            const nameFld = document.getElementById('sf-name-fld');
+
+
+
+            if (nameFld) nameFld.classList.add('bad');
+
+
+
+            toast('Please enter a series / tournament name', 'error');
+
+
+
+            const nameInput = document.getElementById('sf-name');
+
+
+
+            if (nameInput) nameInput.focus();
+
+
+
+            return;
+
+
+
+        }
+
+
+
+
+
+
+
+        // Validation 2: Teams count rule
+
+
+
+        const checkedTeams = Array.from(selectedTeamsSet);
+
+
+
+        const rule = getActiveRule();
+
+
+
+
+
+
+
+        if (checkedTeams.length < rule.min) {
+
+
+
+            updateTeamsCounterAndHint(true);
+
+
+
+            toast(rule.hint || `Please select at least ${rule.min} participating teams`, 'error');
+
+
+
+            return;
+
+
+
+        }
+
+
+
+
+
+
+
+        if (rule.max !== null && checkedTeams.length > rule.max) {
+
+
+
+            updateTeamsCounterAndHint(true);
+
+
+
+            toast(`This series type allows at most ${rule.max} teams`, 'error');
+
+
+
+            return;
+
+
+
+        }
+
+
+
+
+
+
+
+        submitBtn.disabled = true;
+
+
+
+        if (submitTxt) submitTxt.textContent = 'Saving...';
+
+
+
+
+
+
+
+        const payload = {
+
+
+
+            seriesName,
+
+
+
+            seriesType,
+
+
+
+            teams: checkedTeams,
+
+
+
+            teamsCount: checkedTeams.length
+
+
+
+        };
+
+
+
+
+
+
+
+        try {
+
+
+
+            const url = seriesId ? `/api/series/${seriesId}` : '/api/series';
+
+
+
+            const method = seriesId ? 'PUT' : 'POST';
+
+
+
+
+
+
+
+            const res = await fetch(url, {
+
+
+
+                method,
+
+
+
+                headers: authHeaders(),
+
+
+
+                body: JSON.stringify(payload)
+
+
+
+            });
+
+
+
+
+
+
+
             const data = await res.json();
+
+
+
             if (!res.ok) throw new Error(data.error || 'Failed to save series');
 
+
+
+
+
+
+
             toast(seriesId ? 'Series updated successfully!' : 'Series created successfully!');
+
+
+
             closeModal('seriesFormModal');
+
+
+
             await loadSeries();
+
+
+
         } catch (err) {
+
+
+
             console.error('Error saving series:', err);
+
+
+
             toast(err.message, 'error');
+
+
+
         } finally {
+
+
+
             submitBtn.disabled = false;
+
+
+
+            if (submitTxt) submitTxt.textContent = seriesId ? 'Save Changes' : 'Save Series';
+
+
+
         }
+
+
+
     }
+
+
+
+
+
+
 
     // ── DELETE SERIES ──
 
+
+
+
+
+
+
     function openDeleteModal(seriesId) {
+
+
+
         const s = allSeries.find(item => item.seriesID === seriesId);
+
+
+
         if (!s) return;
+
+
+
         pendingDelete = s;
-        document.getElementById('del-series-name').textContent = s.seriesName;
+
+
+
+        const textEl = document.getElementById('del-series-text');
+
+
+
+        if (textEl) {
+
+
+
+            textEl.textContent = 'Delete "' + s.seriesName + '"? This cannot be undone.';
+
+
+
+        }
+
+
+
         openModal('deleteSeriesModal');
+
+
+
     }
+
+
+
+
+
+
 
     async function handleConfirmDelete() {
+
+
+
         if (!pendingDelete) return;
+
+
+
         const btn = document.getElementById('confirm-delete-series-btn');
-        btn.disabled = true;
+
+
+
+        if (btn) btn.disabled = true;
+
+
+
+
+
+
+
+        const deleted = pendingDelete;
+
+
 
         try {
-            const res = await fetch(`/api/series/${pendingDelete.seriesID}`, {
+
+
+
+            const res = await fetch(`/api/series/${deleted.seriesID}`, {
+
+
+
                 method: 'DELETE',
+
+
+
                 headers: authHeaders()
+
+
+
             });
+
+
+
             const data = await res.json();
+
+
+
             if (!res.ok) throw new Error(data.error || 'Failed to delete series');
 
-            toast('Series deleted successfully');
+
+
+
+
+
+
             closeModal('deleteSeriesModal');
+
+
+
             pendingDelete = null;
+
+
+
+
+
+
+
+            state.removed = {
+
+
+
+                seriesName: deleted.seriesName,
+
+
+
+                seriesType: deleted.seriesType,
+
+
+
+                teams: (deleted.teams || []).map(t => t.teamName),
+
+
+
+                teamsCount: (deleted.teams || []).length
+
+
+
+            };
+
+
+
+
+
+
+
             await loadSeries();
+
+
+
+            say(`${deleted.seriesName} deleted.`, true);
+
+
+
         } catch (err) {
+
+
+
             console.error('Error deleting series:', err);
+
+
+
             toast(err.message, 'error');
+
+
+
         } finally {
-            btn.disabled = false;
+
+
+
+            if (btn) btn.disabled = false;
+
+
+
         }
+
+
+
     }
+
+
+
+
+
+
+
+    async function handleUndoDelete() {
+
+
+
+        if (!state.removed) return;
+
+
+
+        const toRestore = state.removed;
+
+
+
+        state.removed = null;
+
+
+
+        const undoBtn = document.getElementById('undo');
+
+
+
+        if (undoBtn) undoBtn.hidden = true;
+
+
+
+
+
+
+
+        try {
+
+
+
+            const res = await fetch('/api/series', {
+
+
+
+                method: 'POST',
+
+
+
+                headers: authHeaders(),
+
+
+
+                body: JSON.stringify(toRestore)
+
+
+
+            });
+
+
+
+            const data = await res.json();
+
+
+
+            if (!res.ok) throw new Error(data.error || 'Failed to restore series');
+
+
+
+            await loadSeries();
+
+
+
+            say(`${toRestore.seriesName} restored.`);
+
+
+
+        } catch (err) {
+
+
+
+            console.error('Error restoring series:', err);
+
+
+
+            toast(err.message, 'error');
+
+
+
+        }
+
+
+
+    }
+
+
+
+
+
+
 
     // ── SQUAD SELECTOR MODAL (Select from team roster) ──
 
+
+
+
+
+
+
     async function openSquadSelectorModal(seriesId, teamName) {
+
+
+
+        const currentUser = getUser();
+
+
+
+        // Section 8.1 rule: bails out if not manager
+
+
+
+        if (!currentUser || currentUser.role !== 'manager') return;
+
+
+
+
+
+
+
         const listEl = document.getElementById('ss-roster-list');
-        listEl.innerHTML = '<div class="state"><div class="spinner" aria-hidden="true"></div><p>Loading team roster players...</p></div>';
+
+
+
+        listEl.innerHTML = '<div class="state"><div class="spinner" aria-hidden="true"></div><p>Loading your team roster...</p></div>';
+
+
+
+
+
+
 
         const s = allSeries.find(item => item.seriesID === seriesId);
+
+
+
         const seriesName = s ? s.seriesName : 'Tournament';
 
+
+
+        const resolvedTeam = currentUser.teamName || teamName;
+
+
+
+
+
+
+
         activeSquadModalData = {
+
+
+
             seriesId,
+
+
+
             seriesName,
-            teamName,
+
+
+
+            teamName: resolvedTeam,
+
+
+
             roster: [],
+
+
+
             selectedIds: new Set(),
+
+
+
             activeRoleFilter: 'all',
+
+
+
             playerSearch: ''
+
+
+
         };
 
+
+
+
+
+
+
+        const formView = document.getElementById('ss-form-view');
+
+
+
+        const doneView = document.getElementById('ss-done-view');
+
+
+
+        if (formView) formView.hidden = false;
+
+
+
+        if (doneView) doneView.hidden = true;
+
+
+
+
+
+
+
         document.getElementById('ss-series-badge').textContent = esc(seriesName.toUpperCase());
-        document.getElementById('ss-team-info').textContent = `Select tournament squad for ${teamName} from their full roster.`;
-        document.getElementById('ss-player-search').value = '';
+
+
+
+        document.getElementById('ss-team-info').innerHTML = `Choose the squad for <strong id="ss-team-strong">${esc(resolvedTeam)}</strong> from their full roster.`;
+
+
+
+        const ssPlayerSearch = document.getElementById('ss-player-search');
+
+
+
+        if (ssPlayerSearch) ssPlayerSearch.value = '';
+
+
+
         
+
+
+
         // Reset role tabs
+
+
+
         document.querySelectorAll('#ss-role-tabs .role-tab').forEach(t => {
-            if (t.dataset.role === 'all') t.classList.add('active');
-            else t.classList.remove('active');
+
+
+
+            const isActive = t.dataset.role === 'all';
+
+
+
+            t.classList.toggle('active', isActive);
+
+
+
+            t.setAttribute('aria-pressed', String(isActive));
+
+
+
         });
 
-        // Team crest
-        const crest = getTeamCrest(teamName);
-        document.getElementById('ss-team-crest').src = crest;
+
+
+
+
+
+
+        // Team crest / flag
+
+
+
+        const crestWrap = document.getElementById('ss-crest-wrap');
+
+
+
+        if (crestWrap) {
+
+
+
+            const key = (resolvedTeam || '').toLowerCase().trim();
+
+
+
+            const sym = FLAG_SYMBOLS[key];
+
+
+
+            if (sym) {
+
+
+
+                crestWrap.innerHTML = `<svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="width:100%;height:100%;"><use href="#${sym}"/></svg>`;
+
+
+
+            } else {
+
+
+
+                const crest = getTeamCrest(resolvedTeam);
+
+
+
+                crestWrap.innerHTML = `<img id="ss-team-crest" src="${esc(crest)}" alt="${esc(resolvedTeam)}" class="squad-header-crest" onerror="this.src='dummy.png'">`;
+
+
+
+            }
+
+
+
+        }
+
+
+
+
+
+
 
         openModal('squadSelectModal');
 
+
+
+
+
+
+
         try {
-            const res = await fetch(`/api/series/${seriesId}/teams/${encodeURIComponent(teamName)}/squad`, {
+
+
+
+            const res = await fetch(`/api/series/${seriesId}/squad/own`, {
+
+
+
                 headers: authHeaders()
+
+
+
             });
-            if (!res.ok) throw new Error('Failed to load team squad');
+
+
+
+            if (!res.ok) {
+
+
+
+                const errData = await res.json().catch(() => ({}));
+
+
+
+                throw new Error(errData.error || 'Failed to load team squad');
+
+
+
+            }
+
+
+
             const data = await res.json();
+
+
+
+
+
+
+
+            activeSquadModalData.teamName = data.teamName || resolvedTeam;
+
+
 
             activeSquadModalData.roster = data.roster || [];
-            activeSquadModalData.selectedIds = new Set(data.selectedPlayerIDs || []);
+
+
+
+            activeSquadModalData.selectedIds = new Set(data.selectedIDs || []);
+
+
+
+
+
+
 
             const btnSave = document.getElementById('ss-btn-save');
+
+
+
             const btnDraft = document.getElementById('ss-btn-draft');
+
+
+
             if (data.isLocked) {
+
+
+
                 if (btnSave) {
+
+
+
                     btnSave.disabled = true;
+
+
+
+                    btnSave.setAttribute('aria-disabled', 'true');
+
+
+
                     btnSave.innerHTML = '<span>Squad Finalized (Locked)</span>';
+
+
+
                 }
+
+
+
                 if (btnDraft) btnDraft.style.display = 'none';
+
+
+
             } else {
+
+
+
                 if (btnSave) {
+
+
+
                     btnSave.disabled = false;
-                    btnSave.innerHTML = '<span>Finalize & Submit Squad</span>';
+
+
+
+                    btnSave.setAttribute('aria-disabled', 'false');
+
+
+
+                    btnSave.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>Finalize &amp; Submit Squad</span>`;
+
+
+
                 }
+
+
+
                 if (btnDraft) {
-                    btnDraft.style.display = 'inline-block';
+
+
+
+                    btnDraft.style.display = 'inline-flex';
+
+
+
                     btnDraft.disabled = false;
+
+
+
                 }
+
+
+
             }
+
+
+
+
+
+
 
             updateSquadSelectorView();
+
+
+
         } catch (err) {
+
+
+
             console.error('Error loading squad:', err);
-            listEl.innerHTML = '<div class="state"><p>Could not load roster players. Please try again.</p></div>';
+
+
+
+            listEl.innerHTML = `<div class="state"><p>${esc(err.message || 'Could not load roster players. Please try again.')}</p></div>`;
+
+
+
         }
+
+
+
     }
+
+
+
+
+
+
 
     function getFilteredRoster() {
+
+
+
         const { roster, activeRoleFilter, playerSearch } = activeSquadModalData;
+
+
+
         return roster.filter(p => {
+
+
+
             if (activeRoleFilter !== 'all') {
+
+
+
                 const r = (p.playerRole || '').toLowerCase();
+
+
+
                 if (activeRoleFilter === 'batsman' && !r.includes('bat')) return false;
+
+
+
                 if (activeRoleFilter === 'bowler' && !r.includes('bowl')) return false;
+
+
+
                 if (activeRoleFilter === 'all-rounder' && !r.includes('all')) return false;
+
+
+
                 if (activeRoleFilter === 'wicket-keeper' && (!r.includes('keep') && !r.includes('wk'))) return false;
+
+
+
             }
+
+
+
             if (playerSearch) {
+
+
+
                 const name = (p.playerName || '').toLowerCase();
+
+
+
                 const pos = (p.battingPosition || '').toLowerCase();
+
+
+
                 if (!name.includes(playerSearch) && !pos.includes(playerSearch)) return false;
+
+
+
             }
+
+
+
             return true;
+
+
+
         });
+
+
+
     }
+
+
+
+
+
+
 
     function updateSquadSelectorView() {
-        const total = activeSquadModalData.roster.length;
-        const selected = activeSquadModalData.selectedIds.size;
 
-        document.getElementById('ss-selected-count').textContent = selected;
-        document.getElementById('ss-total-roster-count').textContent = `/ ${total} Selected`;
-        document.getElementById('ss-footer-summary').textContent = `${selected} players selected for this tournament squad`;
+
+
+        const { roster, selectedIds } = activeSquadModalData;
+
+
+
+        const total = roster.length;
+
+
+
+        const selected = selectedIds.size;
+
+
+
+
+
+
+
+        // Role counting in selected squad
+
+
+
+        let cntWk = 0, cntBat = 0, cntAr = 0, cntBowl = 0;
+
+
+
+        selectedIds.forEach(id => {
+
+
+
+            const p = roster.find(item => item.playerID === id);
+
+
+
+            if (!p) return;
+
+
+
+            const r = (p.playerRole || '').toLowerCase();
+
+
+
+            if (r.includes('keep') || r.includes('wk')) cntWk++;
+
+
+
+            else if (r.includes('all')) cntAr++;
+
+
+
+            else if (r.includes('bowl')) cntBowl++;
+
+
+
+            else if (r.includes('bat')) cntBat++;
+
+
+
+        });
+
+
+
+
+
+
+
+        // Role counting across entire candidate roster
+
+
+
+        let totWk = 0, totBat = 0, totAr = 0, totBowl = 0;
+
+
+
+        roster.forEach(p => {
+
+
+
+            const r = (p.playerRole || '').toLowerCase();
+
+
+
+            if (r.includes('keep') || r.includes('wk')) totWk++;
+
+
+
+            else if (r.includes('all')) totAr++;
+
+
+
+            else if (r.includes('bowl')) totBowl++;
+
+
+
+            else if (r.includes('bat')) totBat++;
+
+
+
+        });
+
+
+
+
+
+
+
+        // Counter numbers
+
+
+
+        const selCountEl = document.getElementById('ss-selected-count');
+
+
+
+        if (selCountEl) selCountEl.textContent = selected;
+
+
+
+        const selCount2El = document.getElementById('ss-selected-count-2');
+
+
+
+        if (selCount2El) selCount2El.textContent = selected;
+
+
+
+        const maxCountEl = document.getElementById('ss-max-count');
+
+
+
+        if (maxCountEl) maxCountEl.textContent = '25';
+
+
+
+
+
+
+
+        const minNoteEl = document.getElementById('ss-min-note');
+
+
+
+        if (minNoteEl) minNoteEl.textContent = selected >= 11 ? '' : 'min 11';
+
+
+
+
+
+
+
+        // Progress bar
+
+
+
+        const trackEl = document.getElementById('ss-progress-track');
+
+
+
+        if (trackEl) {
+
+
+
+            trackEl.classList.toggle('ok', selected >= 11);
+
+
+
+            trackEl.setAttribute('aria-valuenow', Math.min(selected, 11));
+
+
+
+        }
+
+
+
+
+
+
+
+        const fillEl = document.getElementById('ss-progress-fill');
+
+
+
+        if (fillEl) {
+
+
+
+            const fillPct = Math.min(100, (selected / 11) * 100);
+
+
+
+            fillEl.style.width = `${fillPct}%`;
+
+
+
+        }
+
+
+
+
+
+
+
+        const statusEl = document.getElementById('ss-progress-status');
+
+
+
+        if (statusEl) {
+
+
+
+            if (selected >= 11) {
+
+
+
+                statusEl.textContent = 'Minimum squad size reached.';
+
+
+
+            } else {
+
+
+
+                statusEl.textContent = 'Pick at least 11 players to submit.';
+
+
+
+            }
+
+
+
+        }
+
+
+
+
+
+
+
+        const stepEl = document.getElementById('ss-progress-step');
+
+
+
+        if (stepEl) {
+
+
+
+            stepEl.textContent = selected >= 11 ? '' : `${selected} of 11`;
+
+
+
+        }
+
+
+
+
+
+
+
+        // Role mix strip
+        const mixStrip = document.getElementById('ss-role-mix-strip');
+        if (mixStrip) {
+            const wkWarn = cntWk < 1;
+            mixStrip.innerHTML = `
+                <span class="squad-mix-pill ${wkWarn ? 'warn' : ''}"><b class="tnum">${cntWk}</b> Keepers</span>
+                <span class="squad-mix-pill"><b class="tnum">${cntBat}</b> Batters</span>
+                <span class="squad-mix-pill"><b class="tnum">${cntAr}</b> All-rounders</span>
+                <span class="squad-mix-pill"><b class="tnum">${cntBowl}</b> Bowlers</span>
+            `;
+        }
+
+
+
+
+
+
+
+        // Role filter tab count badges
+
+
+
+        const cntAll = document.getElementById('ss-cnt-all');
+
+
+
+        if (cntAll) cntAll.textContent = total;
+
+
+
+        const cntBatTab = document.getElementById('ss-cnt-bat');
+
+
+
+        if (cntBatTab) cntBatTab.textContent = totBat;
+
+
+
+        const cntBowlTab = document.getElementById('ss-cnt-bowl');
+
+
+
+        if (cntBowlTab) cntBowlTab.textContent = totBowl;
+
+
+
+        const cntArTab = document.getElementById('ss-cnt-ar');
+
+
+
+        if (cntArTab) cntArTab.textContent = totAr;
+
+
+
+        const cntWkTab = document.getElementById('ss-cnt-wk');
+
+
+
+        if (cntWkTab) cntWkTab.textContent = totWk;
+
+
+
+
+
+
+
+        // Validation & Footer
+
+
+
+        const isValid = (selected >= 11 && cntWk >= 1 && selected <= 25);
+
+
+
+        const footerSummary = document.getElementById('ss-footer-summary');
+
+
+
+        if (footerSummary) {
+
+
+
+            if (isValid) {
+
+
+
+                footerSummary.className = 'footer-feedback msg good';
+
+
+
+                footerSummary.textContent = `${selected} players selected. Ready to submit.`;
+
+
+
+            } else if (selected < 11) {
+
+
+
+                footerSummary.className = 'footer-feedback msg bad';
+
+
+
+                const rem = 11 - selected;
+
+
+
+                footerSummary.textContent = `Pick ${rem} more player${rem > 1 ? 's' : ''} (minimum 11).`;
+
+
+
+            } else if (cntWk < 1) {
+
+
+
+                footerSummary.className = 'footer-feedback msg bad';
+
+
+
+                footerSummary.textContent = 'Include at least one wicket-keeper.';
+
+
+
+            } else {
+
+
+
+                footerSummary.className = 'footer-feedback msg';
+
+
+
+                footerSummary.textContent = `${selected} players selected for this tournament squad.`;
+
+
+
+            }
+
+
+
+        }
+
+
+
+
+
+
+
+        const btnSave = document.getElementById('ss-btn-save');
+
+
+
+        if (btnSave && !btnSave.textContent.includes('Locked')) {
+
+
+
+            btnSave.disabled = !isValid;
+
+
+
+            btnSave.setAttribute('aria-disabled', String(!isValid));
+
+
+
+        }
+
+
+
+
+
+
 
         renderSquadRosterList();
+
+
+
     }
+
+
+
+
+
+
 
     function renderSquadRosterList() {
+
+
+
         const listEl = document.getElementById('ss-roster-list');
+
+
+
         const filtered = getFilteredRoster();
+
+
+
         const { selectedIds } = activeSquadModalData;
 
+
+
+
+
+
+
         if (!filtered.length) {
-            listEl.innerHTML = '<div class="state"><p>No players match the search or filter criteria.</p></div>';
+
+
+
+            listEl.innerHTML = '<div class="squad-none">No players match your search or filter.</div>';
+
+
+
             return;
+
+
+
         }
+
+
+
+
+
+
+
+        const tickSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
+
+
+
+
+
+
 
         listEl.innerHTML = filtered.map(p => {
+
+
+
             const isChecked = selectedIds.has(p.playerID);
-            const roleBadgeClass = getRoleBadgeClass(p.playerRole);
-            const pic = p.playerPic || 'dummy.png';
+
+
+
+            const canonRole = normalizeRole(p.playerRole);
+
+
+
+            const roleLabels = {
+
+
+
+                Batsman: 'Batsman',
+
+
+
+                Bowler: 'Bowler',
+
+
+
+                AllRounder: 'All-Rounder',
+
+
+
+                WicketKeeper: 'Wicket-Keeper'
+
+
+
+            };
+
+
+
+            const roleLabel = roleLabels[canonRole] || p.playerRole || 'Player';
+
+
+
+            const rawPos = p.battingPositionLabel || p.battingPosition || '';
+
+
+
+            const formattedPos = rawPos ? rawPos.replace(/_/g, ' ').toLowerCase().replace(/\b\w/g, c => c.toUpperCase()) : '';
+
+
+
+            const pic = p.playerPic || `Players Pics/${p.playerName}.png`;
+
+
+
+            const initials = (p.playerName || 'CR').trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+
+
+
+
+
+
 
             return `
-                <div class="squad-player-row ${isChecked ? 'selected' : ''}" data-id="${p.playerID}">
-                    <div class="squad-checkbox-wrap">
-                        <input type="checkbox" class="squad-player-checkbox" ${isChecked ? 'checked' : ''} data-id="${p.playerID}">
-                    </div>
-                    <div class="squad-player-avatar-wrap">
-                        <img src="${esc(pic)}" alt="${esc(p.playerName)}" class="squad-player-avatar" onerror="this.src='dummy.png'">
-                    </div>
-                    <div class="squad-player-details">
-                        <div class="squad-player-name-row">
-                            <span class="player-name">${esc(p.playerName)}</span>
-                            <span class="player-role-badge ${roleBadgeClass}">${esc(p.playerRole || 'Player')}</span>
-                            ${p.battingPosition ? `<span class="player-pos-badge">${esc(p.battingPositionLabel || p.battingPosition)}</span>` : ''}
-                        </div>
-                        <div class="squad-player-stats-row">
-                            <span>Bat: ${esc(p.battingStyle || 'Right-Hand')}</span> &bull;
-                            <span>Bowl: ${esc(p.bowlingStyle || 'Right-Arm')}</span> &bull;
-                            <span>Runs: <strong>${p.runsScored || 0}</strong></span> &bull;
-                            <span>Wickets: <strong>${p.wicketsTaken || 0}</strong></span>
-                        </div>
-                    </div>
-                </div>
+
+
+
+                <button type="button" class="squad-player-card squad-player-row ${isChecked ? 'selected' : ''}" role="checkbox" aria-checked="${isChecked}" data-id="${p.playerID}">
+
+
+
+                    <span class="squad-cb">${tickSvg}</span>
+
+
+
+                    <span class="squad-av">
+
+
+
+                        <img src="${esc(pic)}" alt="${esc(p.playerName)}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
+
+
+
+                        <span class="avatar-fallback" style="display:none;width:100%;height:100%;place-items:center;background:#14221a;color:#b4ff2c;font-size:14px;font-weight:700;">${esc(initials)}</span>
+
+
+
+                    </span>
+
+
+
+                    <span class="squad-card-info">
+
+
+
+                        <span class="squad-card-l1">
+
+
+
+                            <b>${esc(p.playerName)}</b>
+
+
+
+                            ${formattedPos ? `<span class="pos">${esc(formattedPos)}</span>` : ''}
+
+
+
+                        </span>
+
+
+
+                        <span class="squad-card-l2">
+
+
+
+                            <span>Bat: <strong>${esc(p.battingStyle || 'Right-Hand')}</strong></span>
+
+
+
+                            <i>&bull;</i>
+
+
+
+                            <span>Bowl: <strong>${esc(p.bowlingStyle || '—')}</strong></span>
+
+
+
+                        </span>
+
+
+
+                    </span>
+
+
+
+                    <span class="squad-rl" data-r="${canonRole}">${esc(roleLabel)}</span>
+
+
+
+                </button>
+
+
+
             `;
+
+
+
         }).join('');
 
-        // Row click toggles selection
-        listEl.querySelectorAll('.squad-player-row').forEach(row => {
-            row.addEventListener('click', (e) => {
-                if (e.target.tagName === 'INPUT') return; // Handled by change event
-                const pid = row.dataset.id;
-                const cb = row.querySelector('.squad-player-checkbox');
-                cb.checked = !cb.checked;
-                togglePlayerSelection(pid, cb.checked, row);
+
+
+
+
+
+
+        // Card click toggles selection
+
+
+
+        listEl.querySelectorAll('.squad-player-card').forEach(card => {
+
+
+
+            card.addEventListener('click', () => {
+
+
+
+                const pid = card.dataset.id;
+
+
+
+                const isSelected = !activeSquadModalData.selectedIds.has(pid);
+
+
+
+                togglePlayerSelection(pid, isSelected, card);
+
+
+
             });
+
+
+
         });
 
-        listEl.querySelectorAll('.squad-player-checkbox').forEach(cb => {
-            cb.addEventListener('change', (e) => {
-                const pid = cb.dataset.id;
-                const row = cb.closest('.squad-player-row');
-                togglePlayerSelection(pid, cb.checked, row);
-            });
-        });
+
+
     }
+
+
+
+
+
+
 
     function togglePlayerSelection(playerID, isSelected, rowElement) {
+
+
+
         if (isSelected) {
+
+
+
+            if (activeSquadModalData.selectedIds.size >= 25) {
+
+
+
+                toast('Squad limit reached (25 players maximum)', 'error');
+
+
+
+                return;
+
+
+
+            }
+
+
+
             activeSquadModalData.selectedIds.add(playerID);
-            if (rowElement) rowElement.classList.add('selected');
+
+
+
+            if (rowElement) {
+
+
+
+                rowElement.classList.add('selected');
+
+
+
+                rowElement.setAttribute('aria-checked', 'true');
+
+
+
+            }
+
+
+
         } else {
+
+
+
             activeSquadModalData.selectedIds.delete(playerID);
-            if (rowElement) rowElement.classList.remove('selected');
+
+
+
+            if (rowElement) {
+
+
+
+                rowElement.classList.remove('selected');
+
+
+
+                rowElement.setAttribute('aria-checked', 'false');
+
+
+
+            }
+
+
+
         }
+
+
+
         updateSquadSelectorView();
+
+
+
     }
+
+
+
+
+
+
 
     async function handleSaveSquad(isFinal = true) {
-        const { seriesId, teamName, selectedIds } = activeSquadModalData;
+
+
+
+        const { seriesId, teamName, selectedIds, roster } = activeSquadModalData;
+
+
+
         const btnSave = document.getElementById('ss-btn-save');
+
+
+
         const btnDraft = document.getElementById('ss-btn-draft');
+
+
+
         if (btnSave) btnSave.disabled = true;
+
+
+
         if (btnDraft) btnDraft.disabled = true;
 
-        if (isFinal && selectedIds.size < 11) {
-            toast('A minimum of 11 players is required to finalize squad', 'error');
-            if (btnSave) btnSave.disabled = false;
-            if (btnDraft) btnDraft.disabled = false;
-            return;
-        }
 
-        try {
-            const res = await fetch(`/api/series/${seriesId}/teams/${encodeURIComponent(teamName)}/squad`, {
-                method: 'POST',
-                headers: authHeaders(),
-                body: JSON.stringify({ playerIDs: Array.from(selectedIds), isFinal: isFinal })
+
+
+
+
+
+        if (isFinal) {
+
+
+
+            if (selectedIds.size < 11) {
+
+
+
+                toast('A minimum of 11 players is required to finalize squad', 'error');
+
+
+
+                if (btnSave) btnSave.disabled = false;
+
+
+
+                if (btnDraft) btnDraft.disabled = false;
+
+
+
+                return;
+
+
+
+            }
+
+
+
+
+
+
+
+            const hasKeeper = Array.from(selectedIds).some(id => {
+
+
+
+                const p = roster.find(item => item.playerID === id);
+
+
+
+                const r = (p?.playerRole || '').toLowerCase();
+
+
+
+                return r.includes('keep') || r.includes('wk');
+
+
+
             });
 
+
+
+            if (!hasKeeper) {
+
+
+
+                toast('Squad must include at least one wicket-keeper', 'error');
+
+
+
+                if (btnSave) btnSave.disabled = false;
+
+
+
+                if (btnDraft) btnDraft.disabled = false;
+
+
+
+                return;
+
+
+
+            }
+
+
+
+
+
+
+
+            const confirmed = window.confirm(`Finalize and submit tournament squad with ${selectedIds.size} players for ${teamName}?\n\nOnce finalized, this squad cannot be edited.`);
+
+
+
+            if (!confirmed) {
+
+
+
+                if (btnSave) btnSave.disabled = false;
+
+
+
+                if (btnDraft) btnDraft.disabled = false;
+
+
+
+                return;
+
+
+
+            }
+
+
+
+        }
+
+
+
+
+
+
+
+        try {
+
+
+
+            const url = isFinal ? `/api/series/${seriesId}/squad/own/submit` : `/api/series/${seriesId}/squad/own`;
+
+
+
+            const method = isFinal ? 'POST' : 'PUT';
+
+
+
+            const res = await fetch(url, {
+
+
+
+                method: method,
+
+
+
+                headers: authHeaders(),
+
+
+
+                body: JSON.stringify({ playerIDs: Array.from(selectedIds) })
+
+
+
+            });
+
+
+
+
+
+
+
             const data = await res.json();
+
+
+
             if (!res.ok) throw new Error(data.error || 'Failed to update squad selection');
 
+
+
+
+
+
+
             if (isFinal) {
+
+
+
                 toast(`Finalized & submitted ${teamName} tournament squad (${selectedIds.size} players)!`);
+
+
+
+                const formView = document.getElementById('ss-form-view');
+
+
+
+                const doneView = document.getElementById('ss-done-view');
+
+
+
+                if (formView && doneView) {
+
+
+
+                    const doneTitle = document.getElementById('ss-done-title');
+
+
+
+                    const doneDesc = document.getElementById('ss-done-desc');
+
+
+
+                    if (doneTitle) doneTitle.textContent = `${teamName} Squad Submitted`;
+
+
+
+                    if (doneDesc) doneDesc.textContent = `${selectedIds.size} players submitted for ${teamName}. The squad is locked and recorded in the tournament database.`;
+
+
+
+                    formView.hidden = true;
+
+
+
+                    doneView.hidden = false;
+
+
+
+                } else {
+
+
+
+                    closeModal('squadSelectModal');
+
+
+
+                }
+
+
+
             } else {
+
+
+
                 toast(`Saved ${teamName} squad draft (${selectedIds.size} players)`);
+
+
+
+                closeModal('squadSelectModal');
+
+
+
             }
-            closeModal('squadSelectModal');
+
+
+
             await loadSeries();
+
+
+
         } catch (err) {
+
+
+
             console.error('Error saving squad:', err);
+
+
+
             toast(err.message, 'error');
+
+
+
         } finally {
+
+
+
             if (btnSave) btnSave.disabled = false;
+
+
+
             if (btnDraft) btnDraft.disabled = false;
+
+
+
         }
+
+
+
     }
 
-    // ── VIEW FULL SQUADS MODAL ──
+
+
+
+
+
+
+    // ── VIEW FULL SQUADS MODAL (Two-Pane Split Layout - Redesign) ──
+
+
+
+
+
+
+
+    const POS_ORDER = { "Top order": 0, "Middle order": 1, "Lower order": 2, "Tail": 3 };
+
+
+
+    const ROLE_L = {
+
+
+
+        Batsman: "Batsman",
+
+
+
+        Bowler: "Bowler",
+
+
+
+        AllRounder: "All-rounder",
+
+
+
+        WicketKeeper: "Wicket-keeper"
+
+
+
+    };
+
+
+
+    const COL = {
+
+        WicketKeeper: "var(--lime, #b4ff2c)",
+
+        Batsman: "var(--sky, #6fd3ff)",
+
+        AllRounder: "var(--amber, #ffb84d)",
+
+        Bowler: "var(--rose, #ff8fa3)"
+
+    };
+
+
+
+    const KIT_COLORS = {
+
+
+
+        pakistan: "#0f5c2e",
+
+
+
+        india: "#1d4fa8",
+
+
+
+        england: "#c8102e",
+
+
+
+        australia: "#002b49",
+
+
+
+        "south africa": "#007a4d",
+
+
+
+        "new zealand": "#000000",
+
+
+
+        "west indies": "#7b002c",
+
+
+
+        "sri lanka": "#002366",
+
+
+
+        "bangladesh": "#006a4e",
+
+
+
+        afghanistan: "#002b49"
+
+
+
+    };
+
+
+
+
+
+
+
+    function bustSvg(teamName, w, visible = false) {
+
+
+
+        const tLower = (teamName || '').toLowerCase();
+
+
+
+        let c = "#2a3b30";
+
+
+
+        for (const [k, v] of Object.entries(KIT_COLORS)) {
+
+
+
+            if (tLower.includes(k)) { c = v; break; }
+
+
+
+        }
+
+
+
+        const disp = visible ? 'display:block;' : 'display:none;';
+
+
+
+        return `<svg class="bust-fallback" viewBox="0 0 120 130" width="${w || 56}" aria-hidden="true" style="${disp}">
+
+
+
+            <path d="M8 130c0-30 22-44 52-44s52 14 52 44Z" fill="${c}"/>
+
+
+
+            <path d="M44 88l16 14 16-14" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="3" stroke-linejoin="round"/>
+
+
+
+            <rect x="50" y="68" width="20" height="22" rx="8" fill="#8d9a92"/>
+
+
+
+            <ellipse cx="60" cy="46" rx="21" ry="25" fill="#a0aca4"/>
+
+
+
+            <path d="M39 42c0-16 9-24 21-24s21 8 21 24c-4-9-10-13-21-13s-17 4-21 13Z" fill="#1c2420"/>
+
+
+
+        </svg>`;
+
+
+
+    }
+
+
+
+
+
+
+
+    function normalizeRole(role) {
+
+
+
+        const r = (role || '').toLowerCase();
+
+
+
+        if (r.includes('keep') || r.includes('wk')) return 'WicketKeeper';
+
+
+
+        if (r.includes('bowl')) return 'Bowler';
+
+
+
+        if (r.includes('all')) return 'AllRounder';
+
+
+
+        return 'Batsman';
+
+
+
+    }
+
+
+
+
+
+
+
+    function sortSquadList(list) {
+
+
+
+        return list.slice().sort((a, b) => {
+
+
+
+            const pa = POS_ORDER[a.battingPosition] !== undefined ? POS_ORDER[a.battingPosition] : 99;
+
+
+
+            const pb = POS_ORDER[b.battingPosition] !== undefined ? POS_ORDER[b.battingPosition] : 99;
+
+
+
+            return (pa - pb) || (a.playerID - b.playerID);
+
+
+
+        });
+
+
+
+    }
+
+
+
+
+
+
 
     async function openSquadViewModal(seriesId) {
-        const grid = document.getElementById('sv-cards-grid');
-        const tabsContainer = document.getElementById('sv-team-tabs');
 
-        grid.innerHTML = '<div class="state"><div class="spinner" aria-hidden="true"></div><p>Loading confirmed squads...</p></div>';
-        tabsContainer.innerHTML = '';
+
+
+        const scrollContainer = document.getElementById('sv-scroll');
+
+
+
+        const teamsContainer = document.getElementById('sv-team-tabs');
+
+
+
+
+
+
+
+        if (scrollContainer) scrollContainer.innerHTML = '<div class="state"><div class="spinner" aria-hidden="true"></div><p>Loading confirmed squads...</p></div>';
+
+
+
+        if (teamsContainer) teamsContainer.innerHTML = '';
+
+
+
+
+
+
 
         openModal('squadViewModal');
 
+
+
+
+
+
+
         try {
+
+
+
             const res = await fetch(`/api/series/${seriesId}`, { headers: authHeaders() });
+
+
+
             if (!res.ok) throw new Error('Failed to load series details');
+
+
+
             const series = await res.json();
 
+
+
+
+
+
+
             activeSquadViewData.seriesId = seriesId;
+
+
+
             activeSquadViewData.series = series;
 
-            document.getElementById('squadViewTitle').textContent = `${series.seriesName} — Squads`;
-            document.getElementById('sv-series-meta').textContent = `${series.format} Format • ${series.seriesType} • Season ${series.season || '2026/27'}`;
-            document.getElementById('sv-series-status-tag').textContent = (series.status || 'UPCOMING').toUpperCase();
+
+
+
+
+
+
+            const nameEl = document.getElementById('sv-series-name');
+
+
+
+            if (nameEl) nameEl.textContent = series.seriesName || 'Tournament';
+
+
+
+
+
+
+
+            const metaContainer = document.getElementById('sv-series-meta');
+
+
+
+            if (metaContainer) {
+
+
+
+                metaContainer.innerHTML = `
+
+
+
+                    <span class="tag">${esc(series.seriesType || 'Tournament')}</span>
+
+
+
+                    <span class="tag">${(series.teams || []).length} Teams</span>
+
+
+
+                `;
+
+
+
+            }
+
+
+
+
+
+
 
             const teams = series.teams || [];
+
+
+
             if (!teams.length) {
-                grid.innerHTML = '<div class="state"><p>No participating teams configured for this series.</p></div>';
+
+
+
+                if (scrollContainer) scrollContainer.innerHTML = '<div class="state"><p>No participating teams configured for this series.</p></div>';
+
+
+
                 return;
+
+
+
             }
+
+
+
+
+
+
 
             activeSquadViewData.activeTeamName = teams[0].teamName;
 
-            // Render Team Tabs
-            tabsContainer.innerHTML = teams.map((t, idx) => {
-                const count = t.squad ? t.squad.length : (t.squadCount || 0);
-                const crest = getTeamCrest(t.teamName, t.teamLogo);
 
-                return `
-                    <button type="button" class="sv-team-tab ${idx === 0 ? 'active' : ''}" data-team="${esc(t.teamName)}">
-                        <img src="${esc(crest)}" alt="${esc(t.teamName)}" class="crest-tab-icon" onerror="this.src='dummy.png'">
-                        <span class="tab-team-name">${esc(t.teamName)}</span>
-                        <span class="tab-squad-count">${count} Players</span>
-                    </button>
-                `;
-            }).join('');
 
-            tabsContainer.querySelectorAll('.sv-team-tab').forEach(tab => {
-                tab.addEventListener('click', () => {
-                    tabsContainer.querySelectorAll('.sv-team-tab').forEach(t => t.classList.remove('active'));
-                    tab.classList.add('active');
-                    activeSquadViewData.activeTeamName = tab.dataset.team;
-                    renderSquadViewCards();
-                });
-            });
 
-            renderSquadViewCards();
+
+
+
+            renderSquadViewTeams();
+
+
+
+            renderSquadViewContent();
+
+
+
+
+
+
+
+            // Bind CSV Export
+
+
+
+            const btnCsv = document.getElementById('sv-btn-export-csv');
+
+
+
+            if (btnCsv) {
+
+
+
+                btnCsv.onclick = handleExportSquadCSV;
+
+
+
+            }
+
+
+
         } catch (err) {
+
+
+
             console.error('Error opening squad view:', err);
-            grid.innerHTML = '<div class="state"><p>Could not load squads. Please try again.</p></div>';
+
+
+
+            if (scrollContainer) scrollContainer.innerHTML = '<div class="state"><p>Could not load squads. Please try again.</p></div>';
+
+
+
         }
+
+
+
     }
 
-    function renderSquadViewCards() {
+
+
+
+
+
+
+    function renderSquadViewTeams() {
+
+
+
         const { series, activeTeamName } = activeSquadViewData;
-        const grid = document.getElementById('sv-cards-grid');
-        if (!series || !series.teams) return;
 
-        const team = series.teams.find(t => (t.teamName || '').toLowerCase() === (activeTeamName || '').toLowerCase());
-        if (!team) {
-            grid.innerHTML = '<div class="state"><p>Team not found.</p></div>';
-            return;
-        }
 
-        const squad = team.squad || [];
-        if (!squad.length) {
-            grid.innerHTML = `
-                <div class="state squad-empty-msg">
-                    <p>No tournament squad players selected yet for ${esc(team.teamName)}.</p>
-                </div>
-            `;
-            return;
-        }
 
-        grid.innerHTML = squad.map(p => {
-            const roleBadgeClass = getRoleBadgeClass(p.playerRole);
-            const pic = p.playerPic || 'dummy.png';
+        const tabsContainer = document.getElementById('sv-team-tabs');
+
+
+
+        if (!series || !series.teams || !tabsContainer) return;
+
+
+
+
+
+
+
+        tabsContainer.innerHTML = series.teams.map((t) => {
+
+
+
+            const isSel = (t.teamName || '').toLowerCase() === (activeTeamName || '').toLowerCase();
+
+
+
+            const count = t.squad ? t.squad.length : (t.squadCount || 0);
+
+
+
+            const crest = getTeamCrest(t.teamName, t.teamLogo);
+
+
+
+            const status = t.squadStatus || (count > 0 ? 'Finalized' : 'Not selected');
+
+
+
+            const countLabel = count + (count === 1 ? ' player' : ' players');
+
+
+
+
+
+
 
             return `
-                <div class="sv-player-card">
-                    <div class="sv-player-card-hero">
-                        <img src="${esc(pic)}" alt="${esc(p.playerName)}" class="sv-portrait" onerror="this.src='dummy.png'">
-                        <span class="sv-role-badge ${roleBadgeClass}">${esc(p.playerRole || 'Player')}</span>
-                    </div>
-                    <div class="sv-player-card-body">
-                        <h4 class="sv-player-name">${esc(p.playerName)}</h4>
-                        <div class="sv-player-position-pill">${esc(p.battingPosition || 'Middle Order')}</div>
-                        <div class="sv-player-specs">
-                            <span>Bat: <strong>${esc(p.battingStyle || 'Right-Hand')}</strong></span>
-                            <span>Bowl: <strong>${esc(p.bowlingStyle || 'Right-Arm')}</strong></span>
-                        </div>
-                        <div class="sv-player-stats-strip">
-                            <div class="stat-col">
-                                <span class="val">${p.matchesPlayed || 0}</span>
-                                <span class="lbl">Matches</span>
-                            </div>
-                            <div class="stat-col">
-                                <span class="val text-lime">${p.runsScored || 0}</span>
-                                <span class="lbl">Runs</span>
-                            </div>
-                            <div class="stat-col">
-                                <span class="val">${p.wicketsTaken || 0}</span>
-                                <span class="lbl">Wickets</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+
+
+
+                <button type="button" class="team ${isSel ? 'active' : ''}" role="tab" data-team="${esc(t.teamName)}" aria-selected="${isSel}">
+
+
+
+                    <span class="fl">
+
+
+
+                        <img src="${esc(crest)}" alt="${esc(t.teamName)}" onerror="this.src='dummy.png'">
+
+
+
+                    </span>
+
+
+
+                    <span>
+
+
+
+                        <b>${esc(t.teamName)}</b>
+
+
+
+                        <span class="sub">
+
+
+
+                            <span class="tnum">${countLabel}</span>
+
+
+
+                            <span class="sq" data-s="${esc(status)}"><i></i>${esc(status)}</span>
+
+
+
+                        </span>
+
+
+
+                    </span>
+
+
+
+                </button>
+
+
+
             `;
+
+
+
         }).join('');
+
+
+
+
+
+
+
+        tabsContainer.querySelectorAll('.team').forEach(tab => {
+
+
+
+            tab.addEventListener('click', () => {
+
+
+
+                tabsContainer.querySelectorAll('.team').forEach(t => {
+
+
+
+                    t.classList.remove('active');
+
+
+
+                    t.setAttribute('aria-selected', 'false');
+
+
+
+                });
+
+
+
+                tab.classList.add('active');
+
+
+
+                tab.setAttribute('aria-selected', 'true');
+
+
+
+                activeSquadViewData.activeTeamName = tab.dataset.team;
+
+
+
+                renderSquadViewContent();
+
+
+
+            });
+
+
+
+        });
+
+
+
     }
 
-    function handleExportSquadCSV() {
+
+
+
+
+
+
+    function renderSquadViewContent() {
+
+
+
         const { series, activeTeamName } = activeSquadViewData;
-        if (!series || !series.teams) return;
+
+
+
+        const scrollContainer = document.getElementById('sv-scroll');
+
+
+
+        if (!series || !series.teams || !scrollContainer) return;
+
+
+
+
+
+
 
         const team = series.teams.find(t => (t.teamName || '').toLowerCase() === (activeTeamName || '').toLowerCase());
-        if (!team || !team.squad || !team.squad.length) {
-            toast('No squad players to export for this team', 'error');
+
+
+
+        if (!team) {
+
+
+
+            scrollContainer.innerHTML = '<div class="state"><p>Team not found.</p></div>';
+
+
+
             return;
+
+
+
         }
 
-        const headers = ['Player ID', 'Player Name', 'Role', 'Batting Position', 'Batting Style', 'Bowling Style', 'Matches', 'Runs', 'Wickets'];
-        const rows = team.squad.map(p => [
-            p.playerID,
-            `"${(p.playerName || '').replace(/"/g, '""')}"`,
-            `"${(p.playerRole || '').replace(/"/g, '""')}"`,
-            `"${(p.battingPosition || '').replace(/"/g, '""')}"`,
-            `"${(p.battingStyle || '').replace(/"/g, '""')}"`,
-            `"${(p.bowlingStyle || '').replace(/"/g, '""')}"`,
-            p.matchesPlayed || 0,
-            p.runsScored || 0,
-            p.wicketsTaken || 0
-        ]);
 
-        const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
-        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.setAttribute('href', url);
-        link.setAttribute('download', `${series.seriesName}_${team.teamName}_Squad.csv`);
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        toast(`Exported ${team.teamName} squad CSV`);
+
+
+
+
+
+        const squad = team.squad || [];
+
+
+
+
+
+
+
+        // 1. Update Squad Summary & Role Breakdown in Left Pane of View Squad Modal
+        const squadCount = squad.length;
+        const totalEl = document.getElementById('sv-stat-total');
+        if (totalEl) totalEl.textContent = squadCount;
+
+        const badgeEl = document.getElementById('sv-stat-badge');
+        if (badgeEl) {
+            if (squadCount >= 11) {
+                badgeEl.textContent = 'Squad Ready';
+                badgeEl.className = 'sv-squad-status-badge sv-badge-ready';
+            } else if (squadCount > 0) {
+                badgeEl.textContent = `${squadCount} / 11 Min`;
+                badgeEl.className = 'sv-squad-status-badge sv-badge-partial';
+            } else {
+                badgeEl.textContent = 'Not Selected';
+                badgeEl.className = 'sv-squad-status-badge sv-badge-empty';
+            }
+        }
+
+        const cntWk = squad.filter(p => normalizeRole(p.playerRole) === "WicketKeeper").length;
+        const cntBat = squad.filter(p => normalizeRole(p.playerRole) === "Batsman").length;
+        const cntAr = squad.filter(p => normalizeRole(p.playerRole) === "AllRounder").length;
+        const cntBowl = squad.filter(p => normalizeRole(p.playerRole) === "Bowler").length;
+
+        // Update segmented distribution meter
+        const segWk = document.getElementById('sv-seg-wk');
+        const segBat = document.getElementById('sv-seg-bat');
+        const segAr = document.getElementById('sv-seg-ar');
+        const segBowl = document.getElementById('sv-seg-bowl');
+
+        if (segWk && segBat && segAr && segBowl) {
+            if (squadCount > 0) {
+                const pWk = Math.round((cntWk / squadCount) * 100);
+                const pBat = Math.round((cntBat / squadCount) * 100);
+                const pAr = Math.round((cntAr / squadCount) * 100);
+                const pBowl = Math.max(0, 100 - pWk - pBat - pAr);
+
+                segWk.style.width = `${pWk}%`;
+                segWk.title = `Keepers: ${cntWk} (${pWk}%)`;
+                segBat.style.width = `${pBat}%`;
+                segBat.title = `Batters: ${cntBat} (${pBat}%)`;
+                segAr.style.width = `${pAr}%`;
+                segAr.title = `All-rounders: ${cntAr} (${pAr}%)`;
+                segBowl.style.width = `${pBowl}%`;
+                segBowl.title = `Bowlers: ${cntBowl} (${pBowl}%)`;
+            } else {
+                segWk.style.width = '0%';
+                segBat.style.width = '0%';
+                segAr.style.width = '0%';
+                segBowl.style.width = '0%';
+            }
+        }
+
+        // Render detailed role cards
+        const rolesEl = document.getElementById('sv-roles');
+        if (rolesEl) {
+            const roleConfigs = [
+                { id: "WicketKeeper", name: "Wicket-keepers", count: cntWk, desc: "Specialist keepers" },
+                { id: "Batsman", name: "Batters", count: cntBat, desc: "Top & middle order" },
+                { id: "AllRounder", name: "All-rounders", count: cntAr, desc: "Batting & bowling" },
+                { id: "Bowler", name: "Bowlers", count: cntBowl, desc: "Pace & spin attack" }
+            ];
+
+            rolesEl.innerHTML = roleConfigs.map(r => {
+                const pct = squadCount > 0 ? Math.round((r.count / squadCount) * 100) : 0;
+                const isWarn = (squadCount > 0 && r.id === "WicketKeeper" && r.count < 1);
+                return `
+                    <div class="sv-role-card ${isWarn ? 'warn' : ''}" style="--c:${COL[r.id]}">
+                        <div class="sv-role-card-hd">
+                            <span class="sv-role-indicator">
+                                <i style="background:${COL[r.id]}"></i>
+                                <span class="sv-role-name">${r.name}</span>
+                            </span>
+                            <span class="sv-role-right">
+                                <small class="sv-role-pct tnum">${pct}%</small>
+                                <b class="tnum sv-role-num">${r.count}</b>
+                            </span>
+                        </div>
+                        <div class="sv-role-bar-track">
+                            <div class="sv-role-bar-fill" style="width: ${pct}%; background: ${COL[r.id]}"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+
+
+
+
+
+
+        // 2. Render Cards Grid or Empty State in Right Scroll Container
+
+
+
+        if (!squad.length) {
+
+
+
+            scrollContainer.innerHTML = `
+
+
+
+                <div class="empty">
+
+
+
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+
+
+                        <circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14.2c2.4 0 4 1.7 4 4.2"/>
+
+
+
+                    </svg>
+
+
+
+                    <b>No squad selected yet</b>
+
+
+
+                    <span>${esc(team.teamName)} has not picked players for this series. The manager can submit a squad from the Series page.</span>
+
+
+
+                </div>
+
+
+
+            `;
+
+
+
+            return;
+
+
+
+        }
+
+
+
+
+
+
+
+        const sorted = sortSquadList(squad);
+
+
+
+        scrollContainer.scrollTop = 0;
+
+
+
+        scrollContainer.innerHTML = `
+
+
+
+            <div class="grid">
+
+
+
+                ${sorted.map(p => {
+
+
+
+                    const normR = normalizeRole(p.playerRole);
+
+
+
+                    const pic = p.playerPic || `Players Pics/${p.playerName}.png`;
+
+
+
+                    const pos = p.battingPosition || 'Middle order';
+
+
+
+                    const bat = p.battingStyle || 'Right-Hand';
+
+
+
+                    const bowl = p.bowlingStyle || '—';
+
+
+
+                    const roleLabel = ROLE_L[normR] || normR;
+
+
+
+
+
+
+
+                    return `
+
+
+
+                        <article class="c" data-r="${normR}">
+
+
+
+                            <span class="av">
+
+
+
+                                <img src="${esc(pic)}" alt="${esc(p.playerName)}" loading="lazy" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='block';">
+
+
+
+                                ${bustSvg(team.teamName, 56, false)}
+
+
+
+                            </span>
+
+
+
+                            <div class="ci">
+
+
+
+                                <b title="${esc(p.playerName)}">${esc(p.playerName)}</b>
+
+
+
+                                <span class="rl">${esc(roleLabel)} <em>· ${esc(pos)}</em></span>
+
+
+
+                                <small>Bat: ${esc(bat)}${bowl !== '—' ? `<br>Bowl: ${esc(bowl)}` : ''}</small>
+
+
+
+                            </div>
+
+
+
+                        </article>
+
+
+
+                    `;
+
+
+
+                }).join('')}
+
+
+
+            </div>
+
+
+
+        `;
+
+
+
     }
 
+
+
+
+
+
+
+    function handleExportSquadCSV() {
+
+
+
+        const { series, activeTeamName } = activeSquadViewData;
+
+
+
+        if (!series || !series.teams) return;
+
+
+
+
+
+
+
+        const team = series.teams.find(t => (t.teamName || '').toLowerCase() === (activeTeamName || '').toLowerCase());
+
+
+
+        if (!team || !team.squad || !team.squad.length) {
+
+
+
+            toast('No squad available to copy for ' + (team ? team.teamName : 'selected team') + '.', 'error');
+
+
+
+            return;
+
+
+
+        }
+
+
+
+
+
+
+
+        const q = s => '"' + String(s || '').replace(/"/g, '""') + '"';
+
+
+
+        const headers = ["Series", "Team", "Player", "Role", "Batting position", "Batting style", "Bowling style"].join(",");
+
+
+
+        const rows = sortSquadList(team.squad).map(p => {
+
+
+
+            const normR = normalizeRole(p.playerRole);
+
+
+
+            const roleLabel = ROLE_L[normR] || normR;
+
+
+
+            return [
+
+
+
+                series.seriesName,
+
+
+
+                team.teamName,
+
+
+
+                p.playerName,
+
+
+
+                roleLabel,
+
+
+
+                p.battingPosition || 'Middle order',
+
+
+
+                p.battingStyle || 'Right-Hand',
+
+
+
+                p.bowlingStyle || '—'
+
+
+
+            ].map(q).join(",");
+
+
+
+        });
+
+
+
+
+
+
+
+        const text = [headers].concat(rows).join("\n");
+
+
+
+        const done = () => toast('Squad copied as CSV. Paste it into your spreadsheet.');
+
+
+
+        const fb = () => {
+
+
+
+            const a = document.createElement('textarea');
+
+
+
+            a.value = text;
+
+
+
+            a.style.position = 'fixed';
+
+
+
+            a.style.opacity = '0';
+
+
+
+            document.body.appendChild(a);
+
+
+
+            a.select();
+
+
+
+            try {
+
+
+
+                document.execCommand('copy');
+
+
+
+                done();
+
+
+
+            } catch (e) {
+
+
+
+                toast('Copy blocked by browser. Please export from spreadsheet.', 'error');
+
+
+
+            }
+
+
+
+            document.body.removeChild(a);
+
+
+
+        };
+
+
+
+
+
+
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+
+
+
+            navigator.clipboard.writeText(text).then(done, fb);
+
+
+
+        } else {
+
+
+
+            fb();
+
+
+
+        }
+
+
+
+    }
+
+
+
+
+
+
+
     window.CricketSeries = {
+
+
+
         openCreateModal: openCreateSeriesModal,
+
+
+
         openEditModal: openEditSeriesModal,
+
+
+
         openSquadSelector: openSquadSelectorModal,
+
+
+
         openSquadView: openSquadViewModal
+
+
+
     };
 
+
+
+
+
+
+
     document.addEventListener('DOMContentLoaded', init);
+
+
+
 })();
+
+
+

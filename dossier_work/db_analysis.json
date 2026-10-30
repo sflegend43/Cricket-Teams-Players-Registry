@@ -1,0 +1,3313 @@
+{
+  "integrity_check": [
+    [
+      "ok"
+    ]
+  ],
+  "user_version": 0,
+  "foreign_keys": 0,
+  "sqlite_master": [
+    {
+      "type": "index",
+      "name": "ix_audit_log_created",
+      "tbl_name": "audit_log",
+      "rootpage": 35,
+      "sql": "CREATE INDEX ix_audit_log_created ON audit_log(created DESC)"
+    },
+    {
+      "type": "index",
+      "name": "ix_change_log_seq",
+      "tbl_name": "change_log",
+      "rootpage": 34,
+      "sql": "CREATE INDEX ix_change_log_seq ON change_log(seq)"
+    },
+    {
+      "type": "index",
+      "name": "ix_sessions_user",
+      "tbl_name": "sessions",
+      "rootpage": 32,
+      "sql": "CREATE INDEX ix_sessions_user ON sessions(userID)"
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_Players_1",
+      "tbl_name": "Players",
+      "rootpage": 5,
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_SeriesSquadPlayers_1",
+      "tbl_name": "SeriesSquadPlayers",
+      "rootpage": 14,
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_SeriesTeams_1",
+      "tbl_name": "SeriesTeams",
+      "rootpage": 12,
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_SquadSubmission_1",
+      "tbl_name": "SquadSubmission",
+      "rootpage": 27,
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_Squad_1",
+      "tbl_name": "Squad",
+      "rootpage": 9,
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_Team_1",
+      "tbl_name": "Team",
+      "rootpage": 3,
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_app_settings_1",
+      "tbl_name": "app_settings",
+      "rootpage": 25,
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_invitations_1",
+      "tbl_name": "invitations",
+      "rootpage": 23,
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_sessions_1",
+      "tbl_name": "sessions",
+      "rootpage": 21,
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_users_1",
+      "tbl_name": "users",
+      "rootpage": 17,
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "uq_one_active_manager_per_team",
+      "tbl_name": "users",
+      "rootpage": 30,
+      "sql": "CREATE UNIQUE INDEX uq_one_active_manager_per_team\n                ON users(teamName) WHERE role = 'manager' AND status = 'active'\n            "
+    },
+    {
+      "type": "index",
+      "name": "uq_one_open_invite_per_team",
+      "tbl_name": "invitations",
+      "rootpage": 33,
+      "sql": "CREATE UNIQUE INDEX uq_one_open_invite_per_team\n                ON invitations(teamName) WHERE usedAt IS NULL AND revokedAt IS NULL\n            "
+    },
+    {
+      "type": "table",
+      "name": "Players",
+      "tbl_name": "Players",
+      "rootpage": 4,
+      "sql": "CREATE TABLE Players (\n                playerID TEXT PRIMARY KEY,\n                playerName TEXT NOT NULL,\n                playerDOB TEXT NOT NULL,\n                playerNationality TEXT NOT NULL,\n                playerRole TEXT,\n                teamName TEXT,\n                playerPic TEXT, battingStyle TEXT, bowlingStyle TEXT, battingOrder TEXT DEFAULT 'Middle Order', battingPosition TEXT, portraitPath TEXT,\n                FOREIGN KEY (teamName) REFERENCES Team(teamName) ON DELETE SET NULL\n            )"
+    },
+    {
+      "type": "table",
+      "name": "Series",
+      "tbl_name": "Series",
+      "rootpage": 10,
+      "sql": "CREATE TABLE Series (\n    seriesID INTEGER PRIMARY KEY AUTOINCREMENT,\n    seriesName TEXT NOT NULL,\n    seriesType TEXT NOT NULL,\n    teamsCount INTEGER NOT NULL DEFAULT 2)"
+    },
+    {
+      "type": "table",
+      "name": "SeriesSquadPlayers",
+      "tbl_name": "SeriesSquadPlayers",
+      "rootpage": 13,
+      "sql": "CREATE TABLE SeriesSquadPlayers (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                seriesID INTEGER NOT NULL,\n                teamName TEXT NOT NULL,\n                playerID TEXT NOT NULL,\n                isCaptain INTEGER DEFAULT 0,\n                isViceCaptain INTEGER DEFAULT 0,\n                FOREIGN KEY (seriesID) REFERENCES Series(seriesID) ON DELETE CASCADE,\n                FOREIGN KEY (teamName) REFERENCES Team(teamName) ON DELETE CASCADE,\n                FOREIGN KEY (playerID) REFERENCES Players(playerID) ON DELETE CASCADE,\n                UNIQUE(seriesID, teamName, playerID)\n            )"
+    },
+    {
+      "type": "table",
+      "name": "SeriesTeams",
+      "tbl_name": "SeriesTeams",
+      "rootpage": 11,
+      "sql": "CREATE TABLE SeriesTeams (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                seriesID INTEGER NOT NULL,\n                teamName TEXT NOT NULL,\n                FOREIGN KEY (seriesID) REFERENCES Series(seriesID) ON DELETE CASCADE,\n                FOREIGN KEY (teamName) REFERENCES Team(teamName) ON DELETE CASCADE,\n                UNIQUE(seriesID, teamName)\n            )"
+    },
+    {
+      "type": "table",
+      "name": "Squad",
+      "tbl_name": "Squad",
+      "rootpage": 8,
+      "sql": "CREATE TABLE Squad (\n    squadID INTEGER PRIMARY KEY AUTOINCREMENT,\n    teamName TEXT NOT NULL UNIQUE,\n    squadName TEXT NOT NULL,\n    format TEXT DEFAULT 'All-Format',\n    playerCount INTEGER DEFAULT 25,\n    FOREIGN KEY (teamName) REFERENCES Team(teamName) ON DELETE CASCADE\n)"
+    },
+    {
+      "type": "table",
+      "name": "SquadSubmission",
+      "tbl_name": "SquadSubmission",
+      "rootpage": 26,
+      "sql": "CREATE TABLE SquadSubmission (\n                    seriesID    INTEGER NOT NULL,\n                    teamName    TEXT NOT NULL,\n                    status      TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','draft','final')),\n                    submittedBy INTEGER REFERENCES users(id),\n                    updated     TEXT DEFAULT (datetime('now')),\n                    finalizedAt TEXT,\n                    PRIMARY KEY (seriesID, teamName),\n                    FOREIGN KEY (seriesID) REFERENCES Series(seriesID) ON DELETE CASCADE,\n                    FOREIGN KEY (teamName) REFERENCES Team(teamName) ON DELETE CASCADE\n                )"
+    },
+    {
+      "type": "table",
+      "name": "Team",
+      "tbl_name": "Team",
+      "rootpage": 2,
+      "sql": "CREATE TABLE Team (\n                teamName TEXT PRIMARY KEY,\n                country TEXT NOT NULL,\n                headCoach TEXT\n            , managerName TEXT, teamType TEXT DEFAULT National, teamLogo TEXT, countryLogo TEXT, flagPath TEXT)"
+    },
+    {
+      "type": "table",
+      "name": "app_settings",
+      "tbl_name": "app_settings",
+      "rootpage": 24,
+      "sql": "CREATE TABLE app_settings (\n                    key TEXT PRIMARY KEY,\n                    value TEXT,\n                    updatedBy INTEGER REFERENCES users(id),\n                    updated TEXT DEFAULT (datetime('now'))\n                )"
+    },
+    {
+      "type": "table",
+      "name": "audit_log",
+      "tbl_name": "audit_log",
+      "rootpage": 29,
+      "sql": "CREATE TABLE audit_log (\n                    id        INTEGER PRIMARY KEY AUTOINCREMENT,\n                    userID    INTEGER,\n                    action    TEXT NOT NULL,\n                    target    TEXT,\n                    detail    TEXT,\n                    ip        TEXT,\n                    created   TEXT DEFAULT (datetime('now'))\n                )"
+    },
+    {
+      "type": "table",
+      "name": "change_log",
+      "tbl_name": "change_log",
+      "rootpage": 28,
+      "sql": "CREATE TABLE change_log (\n                    seq         INTEGER PRIMARY KEY AUTOINCREMENT,\n                    entity      TEXT NOT NULL,\n                    entityKey   TEXT,\n                    action      TEXT NOT NULL,\n                    scopeTeam   TEXT,\n                    scopeUserID INTEGER,\n                    created     TEXT DEFAULT (datetime('now'))\n                )"
+    },
+    {
+      "type": "table",
+      "name": "contact_messages",
+      "tbl_name": "contact_messages",
+      "rootpage": 6,
+      "sql": "CREATE TABLE contact_messages (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                name TEXT NOT NULL,\n                email TEXT NOT NULL,\n                message TEXT NOT NULL,\n                created TEXT NOT NULL DEFAULT (datetime('now'))\n            )"
+    },
+    {
+      "type": "table",
+      "name": "invitations",
+      "tbl_name": "invitations",
+      "rootpage": 22,
+      "sql": "CREATE TABLE invitations (\n                    id        INTEGER PRIMARY KEY AUTOINCREMENT,\n                    tokenHash TEXT NOT NULL UNIQUE,\n                    teamName  TEXT NOT NULL REFERENCES Team(teamName),\n                    email     TEXT NOT NULL COLLATE NOCASE,\n                    createdBy INTEGER NOT NULL REFERENCES users(id),\n                    createdAt TEXT DEFAULT (datetime('now')),\n                    expiresAt TEXT NOT NULL,\n                    usedAt    TEXT,\n                    usedBy    INTEGER REFERENCES users(id),\n                    revokedAt TEXT\n                )"
+    },
+    {
+      "type": "table",
+      "name": "schema_version",
+      "tbl_name": "schema_version",
+      "rootpage": 15,
+      "sql": "CREATE TABLE schema_version (\n                version INTEGER PRIMARY KEY,\n                applied_at TEXT DEFAULT (datetime('now'))\n            )"
+    },
+    {
+      "type": "table",
+      "name": "sessions",
+      "tbl_name": "sessions",
+      "rootpage": 20,
+      "sql": "CREATE TABLE sessions (\n                    tokenHash TEXT PRIMARY KEY,\n                    userID    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,\n                    created   TEXT DEFAULT (datetime('now')),\n                    lastSeen  TEXT DEFAULT (datetime('now')),\n                    expiresAt TEXT NOT NULL,\n                    userAgent TEXT\n                )"
+    },
+    {
+      "type": "table",
+      "name": "sqlite_sequence",
+      "tbl_name": "sqlite_sequence",
+      "rootpage": 7,
+      "sql": "CREATE TABLE sqlite_sequence(name,seq)"
+    },
+    {
+      "type": "table",
+      "name": "users",
+      "tbl_name": "users",
+      "rootpage": 16,
+      "sql": "CREATE TABLE \"users\" (\n                    id          INTEGER PRIMARY KEY AUTOINCREMENT,\n                    fullname    TEXT NOT NULL,\n                    email       TEXT NOT NULL UNIQUE COLLATE NOCASE,\n                    password    TEXT NOT NULL,\n                    role        TEXT NOT NULL DEFAULT 'fan' CHECK (role IN ('fan','manager','admin')),\n                    teamName    TEXT REFERENCES Team(teamName),\n                    status      TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active','revoked')),\n                    avatarPath  TEXT,\n                    created     TEXT DEFAULT (datetime('now')),\n                    lastLogin   TEXT,\n                    createdBy   INTEGER REFERENCES \"users\"(id),\n                    CHECK ((role = 'manager' AND teamName IS NOT NULL)\n                        OR (role <> 'manager' AND teamName IS NULL))\n                )"
+    },
+    {
+      "type": "trigger",
+      "name": "trg_squad_not_locked",
+      "tbl_name": "SeriesSquadPlayers",
+      "rootpage": 0,
+      "sql": "CREATE TRIGGER trg_squad_not_locked\n                BEFORE INSERT ON SeriesSquadPlayers\n                WHEN EXISTS (SELECT 1 FROM SquadSubmission\n                             WHERE seriesID = NEW.seriesID AND teamName = NEW.teamName COLLATE NOCASE\n                               AND status = 'final')\n                BEGIN SELECT RAISE(ABORT,'squad is final and locked'); END"
+    },
+    {
+      "type": "trigger",
+      "name": "trg_squad_player_in_team",
+      "tbl_name": "SeriesSquadPlayers",
+      "rootpage": 0,
+      "sql": "CREATE TRIGGER trg_squad_player_in_team\n    BEFORE INSERT ON SeriesSquadPlayers\n    WHEN NOT EXISTS (SELECT 1 FROM Players\n                     WHERE playerID = NEW.playerID AND teamName = NEW.teamName COLLATE NOCASE)\n    BEGIN SELECT RAISE(ABORT,'player does not belong to this team'); END"
+    }
+  ],
+  "tables": [
+    "Players",
+    "Series",
+    "SeriesSquadPlayers",
+    "SeriesTeams",
+    "Squad",
+    "SquadSubmission",
+    "Team",
+    "app_settings",
+    "audit_log",
+    "change_log",
+    "contact_messages",
+    "invitations",
+    "schema_version",
+    "sessions",
+    "users"
+  ],
+  "table_details": {
+    "Players": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "playerID",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "playerName",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "playerDOB",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "playerNationality",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "playerRole",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "teamName",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "playerPic",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "battingStyle",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "bowlingStyle",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "battingOrder",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": "'Middle Order'",
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "battingPosition",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 11,
+          "name": "portraitPath",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "Team",
+          "from": "teamName",
+          "to": "teamName",
+          "on_update": "NO ACTION",
+          "on_delete": "SET NULL",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_Players_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0
+        }
+      ],
+      "row_count": 250
+    },
+    "Series": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "seriesID",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "seriesName",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "seriesType",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "teamsCount",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": "2",
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [],
+      "row_count": 129
+    },
+    "SeriesSquadPlayers": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "seriesID",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "teamName",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "playerID",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "isCaptain",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": "0",
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "isViceCaptain",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": "0",
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "Players",
+          "from": "playerID",
+          "to": "playerID",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "Team",
+          "from": "teamName",
+          "to": "teamName",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        },
+        {
+          "id": 2,
+          "seq": 0,
+          "table": "Series",
+          "from": "seriesID",
+          "to": "seriesID",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_SeriesSquadPlayers_1",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0
+        }
+      ],
+      "row_count": 497
+    },
+    "SeriesTeams": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "seriesID",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "teamName",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "Team",
+          "from": "teamName",
+          "to": "teamName",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "Series",
+          "from": "seriesID",
+          "to": "seriesID",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_SeriesTeams_1",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0
+        }
+      ],
+      "row_count": 230
+    },
+    "Squad": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "squadID",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "teamName",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "squadName",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "format",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": "'All-Format'",
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "playerCount",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": "25",
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "Team",
+          "from": "teamName",
+          "to": "teamName",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_Squad_1",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0
+        }
+      ],
+      "row_count": 10
+    },
+    "SquadSubmission": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "seriesID",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "teamName",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 2
+        },
+        {
+          "cid": 2,
+          "name": "status",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "'pending'",
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "submittedBy",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "updated",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": "datetime('now')",
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "finalizedAt",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "Team",
+          "from": "teamName",
+          "to": "teamName",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "Series",
+          "from": "seriesID",
+          "to": "seriesID",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        },
+        {
+          "id": 2,
+          "seq": 0,
+          "table": "users",
+          "from": "submittedBy",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_SquadSubmission_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0
+        }
+      ],
+      "row_count": 230
+    },
+    "Team": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "teamName",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "country",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "headCoach",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "managerName",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "teamType",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": "National",
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "teamLogo",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "countryLogo",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "flagPath",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_Team_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0
+        }
+      ],
+      "row_count": 11
+    },
+    "app_settings": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "key",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "value",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "updatedBy",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "updated",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": "datetime('now')",
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "users",
+          "from": "updatedBy",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_app_settings_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0
+        }
+      ],
+      "row_count": 2
+    },
+    "audit_log": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "userID",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "action",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "target",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "detail",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "ip",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "created",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": "datetime('now')",
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "ix_audit_log_created",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        }
+      ],
+      "row_count": 1734
+    },
+    "change_log": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "seq",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "entity",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "entityKey",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "action",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "scopeTeam",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "scopeUserID",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "created",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": "datetime('now')",
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "ix_change_log_seq",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        }
+      ],
+      "row_count": 957
+    },
+    "contact_messages": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "name",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "email",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "message",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "created",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "datetime('now')",
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [],
+      "row_count": 3
+    },
+    "invitations": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "tokenHash",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "teamName",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "email",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "createdBy",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "createdAt",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": "datetime('now')",
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "expiresAt",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "usedAt",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "usedBy",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "revokedAt",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "users",
+          "from": "usedBy",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "users",
+          "from": "createdBy",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 2,
+          "seq": 0,
+          "table": "Team",
+          "from": "teamName",
+          "to": "teamName",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "uq_one_open_invite_per_team",
+          "unique": 1,
+          "origin": "c",
+          "partial": 1
+        },
+        {
+          "seq": 1,
+          "name": "sqlite_autoindex_invitations_1",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0
+        }
+      ],
+      "row_count": 10
+    },
+    "schema_version": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "version",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "applied_at",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": "datetime('now')",
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [],
+      "row_count": 14
+    },
+    "sessions": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "tokenHash",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "userID",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "created",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": "datetime('now')",
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "lastSeen",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": "datetime('now')",
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "expiresAt",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "userAgent",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "users",
+          "from": "userID",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "ix_sessions_user",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        },
+        {
+          "seq": 1,
+          "name": "sqlite_autoindex_sessions_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0
+        }
+      ],
+      "row_count": 612
+    },
+    "users": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "fullname",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "email",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "password",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "role",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "'fan'",
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "teamName",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "status",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "'active'",
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "avatarPath",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "created",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": "datetime('now')",
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "lastLogin",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "createdBy",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "users",
+          "from": "createdBy",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "Team",
+          "from": "teamName",
+          "to": "teamName",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "uq_one_active_manager_per_team",
+          "unique": 1,
+          "origin": "c",
+          "partial": 1
+        },
+        {
+          "seq": 1,
+          "name": "sqlite_autoindex_users_1",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0
+        }
+      ],
+      "row_count": 125
+    }
+  },
+  "schema_version_rows": [
+    [
+      1,
+      "2026-10-24 12:30:33"
+    ],
+    [
+      2,
+      "2026-10-24 12:30:33"
+    ],
+    [
+      3,
+      "2026-10-24 12:30:33"
+    ],
+    [
+      4,
+      "2026-10-24 12:30:33"
+    ],
+    [
+      5,
+      "2026-10-24 12:30:33"
+    ],
+    [
+      6,
+      "2026-10-24 12:30:33"
+    ],
+    [
+      7,
+      "2026-10-24 12:30:33"
+    ],
+    [
+      8,
+      "2026-10-24 12:30:33"
+    ],
+    [
+      9,
+      "2026-10-24 12:30:33"
+    ],
+    [
+      10,
+      "2026-10-24 12:30:33"
+    ],
+    [
+      11,
+      "2026-10-25 08:05:45"
+    ],
+    [
+      12,
+      "2026-10-25 09:30:43"
+    ],
+    [
+      13,
+      "2026-10-25 21:04:13"
+    ],
+    [
+      14,
+      "2026-10-26 11:50:39"
+    ]
+  ],
+  "enums": {
+    "users.role": [
+      [
+        "admin",
+        1
+      ],
+      [
+        "fan",
+        120
+      ],
+      [
+        "manager",
+        4
+      ]
+    ],
+    "invitations.status": "[MISSING COLUMN status in invitations]",
+    "audit_log.entity": "[MISSING COLUMN entity in audit_log]",
+    "audit_log.action": [
+      [
+        "INVITE_REVOKE",
+        5
+      ],
+      [
+        "LOGIN_SUCCESS",
+        1013
+      ],
+      [
+        "MANAGER_DELETE",
+        42
+      ],
+      [
+        "MANAGER_INVITE",
+        91
+      ],
+      [
+        "MANAGER_REGISTER",
+        10
+      ],
+      [
+        "MANAGER_REINSTATE",
+        51
+      ],
+      [
+        "MANAGER_REVOKE",
+        53
+      ],
+      [
+        "PLAYER_DELETE",
+        1
+      ],
+      [
+        "PROFILE_UPDATE",
+        61
+      ],
+      [
+        "SERIES_CREATE",
+        154
+      ],
+      [
+        "SERIES_DELETE",
+        63
+      ],
+      [
+        "SERIES_STATUS",
+        56
+      ],
+      [
+        "SETTINGS_UPDATE",
+        3
+      ],
+      [
+        "SQUAD_FINALIZE",
+        9
+      ],
+      [
+        "USER_REGISTER",
+        122
+      ]
+    ],
+    "change_log.entity": [
+      [
+        "invitation",
+        12
+      ],
+      [
+        "managers",
+        242
+      ],
+      [
+        "notification",
+        17
+      ],
+      [
+        "player",
+        1
+      ],
+      [
+        "players",
+        36
+      ],
+      [
+        "series",
+        273
+      ],
+      [
+        "session",
+        14
+      ],
+      [
+        "settings",
+        3
+      ],
+      [
+        "squad",
+        21
+      ],
+      [
+        "squads",
+        116
+      ],
+      [
+        "user",
+        72
+      ],
+      [
+        "users",
+        150
+      ]
+    ],
+    "change_log.action": [
+      [
+        "created",
+        315
+      ],
+      [
+        "deleted",
+        106
+      ],
+      [
+        "draft",
+        88
+      ],
+      [
+        "final",
+        49
+      ],
+      [
+        "invite_revoked",
+        5
+      ],
+      [
+        "invited",
+        79
+      ],
+      [
+        "registered",
+        39
+      ],
+      [
+        "reinstated",
+        39
+      ],
+      [
+        "revoked",
+        39
+      ],
+      [
+        "session_revoked",
+        14
+      ],
+      [
+        "status",
+        46
+      ],
+      [
+        "updated",
+        138
+      ]
+    ]
+  },
+  "password_hash_distribution": {
+    "scrypt:32768:8:1": 14,
+    "pbkdf2:sha256:1000000": 111
+  },
+  "users_columns": [
+    "id",
+    "fullname",
+    "email",
+    "password",
+    "role",
+    "teamName",
+    "status",
+    "avatarPath",
+    "created",
+    "lastLogin",
+    "createdBy"
+  ],
+  "all_users_safe": [
+    {
+      "id": 1,
+      "fullname": "System Admin Updated",
+      "email": "admin@cricket.com",
+      "password": "[REDACTED_HASH]",
+      "role": "admin",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": "images/uploads/avatars/376909b12fec4afa86aaf14d345c5920.jpg",
+      "created": "2026-10-02 06:15:56",
+      "lastLogin": "2026-10-26 17:38:57",
+      "createdBy": null
+    },
+    {
+      "id": 3,
+      "fullname": "Saim Farooq",
+      "email": "sflegend43@gmail.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-02 06:17:25",
+      "lastLogin": "2026-10-25 07:51:51",
+      "createdBy": null
+    },
+    {
+      "id": 11,
+      "fullname": "Attacker",
+      "email": "attacker_1792849960.255092@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-24 13:52:40",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 13,
+      "fullname": "Attacker",
+      "email": "attacker_1792907148.082663@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 05:45:48",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 15,
+      "fullname": "Attacker",
+      "email": "attacker_1792907377.311541@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 05:49:37",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 17,
+      "fullname": "Attacker",
+      "email": "attacker_1792908605.116712@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 06:10:05",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 19,
+      "fullname": "Attacker",
+      "email": "attacker_1792909769.293916@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 06:29:29",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 21,
+      "fullname": "Attacker",
+      "email": "attacker_1792912645.434885@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 07:17:25",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 23,
+      "fullname": "Attacker",
+      "email": "attacker_1792915496.490258@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 08:04:56",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 25,
+      "fullname": "Attacker",
+      "email": "attacker_1792915952.675293@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 08:12:34",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 26,
+      "fullname": "Attacker",
+      "email": "attacker_1792916149.725277@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 08:15:51",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 27,
+      "fullname": "Attacker",
+      "email": "attacker_1792916220.446298@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 08:17:04",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 29,
+      "fullname": "Attacker",
+      "email": "attacker_1792916273.828211@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 08:17:56",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 32,
+      "fullname": "Attacker",
+      "email": "attacker_1792916584.485519@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 08:23:07",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 33,
+      "fullname": "Test Fan",
+      "email": "fan_1792916587.797257@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 08:23:10",
+      "lastLogin": "2026-10-25 08:23:13",
+      "createdBy": null
+    },
+    {
+      "id": 36,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1792916606.459114@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 08:23:29",
+      "lastLogin": "2026-10-25 08:23:31",
+      "createdBy": null
+    },
+    {
+      "id": 37,
+      "fullname": "Attacker",
+      "email": "attacker_1792916647.680114@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 08:24:10",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 38,
+      "fullname": "Test Fan",
+      "email": "fan_1792916651.000673@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 08:24:13",
+      "lastLogin": "2026-10-25 08:24:16",
+      "createdBy": null
+    },
+    {
+      "id": 41,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1792916669.4771@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 08:24:32",
+      "lastLogin": "2026-10-25 08:24:34",
+      "createdBy": null
+    },
+    {
+      "id": 42,
+      "fullname": "Attacker",
+      "email": "attacker_1792916765.29632@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 08:26:07",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 43,
+      "fullname": "Test Fan",
+      "email": "fan_1792916768.333952@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 08:26:10",
+      "lastLogin": "2026-10-25 08:26:13",
+      "createdBy": null
+    },
+    {
+      "id": 46,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1792916786.641745@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 08:26:29",
+      "lastLogin": "2026-10-25 08:26:32",
+      "createdBy": null
+    },
+    {
+      "id": 47,
+      "fullname": "Fan Test",
+      "email": "fan@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 08:28:13",
+      "lastLogin": "2026-10-25 08:29:25",
+      "createdBy": null
+    },
+    {
+      "id": 48,
+      "fullname": "Attacker",
+      "email": "attacker_1792917097.827813@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 08:31:40",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 49,
+      "fullname": "Test Fan",
+      "email": "fan_1792917100.825733@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 08:31:43",
+      "lastLogin": "2026-10-25 08:31:46",
+      "createdBy": null
+    },
+    {
+      "id": 52,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1792917121.605926@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 08:32:04",
+      "lastLogin": "2026-10-25 08:32:07",
+      "createdBy": null
+    },
+    {
+      "id": 53,
+      "fullname": "Attacker",
+      "email": "attacker_1792920930.782926@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 09:35:33",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 54,
+      "fullname": "Test Fan",
+      "email": "fan_1792920933.44616@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 09:35:35",
+      "lastLogin": "2026-10-25 09:35:38",
+      "createdBy": null
+    },
+    {
+      "id": 57,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1792920952.854573@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 09:35:55",
+      "lastLogin": "2026-10-25 09:35:58",
+      "createdBy": null
+    },
+    {
+      "id": 60,
+      "fullname": "Attacker",
+      "email": "attacker_1792938055.353709@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 14:20:56",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 61,
+      "fullname": "Test Fan",
+      "email": "fan_1792938057.198121@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 14:20:58",
+      "lastLogin": "2026-10-25 14:21:00",
+      "createdBy": null
+    },
+    {
+      "id": 64,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1792938067.632198@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 14:21:09",
+      "lastLogin": "2026-10-25 14:21:10",
+      "createdBy": null
+    },
+    {
+      "id": 65,
+      "fullname": "Attacker",
+      "email": "attacker_1792939565.768385@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 14:46:08",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 66,
+      "fullname": "Test Fan",
+      "email": "fan_1792939569.28908@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 14:46:12",
+      "lastLogin": "2026-10-25 14:46:15",
+      "createdBy": null
+    },
+    {
+      "id": 69,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1792939588.437437@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 14:46:32",
+      "lastLogin": "2026-10-25 14:46:35",
+      "createdBy": null
+    },
+    {
+      "id": 70,
+      "fullname": "Pakistan Manager",
+      "email": "manager@pakistan.com",
+      "password": "[REDACTED_HASH]",
+      "role": "manager",
+      "teamName": "Pakistan Cricket Team",
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 14:50:20",
+      "lastLogin": "2026-10-26 17:38:56",
+      "createdBy": 1
+    },
+    {
+      "id": 71,
+      "fullname": "Eng",
+      "email": "manager@england.com",
+      "password": "[REDACTED_HASH]",
+      "role": "manager",
+      "teamName": "England Cricket Team",
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 14:53:21",
+      "lastLogin": "2026-10-26 05:18:12",
+      "createdBy": 1
+    },
+    {
+      "id": 72,
+      "fullname": "India Manager",
+      "email": "manager@india.com",
+      "password": "[REDACTED_HASH]",
+      "role": "manager",
+      "teamName": "Indian Cricket Team",
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 15:26:03",
+      "lastLogin": "2026-10-26 17:38:56",
+      "createdBy": null
+    },
+    {
+      "id": 73,
+      "fullname": "Attacker",
+      "email": "attacker_1792941964.444187@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 15:26:06",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 74,
+      "fullname": "Test Fan",
+      "email": "fan_1792941966.667625@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 15:26:08",
+      "lastLogin": "2026-10-25 15:26:10",
+      "createdBy": null
+    },
+    {
+      "id": 77,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1792941983.325264@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 15:26:25",
+      "lastLogin": "2026-10-25 15:26:28",
+      "createdBy": null
+    },
+    {
+      "id": 78,
+      "fullname": "Attacker",
+      "email": "attacker_1792946721.282742@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 16:45:24",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 79,
+      "fullname": "Test Fan",
+      "email": "fan_1792946725.223389@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 16:45:27",
+      "lastLogin": "2026-10-25 16:45:30",
+      "createdBy": null
+    },
+    {
+      "id": 82,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1792946749.142922@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 16:45:53",
+      "lastLogin": "2026-10-25 16:45:59",
+      "createdBy": null
+    },
+    {
+      "id": 83,
+      "fullname": "Attacker",
+      "email": "attacker_1792947550.754746@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 16:59:13",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 84,
+      "fullname": "Test Fan",
+      "email": "fan_1792947553.548938@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 16:59:16",
+      "lastLogin": "2026-10-25 16:59:18",
+      "createdBy": null
+    },
+    {
+      "id": 87,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1792947568.506353@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 16:59:31",
+      "lastLogin": "2026-10-25 16:59:33",
+      "createdBy": null
+    },
+    {
+      "id": 88,
+      "fullname": "Attacker",
+      "email": "attacker_1792948247.827119@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 17:10:50",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 89,
+      "fullname": "Test Fan",
+      "email": "fan_1792948250.402678@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 17:10:51",
+      "lastLogin": "2026-10-25 17:10:53",
+      "createdBy": null
+    },
+    {
+      "id": 92,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1792948264.093877@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 17:11:06",
+      "lastLogin": "2026-10-25 17:11:08",
+      "createdBy": null
+    },
+    {
+      "id": 93,
+      "fullname": "Attacker",
+      "email": "attacker_1792948755.466642@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 17:19:16",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 94,
+      "fullname": "Test Fan",
+      "email": "fan_1792948757.207655@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 17:19:19",
+      "lastLogin": "2026-10-25 17:19:23",
+      "createdBy": null
+    },
+    {
+      "id": 97,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1792948778.076169@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 17:19:40",
+      "lastLogin": "2026-10-25 17:19:43",
+      "createdBy": null
+    },
+    {
+      "id": 98,
+      "fullname": "Attacker",
+      "email": "attacker_1792950024.908364@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 17:40:27",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 99,
+      "fullname": "Test Fan",
+      "email": "fan_1792950027.287561@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 17:40:28",
+      "lastLogin": "2026-10-25 17:40:30",
+      "createdBy": null
+    },
+    {
+      "id": 102,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1792950038.50007@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 17:40:39",
+      "lastLogin": "2026-10-25 17:40:41",
+      "createdBy": null
+    },
+    {
+      "id": 103,
+      "fullname": "Attacker",
+      "email": "attacker_1792950592.860062@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 17:49:54",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 104,
+      "fullname": "Test Fan",
+      "email": "fan_1792950594.745254@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 17:49:56",
+      "lastLogin": "2026-10-25 17:49:58",
+      "createdBy": null
+    },
+    {
+      "id": 107,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1792950609.208414@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 17:50:11",
+      "lastLogin": "2026-10-25 17:50:13",
+      "createdBy": null
+    },
+    {
+      "id": 108,
+      "fullname": "Attacker",
+      "email": "attacker_1792951378.277857@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 18:02:59",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 109,
+      "fullname": "Test Fan",
+      "email": "fan_1792951379.712591@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 18:03:00",
+      "lastLogin": "2026-10-25 18:03:02",
+      "createdBy": null
+    },
+    {
+      "id": 112,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1792951388.654844@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 18:03:09",
+      "lastLogin": "2026-10-25 18:03:11",
+      "createdBy": null
+    },
+    {
+      "id": 113,
+      "fullname": "Attacker",
+      "email": "attacker_1792953734.747043@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 18:42:16",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 114,
+      "fullname": "Test Fan",
+      "email": "fan_1792953736.356857@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 18:42:17",
+      "lastLogin": "2026-10-25 18:42:19",
+      "createdBy": null
+    },
+    {
+      "id": 117,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1792953747.949175@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 18:42:29",
+      "lastLogin": "2026-10-25 18:42:31",
+      "createdBy": null
+    },
+    {
+      "id": 118,
+      "fullname": "Attacker",
+      "email": "attacker_1792955172.818228@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 19:06:14",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 119,
+      "fullname": "Test Fan",
+      "email": "fan_1792955174.887214@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 19:06:16",
+      "lastLogin": "2026-10-25 19:06:18",
+      "createdBy": null
+    },
+    {
+      "id": 122,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1792955189.121453@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 19:06:30",
+      "lastLogin": "2026-10-25 19:06:32",
+      "createdBy": null
+    },
+    {
+      "id": 123,
+      "fullname": "Attacker",
+      "email": "attacker_1792956757.203258@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 19:32:40",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 124,
+      "fullname": "Test Fan",
+      "email": "fan_1792956760.614495@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 19:32:43",
+      "lastLogin": "2026-10-25 19:32:46",
+      "createdBy": null
+    },
+    {
+      "id": 127,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1792956780.238269@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 19:33:02",
+      "lastLogin": "2026-10-25 19:33:06",
+      "createdBy": null
+    },
+    {
+      "id": 128,
+      "fullname": "Attacker",
+      "email": "attacker_1792957085.30154@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 19:38:09",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 129,
+      "fullname": "Test Fan",
+      "email": "fan_1792957090.165228@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 19:38:15",
+      "lastLogin": "2026-10-25 19:38:20",
+      "createdBy": null
+    },
+    {
+      "id": 132,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1792957122.580778@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 19:38:45",
+      "lastLogin": "2026-10-25 19:38:49",
+      "createdBy": null
+    },
+    {
+      "id": 133,
+      "fullname": "Attacker",
+      "email": "attacker_1792958068.21711@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 19:54:29",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 134,
+      "fullname": "Test Fan",
+      "email": "fan_1792958070.207194@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 19:54:32",
+      "lastLogin": "2026-10-25 19:54:33",
+      "createdBy": null
+    },
+    {
+      "id": 137,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1792958086.2295@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 19:54:48",
+      "lastLogin": "2026-10-25 19:54:50",
+      "createdBy": null
+    },
+    {
+      "id": 138,
+      "fullname": "Attacker",
+      "email": "attacker_1792959568.487515@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 20:19:30",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 139,
+      "fullname": "Test Fan",
+      "email": "fan_1792959571.13191@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 20:19:34",
+      "lastLogin": "2026-10-25 20:19:36",
+      "createdBy": null
+    },
+    {
+      "id": 142,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1792959590.139268@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 20:19:52",
+      "lastLogin": "2026-10-25 20:19:55",
+      "createdBy": null
+    },
+    {
+      "id": 143,
+      "fullname": "Attacker",
+      "email": "attacker_1792960609.381062@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 20:36:51",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 144,
+      "fullname": "Test Fan",
+      "email": "fan_1792960612.146539@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 20:36:54",
+      "lastLogin": "2026-10-25 20:36:57",
+      "createdBy": null
+    },
+    {
+      "id": 147,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1792960632.160702@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-25 20:37:15",
+      "lastLogin": "2026-10-25 20:37:17",
+      "createdBy": null
+    },
+    {
+      "id": 148,
+      "fullname": "Attacker",
+      "email": "attacker_1792984273.841591@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 03:11:17",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 149,
+      "fullname": "Test Fan",
+      "email": "fan_1792984277.599558@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 03:11:20",
+      "lastLogin": "2026-10-26 03:11:23",
+      "createdBy": null
+    },
+    {
+      "id": 152,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1792984293.325325@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 03:11:35",
+      "lastLogin": "2026-10-26 03:11:36",
+      "createdBy": null
+    },
+    {
+      "id": 153,
+      "fullname": "Attacker",
+      "email": "attacker_1792985981.157@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 03:39:43",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 154,
+      "fullname": "Test Fan",
+      "email": "fan_1792985983.283005@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 03:39:45",
+      "lastLogin": "2026-10-26 03:39:47",
+      "createdBy": null
+    },
+    {
+      "id": 157,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1792985996.861787@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 03:39:58",
+      "lastLogin": "2026-10-26 03:40:00",
+      "createdBy": null
+    },
+    {
+      "id": 158,
+      "fullname": "Attacker",
+      "email": "attacker_1792987390.966291@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 04:03:13",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 159,
+      "fullname": "Test Fan",
+      "email": "fan_1792987394.077698@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 04:03:16",
+      "lastLogin": "2026-10-26 04:03:19",
+      "createdBy": null
+    },
+    {
+      "id": 162,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1792987411.583122@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 04:03:34",
+      "lastLogin": "2026-10-26 04:03:36",
+      "createdBy": null
+    },
+    {
+      "id": 163,
+      "fullname": "Attacker",
+      "email": "attacker_1792990792.270417@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 04:59:54",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 164,
+      "fullname": "Test Fan",
+      "email": "fan_1792990795.357915@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 04:59:58",
+      "lastLogin": "2026-10-26 05:00:02",
+      "createdBy": null
+    },
+    {
+      "id": 167,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1792990819.516112@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 05:00:22",
+      "lastLogin": "2026-10-26 05:00:26",
+      "createdBy": null
+    },
+    {
+      "id": 168,
+      "fullname": "Attacker",
+      "email": "attacker_1793008551.891756@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 09:55:53",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 169,
+      "fullname": "Test Fan",
+      "email": "fan_1793008554.034235@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 09:55:55",
+      "lastLogin": "2026-10-26 09:55:57",
+      "createdBy": null
+    },
+    {
+      "id": 172,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1793008566.232948@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 09:56:08",
+      "lastLogin": "2026-10-26 09:56:10",
+      "createdBy": null
+    },
+    {
+      "id": 173,
+      "fullname": "Attacker",
+      "email": "attacker_1793011620.631219@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 10:47:02",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 174,
+      "fullname": "Test Fan",
+      "email": "fan_1793011622.892679@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 10:47:04",
+      "lastLogin": "2026-10-26 10:47:06",
+      "createdBy": null
+    },
+    {
+      "id": 177,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1793011636.504279@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 10:47:18",
+      "lastLogin": "2026-10-26 10:47:20",
+      "createdBy": null
+    },
+    {
+      "id": 178,
+      "fullname": "Attacker",
+      "email": "attacker_1793014829.915631@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 11:40:31",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 179,
+      "fullname": "Test Fan",
+      "email": "fan_1793014832.232041@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 11:40:34",
+      "lastLogin": "2026-10-26 11:40:36",
+      "createdBy": null
+    },
+    {
+      "id": 182,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1793014846.97971@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 11:40:48",
+      "lastLogin": "2026-10-26 11:40:51",
+      "createdBy": null
+    },
+    {
+      "id": 183,
+      "fullname": "Attacker",
+      "email": "attacker_1793015504.445112@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 11:51:46",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 184,
+      "fullname": "Test Fan",
+      "email": "fan_1793015507.041235@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 11:51:49",
+      "lastLogin": "2026-10-26 11:51:51",
+      "createdBy": null
+    },
+    {
+      "id": 187,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1793015521.6981@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 11:52:03",
+      "lastLogin": "2026-10-26 11:52:05",
+      "createdBy": null
+    },
+    {
+      "id": 188,
+      "fullname": "Attacker",
+      "email": "attacker_1793015772.987039@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 11:56:13",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 189,
+      "fullname": "Test Fan",
+      "email": "fan_1793015773.702164@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 11:56:13",
+      "lastLogin": "2026-10-26 11:56:14",
+      "createdBy": null
+    },
+    {
+      "id": 191,
+      "fullname": "Attacker",
+      "email": "attacker_1793016144.994217@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 12:02:27",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 192,
+      "fullname": "Test Fan",
+      "email": "fan_1793016147.629005@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 12:02:29",
+      "lastLogin": "2026-10-26 12:02:32",
+      "createdBy": null
+    },
+    {
+      "id": 194,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1793016162.613903@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 12:02:44",
+      "lastLogin": "2026-10-26 12:02:46",
+      "createdBy": null
+    },
+    {
+      "id": 195,
+      "fullname": "Attacker",
+      "email": "attacker_1793016220.725804@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 12:03:43",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 196,
+      "fullname": "Test Fan",
+      "email": "fan_1793016223.356093@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 12:03:45",
+      "lastLogin": "2026-10-26 12:03:47",
+      "createdBy": null
+    },
+    {
+      "id": 199,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1793016238.60093@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 12:04:00",
+      "lastLogin": "2026-10-26 12:04:02",
+      "createdBy": null
+    },
+    {
+      "id": 200,
+      "fullname": "Attacker",
+      "email": "attacker_1793016429.38889@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 12:07:11",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 201,
+      "fullname": "Test Fan",
+      "email": "fan_1793016431.949282@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 12:07:14",
+      "lastLogin": "2026-10-26 12:07:15",
+      "createdBy": null
+    },
+    {
+      "id": 204,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1793016445.781376@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 12:07:27",
+      "lastLogin": "2026-10-26 12:07:29",
+      "createdBy": null
+    },
+    {
+      "id": 205,
+      "fullname": "Attacker",
+      "email": "attacker_1793018590.03344@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 12:43:17",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 206,
+      "fullname": "Test Fan",
+      "email": "fan_1793018597.916369@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 12:43:22",
+      "lastLogin": "2026-10-26 12:43:27",
+      "createdBy": null
+    },
+    {
+      "id": 209,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1793018630.947116@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 12:43:55",
+      "lastLogin": "2026-10-26 16:54:05",
+      "createdBy": null
+    },
+    {
+      "id": 210,
+      "fullname": "Attacker",
+      "email": "attacker_1793036317.077322@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 17:38:38",
+      "lastLogin": null,
+      "createdBy": null
+    },
+    {
+      "id": 211,
+      "fullname": "Test Fan",
+      "email": "fan_1793036319.20137@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 17:38:40",
+      "lastLogin": "2026-10-26 17:38:42",
+      "createdBy": null
+    },
+    {
+      "id": 212,
+      "fullname": "Australia Manager",
+      "email": "aus_mgr_1793036325@aus.com",
+      "password": "[REDACTED_HASH]",
+      "role": "manager",
+      "teamName": "Australian Cricket Team",
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 17:38:47",
+      "lastLogin": null,
+      "createdBy": 1
+    },
+    {
+      "id": 214,
+      "fullname": "Fan S8",
+      "email": "fan_s8_1793036331.611139@test.com",
+      "password": "[REDACTED_HASH]",
+      "role": "fan",
+      "teamName": null,
+      "status": "active",
+      "avatarPath": null,
+      "created": "2026-10-26 17:38:53",
+      "lastLogin": "2026-10-26 17:38:55",
+      "createdBy": null
+    }
+  ],
+  "total_users": 125
+}

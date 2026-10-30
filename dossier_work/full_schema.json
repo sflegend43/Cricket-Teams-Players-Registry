@@ -1,0 +1,1629 @@
+{
+  "tables": {
+    "Players": {
+      "sql": "CREATE TABLE Players (\n                playerID TEXT PRIMARY KEY,\n                playerName TEXT NOT NULL,\n                playerDOB TEXT NOT NULL,\n                playerNationality TEXT NOT NULL,\n                playerRole TEXT,\n                teamName TEXT,\n                playerPic TEXT, battingStyle TEXT, bowlingStyle TEXT, battingOrder TEXT DEFAULT 'Middle Order', battingPosition TEXT, portraitPath TEXT,\n                FOREIGN KEY (teamName) REFERENCES Team(teamName) ON DELETE SET NULL\n            )",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "playerID",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "playerName",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "playerDOB",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "playerNationality",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "playerRole",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "teamName",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "playerPic",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "battingStyle",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "bowlingStyle",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "battingOrder",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": "'Middle Order'",
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "battingPosition",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 11,
+          "name": "portraitPath",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "Team",
+          "from": "teamName",
+          "to": "teamName",
+          "on_update": "NO ACTION",
+          "on_delete": "SET NULL",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_Players_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0
+        }
+      ],
+      "row_count": 250,
+      "sample": [
+        [
+          "P71DE3F92",
+          "Updated Name",
+          "1994-10-15",
+          "Pakistan",
+          "Batsman",
+          "Pakistan Cricket Team",
+          "Players Pics/Babar Azam.png",
+          "Right-Hand",
+          "Right-arm Off Break",
+          "Top Order",
+          "TOP_ORDER",
+          null
+        ],
+        [
+          "P0004342B",
+          "Shaheen Afridi",
+          "2000-04-06",
+          "Pakistan",
+          "Bowler",
+          "Pakistan Cricket Team",
+          "Players Pics/Shaheen Afridi.png",
+          "Left-Hand",
+          "Left-arm Fast",
+          "Tail",
+          "TAIL",
+          null
+        ],
+        [
+          "P75AF86F9",
+          "Mohammad Rizwan",
+          "1992-06-01",
+          "Pakistan",
+          "WicketKeeper",
+          "Pakistan Cricket Team",
+          "Players Pics/Mohammad Rizwan.png",
+          "Right-Hand",
+          "Right-arm Medium",
+          "Top Order",
+          "TOP_ORDER",
+          null
+        ]
+      ]
+    },
+    "Series": {
+      "sql": "CREATE TABLE Series (\n    seriesID INTEGER PRIMARY KEY AUTOINCREMENT,\n    seriesName TEXT NOT NULL,\n    seriesType TEXT NOT NULL,\n    teamsCount INTEGER NOT NULL DEFAULT 2)",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "seriesID",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "seriesName",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "seriesType",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "teamsCount",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt": "2",
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [],
+      "row_count": 129,
+      "sample": [
+        [
+          67,
+          "Asia Champions Trophy 2026",
+          "Bilateral",
+          2
+        ],
+        [
+          71,
+          "456",
+          "Bilateral",
+          2
+        ],
+        [
+          72,
+          "SA Test Tour",
+          "Bilateral",
+          2
+        ]
+      ]
+    },
+    "SeriesSquadPlayers": {
+      "sql": "CREATE TABLE SeriesSquadPlayers (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                seriesID INTEGER NOT NULL,\n                teamName TEXT NOT NULL,\n                playerID TEXT NOT NULL,\n                isCaptain INTEGER DEFAULT 0,\n                isViceCaptain INTEGER DEFAULT 0,\n                FOREIGN KEY (seriesID) REFERENCES Series(seriesID) ON DELETE CASCADE,\n                FOREIGN KEY (teamName) REFERENCES Team(teamName) ON DELETE CASCADE,\n                FOREIGN KEY (playerID) REFERENCES Players(playerID) ON DELETE CASCADE,\n                UNIQUE(seriesID, teamName, playerID)\n            )",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "seriesID",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "teamName",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "playerID",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "isCaptain",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt": "0",
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "isViceCaptain",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt": "0",
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "Players",
+          "from": "playerID",
+          "to": "playerID",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "Team",
+          "from": "teamName",
+          "to": "teamName",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        },
+        {
+          "id": 2,
+          "seq": 0,
+          "table": "Series",
+          "from": "seriesID",
+          "to": "seriesID",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_SeriesSquadPlayers_1",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0
+        }
+      ],
+      "row_count": 497,
+      "sample": [
+        [
+          844,
+          67,
+          "Pakistan Cricket Team",
+          "P71DE3F92",
+          0,
+          0
+        ],
+        [
+          845,
+          67,
+          "Pakistan Cricket Team",
+          "P0004342B",
+          0,
+          0
+        ],
+        [
+          846,
+          67,
+          "Pakistan Cricket Team",
+          "P75AF86F9",
+          0,
+          0
+        ]
+      ]
+    },
+    "SeriesTeams": {
+      "sql": "CREATE TABLE SeriesTeams (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                seriesID INTEGER NOT NULL,\n                teamName TEXT NOT NULL,\n                FOREIGN KEY (seriesID) REFERENCES Series(seriesID) ON DELETE CASCADE,\n                FOREIGN KEY (teamName) REFERENCES Team(teamName) ON DELETE CASCADE,\n                UNIQUE(seriesID, teamName)\n            )",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "seriesID",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "teamName",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "Team",
+          "from": "teamName",
+          "to": "teamName",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "Series",
+          "from": "seriesID",
+          "to": "seriesID",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_SeriesTeams_1",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0
+        }
+      ],
+      "row_count": 230,
+      "sample": [
+        [
+          154,
+          67,
+          "Pakistan Cricket Team"
+        ],
+        [
+          155,
+          67,
+          "Indian Cricket Team"
+        ],
+        [
+          162,
+          71,
+          "England Cricket Team"
+        ]
+      ]
+    },
+    "Squad": {
+      "sql": "CREATE TABLE Squad (\n    squadID INTEGER PRIMARY KEY AUTOINCREMENT,\n    teamName TEXT NOT NULL UNIQUE,\n    squadName TEXT NOT NULL,\n    format TEXT DEFAULT 'All-Format',\n    playerCount INTEGER DEFAULT 25,\n    FOREIGN KEY (teamName) REFERENCES Team(teamName) ON DELETE CASCADE\n)",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "squadID",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "teamName",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "squadName",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "format",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": "'All-Format'",
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "playerCount",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt": "25",
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "Team",
+          "from": "teamName",
+          "to": "teamName",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_Squad_1",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0
+        }
+      ],
+      "row_count": 10,
+      "sample": [
+        [
+          1,
+          "Afghanistan Cricket Team",
+          "Afghanistan National Squad",
+          "All-Format",
+          25
+        ],
+        [
+          2,
+          "Australian Cricket Team",
+          "Australian National Squad",
+          "All-Format",
+          25
+        ],
+        [
+          3,
+          "Bangladesh Cricket Team",
+          "Bangladesh National Squad",
+          "All-Format",
+          25
+        ]
+      ]
+    },
+    "SquadSubmission": {
+      "sql": "CREATE TABLE SquadSubmission (\n                    seriesID    INTEGER NOT NULL,\n                    teamName    TEXT NOT NULL,\n                    status      TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','draft','final')),\n                    submittedBy INTEGER REFERENCES users(id),\n                    updated     TEXT DEFAULT (datetime('now')),\n                    finalizedAt TEXT,\n                    PRIMARY KEY (seriesID, teamName),\n                    FOREIGN KEY (seriesID) REFERENCES Series(seriesID) ON DELETE CASCADE,\n                    FOREIGN KEY (teamName) REFERENCES Team(teamName) ON DELETE CASCADE\n                )",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "seriesID",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "teamName",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt": null,
+          "pk": 2
+        },
+        {
+          "cid": 2,
+          "name": "status",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt": "'pending'",
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "submittedBy",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "updated",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": "datetime('now')",
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "finalizedAt",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "Team",
+          "from": "teamName",
+          "to": "teamName",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "Series",
+          "from": "seriesID",
+          "to": "seriesID",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        },
+        {
+          "id": 2,
+          "seq": 0,
+          "table": "users",
+          "from": "submittedBy",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_SquadSubmission_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0
+        }
+      ],
+      "row_count": 230,
+      "sample": [
+        [
+          67,
+          "Pakistan Cricket Team",
+          "final",
+          null,
+          "2026-10-25 14:46:26",
+          "2026-10-25 19:46:26"
+        ],
+        [
+          67,
+          "Indian Cricket Team",
+          "pending",
+          null,
+          "2026-10-25 14:46:26",
+          null
+        ],
+        [
+          71,
+          "England Cricket Team",
+          "pending",
+          null,
+          "2026-10-25 14:57:47",
+          null
+        ]
+      ]
+    },
+    "Team": {
+      "sql": "CREATE TABLE Team (\n                teamName TEXT PRIMARY KEY,\n                country TEXT NOT NULL,\n                headCoach TEXT\n            , managerName TEXT, teamType TEXT DEFAULT National, teamLogo TEXT, countryLogo TEXT, flagPath TEXT)",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "teamName",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "country",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "headCoach",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "managerName",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "teamType",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": "National",
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "teamLogo",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "countryLogo",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "flagPath",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_Team_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0
+        }
+      ],
+      "row_count": 11,
+      "sample": [
+        [
+          "Pakistan Cricket Team",
+          "Pakistan",
+          "Mike Hesson",
+          null,
+          "National",
+          null,
+          null,
+          null
+        ],
+        [
+          "Indian Cricket Team",
+          "India",
+          "Gautam Gambhir",
+          null,
+          "National",
+          null,
+          null,
+          null
+        ],
+        [
+          "Australian Cricket Team",
+          "Australia",
+          "Andrew McDonald",
+          null,
+          "National",
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "app_settings": {
+      "sql": "CREATE TABLE app_settings (\n                    key TEXT PRIMARY KEY,\n                    value TEXT,\n                    updatedBy INTEGER REFERENCES users(id),\n                    updated TEXT DEFAULT (datetime('now'))\n                )",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "key",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "value",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "updatedBy",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "updated",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": "datetime('now')",
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "users",
+          "from": "updatedBy",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_app_settings_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0
+        }
+      ],
+      "row_count": 2,
+      "sample": [
+        [
+          "siteName",
+          "CricketStats Pro",
+          1,
+          "2026-10-24 14:20:53"
+        ],
+        [
+          "logoPath",
+          "Neon Cricket Heroes Poster.png",
+          null,
+          "2026-10-24 12:30:33"
+        ]
+      ]
+    },
+    "audit_log": {
+      "sql": "CREATE TABLE audit_log (\n                    id        INTEGER PRIMARY KEY AUTOINCREMENT,\n                    userID    INTEGER,\n                    action    TEXT NOT NULL,\n                    target    TEXT,\n                    detail    TEXT,\n                    ip        TEXT,\n                    created   TEXT DEFAULT (datetime('now'))\n                )",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "userID",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "action",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "target",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "detail",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "ip",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "created",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": "datetime('now')",
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "ix_audit_log_created",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        }
+      ],
+      "row_count": 1734,
+      "sample": [
+        [
+          1,
+          4,
+          "USER_REGISTER",
+          "attacker_1792845309.567088@test.com",
+          "Public fan registration",
+          "127.0.0.1",
+          "2026-10-24 12:35:09"
+        ],
+        [
+          2,
+          1,
+          "LOGIN_SUCCESS",
+          "admin@cricket.com",
+          "User logged in",
+          "127.0.0.1",
+          "2026-10-24 12:35:10"
+        ],
+        [
+          3,
+          1,
+          "PROFILE_UPDATE",
+          "admin@cricket.com",
+          "Name changed to Admin New Name",
+          "127.0.0.1",
+          "2026-10-24 12:35:10"
+        ]
+      ]
+    },
+    "change_log": {
+      "sql": "CREATE TABLE change_log (\n                    seq         INTEGER PRIMARY KEY AUTOINCREMENT,\n                    entity      TEXT NOT NULL,\n                    entityKey   TEXT,\n                    action      TEXT NOT NULL,\n                    scopeTeam   TEXT,\n                    scopeUserID INTEGER,\n                    created     TEXT DEFAULT (datetime('now'))\n                )",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "seq",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "entity",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "entityKey",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "action",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "scopeTeam",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "scopeUserID",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "created",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": "datetime('now')",
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "ix_change_log_seq",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        }
+      ],
+      "row_count": 957,
+      "sample": [
+        [
+          1,
+          "user",
+          "4",
+          "created",
+          null,
+          null,
+          "2026-10-24 12:35:09"
+        ],
+        [
+          2,
+          "user",
+          "1",
+          "updated",
+          null,
+          1,
+          "2026-10-24 12:35:10"
+        ],
+        [
+          3,
+          "invitation",
+          "1",
+          "created",
+          null,
+          null,
+          "2026-10-24 12:35:13"
+        ]
+      ]
+    },
+    "contact_messages": {
+      "sql": "CREATE TABLE contact_messages (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                name TEXT NOT NULL,\n                email TEXT NOT NULL,\n                message TEXT NOT NULL,\n                created TEXT NOT NULL DEFAULT (datetime('now'))\n            )",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "name",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "email",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "message",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "created",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt": "datetime('now')",
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [],
+      "row_count": 3,
+      "sample": [
+        [
+          1,
+          "Test User",
+          "test@example.com",
+          "Awesome registry!",
+          "2026-10-22 19:43:30"
+        ],
+        [
+          2,
+          "Jane Doe",
+          "jane@example.com",
+          "Great website!",
+          "2026-10-22 20:04:25"
+        ],
+        [
+          3,
+          "Saim",
+          "saimqazi043@gmail.com",
+          "1234",
+          "2026-10-24 14:20:10"
+        ]
+      ]
+    },
+    "invitations": {
+      "sql": "CREATE TABLE invitations (\n                    id        INTEGER PRIMARY KEY AUTOINCREMENT,\n                    tokenHash TEXT NOT NULL UNIQUE,\n                    teamName  TEXT NOT NULL REFERENCES Team(teamName),\n                    email     TEXT NOT NULL COLLATE NOCASE,\n                    createdBy INTEGER NOT NULL REFERENCES users(id),\n                    createdAt TEXT DEFAULT (datetime('now')),\n                    expiresAt TEXT NOT NULL,\n                    usedAt    TEXT,\n                    usedBy    INTEGER REFERENCES users(id),\n                    revokedAt TEXT\n                )",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "tokenHash",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "teamName",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "email",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "createdBy",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "createdAt",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": "datetime('now')",
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "expiresAt",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "usedAt",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "usedBy",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "revokedAt",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "users",
+          "from": "usedBy",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "users",
+          "from": "createdBy",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 2,
+          "seq": 0,
+          "table": "Team",
+          "from": "teamName",
+          "to": "teamName",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "uq_one_open_invite_per_team",
+          "unique": 1,
+          "origin": "c",
+          "partial": 1
+        },
+        {
+          "seq": 1,
+          "name": "sqlite_autoindex_invitations_1",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0
+        }
+      ],
+      "row_count": 10,
+      "sample": [
+        [
+          1,
+          "af981748c9268dae0efbba60065e0c949931f2c4ded7ae49900c63b7894a0a9b",
+          "Australia",
+          "aus_mgr@aus.com",
+          1,
+          "2026-10-24 12:35:13",
+          "2026-10-31 17:35:13",
+          "2026-10-24 12:35:14",
+          null,
+          null
+        ],
+        [
+          6,
+          "8d6badf8e743efb793d15c3018f19c5fa5cf7dcd21be6e1570f3682e18545e45",
+          "Pakistan Cricket Team",
+          "saimqazi043@gmail.com",
+          1,
+          "2026-10-25 05:45:05",
+          "2026-11-01 10:45:05",
+          "2026-10-25 05:45:53",
+          null,
+          null
+        ],
+        [
+          34,
+          "fa5eb696ae07b8081445a082d95573a053275465be8cf0661dea6878bc31fbca",
+          "Bangladesh Cricket Team",
+          "bdmanager@test.com",
+          1,
+          "2026-10-25 14:45:48",
+          "2026-10-28 14:45:48",
+          null,
+          null,
+          "2026-10-25 14:54:46"
+        ]
+      ]
+    },
+    "schema_version": {
+      "sql": "CREATE TABLE schema_version (\n                version INTEGER PRIMARY KEY,\n                applied_at TEXT DEFAULT (datetime('now'))\n            )",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "version",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "applied_at",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": "datetime('now')",
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [],
+      "row_count": 14,
+      "sample": [
+        [
+          1,
+          "2026-10-24 12:30:33"
+        ],
+        [
+          2,
+          "2026-10-24 12:30:33"
+        ],
+        [
+          3,
+          "2026-10-24 12:30:33"
+        ]
+      ]
+    },
+    "sessions": {
+      "sql": "CREATE TABLE sessions (\n                    tokenHash TEXT PRIMARY KEY,\n                    userID    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,\n                    created   TEXT DEFAULT (datetime('now')),\n                    lastSeen  TEXT DEFAULT (datetime('now')),\n                    expiresAt TEXT NOT NULL,\n                    userAgent TEXT\n                )",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "tokenHash",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "userID",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "created",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": "datetime('now')",
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "lastSeen",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": "datetime('now')",
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "expiresAt",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "userAgent",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "users",
+          "from": "userID",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "ix_sessions_user",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        },
+        {
+          "seq": 1,
+          "name": "sqlite_autoindex_sessions_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0
+        }
+      ],
+      "row_count": 612,
+      "sample": [
+        [
+          "c289b21e5ff752fc3378d8a99a91ee5b34c21b65055e7ffa8fb3d5751875d737",
+          1,
+          "2026-10-24 12:35:10",
+          "2026-10-24 12:35:10",
+          "2026-10-31 17:35:10",
+          "Werkzeug/3.1.4"
+        ],
+        [
+          "69e17dc31e759f4b475852b667024f97749c336367f1108d16c90186f63d60f4",
+          1,
+          "2026-10-24 12:35:13",
+          "2026-10-24 12:35:13",
+          "2026-10-31 17:35:13",
+          "Werkzeug/3.1.4"
+        ],
+        [
+          "71eb14c2fa9ecd0148905a4575676b139835aefbbcbc14cdd5023fbd642a8837",
+          1,
+          "2026-10-24 12:35:15",
+          "2026-10-24 12:35:15",
+          "2026-10-31 17:35:15",
+          "Werkzeug/3.1.4"
+        ]
+      ]
+    },
+    "users": {
+      "sql": "CREATE TABLE \"users\" (\n                    id          INTEGER PRIMARY KEY AUTOINCREMENT,\n                    fullname    TEXT NOT NULL,\n                    email       TEXT NOT NULL UNIQUE COLLATE NOCASE,\n                    password    TEXT NOT NULL,\n                    role        TEXT NOT NULL DEFAULT 'fan' CHECK (role IN ('fan','manager','admin')),\n                    teamName    TEXT REFERENCES Team(teamName),\n                    status      TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active','revoked')),\n                    avatarPath  TEXT,\n                    created     TEXT DEFAULT (datetime('now')),\n                    lastLogin   TEXT,\n                    createdBy   INTEGER REFERENCES \"users\"(id),\n                    CHECK ((role = 'manager' AND teamName IS NOT NULL)\n                        OR (role <> 'manager' AND teamName IS NULL))\n                )",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "fullname",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "email",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "password",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "role",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt": "'fan'",
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "teamName",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "status",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt": "'active'",
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "avatarPath",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "created",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": "datetime('now')",
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "lastLogin",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "createdBy",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "users",
+          "from": "createdBy",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "Team",
+          "from": "teamName",
+          "to": "teamName",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "uq_one_active_manager_per_team",
+          "unique": 1,
+          "origin": "c",
+          "partial": 1
+        },
+        {
+          "seq": 1,
+          "name": "sqlite_autoindex_users_1",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0
+        }
+      ],
+      "row_count": 125,
+      "sample": [
+        [
+          1,
+          "System Admin Updated",
+          "admin@cricket.com",
+          "scrypt:32768:8:1$yUSF4a2gzq09Yp3W$0a9cc0720427b1078d435cd30afc39be6ee7d49c713bc88072e5a8900b9b315f85be53797542d00508b286f4d849b6f442d0a50f5a8b3e1e7c1c6870e7b169ea",
+          "admin",
+          null,
+          "active",
+          "images/uploads/avatars/376909b12fec4afa86aaf14d345c5920.jpg",
+          "2026-10-02 06:15:56",
+          "2026-10-26 17:38:57",
+          null
+        ],
+        [
+          3,
+          "Saim Farooq",
+          "sflegend43@gmail.com",
+          "scrypt:32768:8:1$zkokS1844XIlXXD7$65f828852bc5a00a8d7be4ea2fc08f636a971587bd687a4fbb58c6b47151b4a1bdca05f3c636e117741b9569e956c7dc0ae3c2bdaac9aa5d8e8e899712d99b89",
+          "fan",
+          null,
+          "active",
+          null,
+          "2026-10-02 06:17:25",
+          "2026-10-25 07:51:51",
+          null
+        ],
+        [
+          11,
+          "Attacker",
+          "attacker_1792849960.255092@test.com",
+          "scrypt:32768:8:1$yEiZKtq51d4Lp5EH$09a09c9a3faea7fad0b475246a970eca303127e38ae8b04f954a0fc2b4bfde3acd257dff2b0a567a6804b299995eb061ee4b6ade292bfc72621b96569c2935de",
+          "fan",
+          null,
+          "active",
+          null,
+          "2026-10-24 13:52:40",
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "triggers": [
+    {
+      "name": "trg_squad_not_locked",
+      "tbl_name": "SeriesSquadPlayers",
+      "sql": "CREATE TRIGGER trg_squad_not_locked\n                BEFORE INSERT ON SeriesSquadPlayers\n                WHEN EXISTS (SELECT 1 FROM SquadSubmission\n                             WHERE seriesID = NEW.seriesID AND teamName = NEW.teamName COLLATE NOCASE\n                               AND status = 'final')\n                BEGIN SELECT RAISE(ABORT,'squad is final and locked'); END"
+    },
+    {
+      "name": "trg_squad_player_in_team",
+      "tbl_name": "SeriesSquadPlayers",
+      "sql": "CREATE TRIGGER trg_squad_player_in_team\n    BEFORE INSERT ON SeriesSquadPlayers\n    WHEN NOT EXISTS (SELECT 1 FROM Players\n                     WHERE playerID = NEW.playerID AND teamName = NEW.teamName COLLATE NOCASE)\n    BEGIN SELECT RAISE(ABORT,'player does not belong to this team'); END"
+    }
+  ],
+  "named_indexes": [
+    {
+      "name": "uq_one_active_manager_per_team",
+      "tbl_name": "users",
+      "sql": "CREATE UNIQUE INDEX uq_one_active_manager_per_team\n                ON users(teamName) WHERE role = 'manager' AND status = 'active'\n            "
+    },
+    {
+      "name": "ix_sessions_user",
+      "tbl_name": "sessions",
+      "sql": "CREATE INDEX ix_sessions_user ON sessions(userID)"
+    },
+    {
+      "name": "uq_one_open_invite_per_team",
+      "tbl_name": "invitations",
+      "sql": "CREATE UNIQUE INDEX uq_one_open_invite_per_team\n                ON invitations(teamName) WHERE usedAt IS NULL AND revokedAt IS NULL\n            "
+    },
+    {
+      "name": "ix_change_log_seq",
+      "tbl_name": "change_log",
+      "sql": "CREATE INDEX ix_change_log_seq ON change_log(seq)"
+    },
+    {
+      "name": "ix_audit_log_created",
+      "tbl_name": "audit_log",
+      "sql": "CREATE INDEX ix_audit_log_created ON audit_log(created DESC)"
+    }
+  ]
+}

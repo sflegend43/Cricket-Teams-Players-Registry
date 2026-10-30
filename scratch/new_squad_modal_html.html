@@ -1,0 +1,41 @@
+            <!-- Squad Selection Stats & Filter Toolbar -->
+            <div class="squad-summary-box">
+                <div class="sum-top-row">
+                    <div class="squad-count-pill" id="ss-count-pill">
+                        <span class="highlight-count tnum" id="ss-selected-count">0</span>
+                        <span class="total-text tnum">/ <span id="ss-max-count">25</span></span>
+                        <span class="min-badge" id="ss-min-badge">Min 11 players</span>
+                    </div>
+                    <div class="squad-quick-actions">
+                        <button type="button" class="btn-pill-action" id="ss-btn-top15" title="Select a balanced 15 (1 keeper, 5 batters, 3 all-rounders, 6 bowlers)">Select Top 15</button>
+                        <button type="button" class="btn-pill-action" id="ss-btn-all" title="Select up to squad maximum">Select All (Max 25)</button>
+                        <button type="button" class="btn-pill-action clear" id="ss-btn-clear" title="Clear selection">Clear</button>
+                    </div>
+                </div>
+
+                <div class="squad-progress-wrap">
+                    <div class="squad-progress-track" id="ss-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0">
+                        <div class="squad-progress-fill" id="ss-progress-fill"></div>
+                    </div>
+                    <div class="squad-progress-labels">
+                        <span class="progress-status-text" id="ss-progress-status">Pick at least 11 players to submit.</span>
+                        <span class="tnum" id="ss-progress-step" style="font-weight:600;">0 / 11 Min</span>
+                    </div>
+                </div>
+
+                <div class="role-mix-strip" id="ss-role-mix-strip"></div>
+            </div>
+
+            <div class="squad-filter-strip">
+                <div class="squad-search-wrap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input type="search" id="ss-player-search" placeholder="Filter roster by player name..." autocomplete="off">
+                </div>
+                <div class="squad-role-tabs" id="ss-role-tabs">
+                    <button type="button" class="role-tab active" data-role="all">All <span class="tab-count" id="ss-cnt-all">0</span></button>
+                    <button type="button" class="role-tab" data-role="batsman">Batters <span class="tab-count" id="ss-cnt-bat">0</span></button>
+                    <button type="button" class="role-tab" data-role="bowler">Bowlers <span class="tab-count" id="ss-cnt-bowl">0</span></button>
+                    <button type="button" class="role-tab" data-role="all-rounder">All-Rounders <span class="tab-count" id="ss-cnt-ar">0</span></button>
+                    <button type="button" class="role-tab" data-role="wicket-keeper">Keepers <span class="tab-count" id="ss-cnt-wk">0</span></button>
+                </div>
+            </div>

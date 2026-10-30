@@ -295,6 +295,94 @@ def apply_migrations(db_path=DB_PATH):
             conn.execute("INSERT INTO schema_version (version) VALUES (10)")
         print("Migration 10 complete.")
 
+    # Migration 11: Canonical status lowercase, series status triggers, squad DB-level guards
+    if current_version < 11:
+        print("Running migration 11: series status triggers and squad DB guards...")
+        with conn:
+            conn.execute("UPDATE Series SET status = LOWER(status)")
+
+            conn.execute('''
+                CREATE TRIGGER IF NOT EXISTS trg_series_status_ins
+                BEFORE INSERT ON Series
+                WHEN NEW.status NOT IN ('upcoming','running','finished')
+                BEGIN SELECT RAISE(ABORT,'invalid series status'); END;
+            ''')
+
+            conn.execute('''
+                CREATE TRIGGER IF NOT EXISTS trg_series_status_upd
+                BEFORE UPDATE OF status ON Series
+                WHEN NEW.status NOT IN ('upcoming','running','finished')
+                BEGIN SELECT RAISE(ABORT,'invalid series status'); END;
+            ''')
+
+            conn.execute('''
+                CREATE TRIGGER IF NOT EXISTS trg_series_terminal
+                BEFORE UPDATE OF status ON Series
+                WHEN OLD.status = 'finished' AND NEW.status <> 'finished'
+                BEGIN SELECT RAISE(ABORT,'finished series is terminal'); END;
+            ''')
+
+            conn.execute("DROP TRIGGER IF EXISTS trg_squad_player_in_team")
+            conn.execute('''
+                CREATE TRIGGER IF NOT EXISTS trg_squad_player_in_team
+                BEFORE INSERT ON SeriesSquadPlayers
+                WHEN NOT EXISTS (SELECT 1 FROM Players
+                                 WHERE playerID = NEW.playerID AND teamName = NEW.teamName COLLATE NOCASE)
+                BEGIN SELECT RAISE(ABORT,'player does not belong to this team'); END;
+            ''')
+
+            conn.execute('''
+                CREATE TRIGGER IF NOT EXISTS trg_squad_not_locked
+                BEFORE INSERT ON SeriesSquadPlayers
+                WHEN EXISTS (SELECT 1 FROM SquadSubmission
+                             WHERE seriesID = NEW.seriesID AND teamName = NEW.teamName COLLATE NOCASE
+                               AND status = 'final')
+                BEGIN SELECT RAISE(ABORT,'squad is final and locked'); END;
+            ''')
+
+            conn.execute("INSERT INTO schema_version (version) VALUES (11)")
+        print("Migration 11 complete.")
+
+    # Migration 12: Remove matchesPlayed, runsScored, wicketsTaken from Players
+    if current_version < 12:
+        print("Running migration 12: dropping matchesPlayed, runsScored, wicketsTaken from Players...")
+        with conn:
+            cols = [r['name'] for r in conn.execute("PRAGMA table_info(Players)").fetchall()]
+            if 'matchesPlayed' in cols:
+                conn.execute("ALTER TABLE Players DROP COLUMN matchesPlayed")
+            if 'runsScored' in cols:
+                conn.execute("ALTER TABLE Players DROP COLUMN runsScored")
+            if 'wicketsTaken' in cols:
+                conn.execute("ALTER TABLE Players DROP COLUMN wicketsTaken")
+            conn.execute("INSERT INTO schema_version (version) VALUES (12)")
+        print("Migration 12 complete.")
+
+    # Migration 13: Remove status, format, and season from Series table & drop status triggers
+    if current_version < 13:
+        print("Running migration 13: removing status, format, season from Series...")
+        with conn:
+            conn.execute("DROP TRIGGER IF EXISTS trg_series_status_ins")
+            conn.execute("DROP TRIGGER IF EXISTS trg_series_status_upd")
+            conn.execute("DROP TRIGGER IF EXISTS trg_series_terminal")
+            cols = [r['name'] for r in conn.execute("PRAGMA table_info(Series)").fetchall()]
+            if 'status' in cols:
+                conn.execute("ALTER TABLE Series DROP COLUMN status")
+            if 'format' in cols:
+                conn.execute("ALTER TABLE Series DROP COLUMN format")
+            if 'season' in cols:
+                conn.execute("ALTER TABLE Series DROP COLUMN season")
+            conn.execute("INSERT INTO schema_version (version) VALUES (13)")
+        print("Migration 13 complete.")
+
+    # Migration 14: Drop notifications table and clean notification change_log entries
+    if current_version < 14:
+        print("Running migration 14: dropping notifications table...")
+        with conn:
+            conn.execute("DROP TABLE IF EXISTS notifications")
+            conn.execute("DELETE FROM change_log WHERE entity = 'notifications'")
+            conn.execute("INSERT INTO schema_version (version) VALUES (14)")
+        print("Migration 14 complete.")
+
     conn.close()
     print("All migrations executed successfully.")
 

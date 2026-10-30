@@ -1,0 +1,1670 @@
+{
+  "index.html": {
+    "title": "Cricket Registry | Dashboard",
+    "ids": [
+      "app-header",
+      "dash-welcome-heading",
+      "dash-user-name",
+      "explore-registry-btn",
+      "kpi-players",
+      "stat-players",
+      "kpi-teams",
+      "stat-teams",
+      "kpi-squads",
+      "stat-squads",
+      "kpi-series",
+      "stat-series",
+      "numbers-title",
+      "art-bg",
+      "art-tr",
+      "art-bc",
+      "bar-players",
+      "bar-teams",
+      "bar-squads",
+      "bar-series",
+      "val-players",
+      "val-teams",
+      "val-squads",
+      "val-series",
+      "leg-players",
+      "leg-teams",
+      "leg-squads",
+      "leg-series",
+      "squadsModal",
+      "squadsTitle",
+      "squads-list",
+      "seriesModal",
+      "seriesTitle",
+      "series-list"
+    ],
+    "buttons": [
+      {
+        "id": "",
+        "type": "button",
+        "text": "&times;",
+        "attrs": "type=\"button\" class=\"modal-close\" data-close=\"squadsModal\" aria-label=\"Close dialog\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "&times;",
+        "attrs": "type=\"button\" class=\"modal-close\" data-close=\"seriesModal\" aria-label=\"Close dialog\""
+      }
+    ],
+    "inputs": [],
+    "forms_count": 0,
+    "inline_script_count": 1,
+    "inline_script_sample": [
+      "if (!localStorage.getItem('cricketUser')) window.location.href = 'landing.html';"
+    ]
+  },
+  "landing.html": {
+    "title": "Cricket Team &amp; Player Registry | Home",
+    "ids": [
+      "app-header",
+      "top",
+      "hero-reg-btn",
+      "hero-login-btn",
+      "about",
+      "inside",
+      "how",
+      "register",
+      "cta-reg-btn",
+      "cta-login-btn",
+      "contactFooterLink",
+      "contactModal",
+      "closeContactModal",
+      "contactForm",
+      "cName",
+      "cEmail",
+      "cMsg",
+      "contactStatus"
+    ],
+    "buttons": [
+      {
+        "id": "closeContactModal",
+        "type": "button",
+        "text": "&times;",
+        "attrs": "class=\"modal-close\" id=\"closeContactModal\" aria-label=\"Close dialog\""
+      },
+      {
+        "id": "",
+        "type": "submit",
+        "text": "Send Message",
+        "attrs": "type=\"submit\" class=\"btn btn-p\" style=\"width:100%;margin-top:8px\""
+      }
+    ],
+    "inputs": [
+      {
+        "tag": "input",
+        "id": "cName",
+        "name": "",
+        "type": "text",
+        "placeholder": "e.g. Alex Smith",
+        "required": true
+      },
+      {
+        "tag": "input",
+        "id": "cEmail",
+        "name": "",
+        "type": "email",
+        "placeholder": "alex@example.com",
+        "required": true
+      },
+      {
+        "tag": "textarea",
+        "id": "cMsg",
+        "name": "",
+        "type": "text",
+        "placeholder": "Tell us how we can help...",
+        "required": true
+      }
+    ],
+    "forms_count": 1,
+    "inline_script_count": 1,
+    "inline_script_sample": [
+      "document.addEventListener('DOMContentLoaded', () => {\n            // Check auth state\n            const currentUser = localStorage.getItem('cricketUser');\n            if (currentUser) {\n              "
+    ]
+  },
+  "login.html": {
+    "title": "Cricket Registry | Login",
+    "ids": [
+      "app-header",
+      "welcome-title",
+      "signin-title",
+      "form-error",
+      "loginForm",
+      "field-email",
+      "email",
+      "email-err",
+      "field-password",
+      "password",
+      "toggle-password",
+      "password-err",
+      "remember",
+      "forgot-btn",
+      "login-btn"
+    ],
+    "buttons": [
+      {
+        "id": "toggle-password",
+        "type": "button",
+        "text": "",
+        "attrs": "type=\"button\" class=\"lg-eye\" id=\"toggle-password\" aria-label=\"Show password\" aria-pressed=\"false\" aria-controls=\"password\""
+      },
+      {
+        "id": "forgot-btn",
+        "type": "button",
+        "text": "Forgot password?",
+        "attrs": "type=\"button\" class=\"lg-link\" id=\"forgot-btn\""
+      },
+      {
+        "id": "login-btn",
+        "type": "submit",
+        "text": "Login",
+        "attrs": "type=\"submit\" class=\"lg-btn lg-btn-pri\" id=\"login-btn\""
+      }
+    ],
+    "inputs": [
+      {
+        "tag": "input",
+        "id": "email",
+        "name": "email",
+        "type": "email",
+        "placeholder": "you@example.com",
+        "required": true
+      },
+      {
+        "tag": "input",
+        "id": "password",
+        "name": "password",
+        "type": "password",
+        "placeholder": "Enter your password",
+        "required": true
+      },
+      {
+        "tag": "input",
+        "id": "remember",
+        "name": "remember",
+        "type": "checkbox",
+        "placeholder": "",
+        "required": false
+      }
+    ],
+    "forms_count": 1,
+    "inline_script_count": 0,
+    "inline_script_sample": []
+  },
+  "signup.html": {
+    "title": "Cricket Registry | Sign Up",
+    "ids": [
+      "app-header",
+      "welcome-title",
+      "signup-title",
+      "form-error",
+      "signupForm",
+      "field-fullname",
+      "fullname",
+      "fullname-err",
+      "field-email",
+      "email",
+      "email-err",
+      "field-password",
+      "password",
+      "password-err",
+      "field-confirm",
+      "confirm",
+      "confirm-err",
+      "signup-btn"
+    ],
+    "buttons": [
+      {
+        "id": "",
+        "type": "button",
+        "text": "",
+        "attrs": "type=\"button\" class=\"lg-eye\" data-toggle-password=\"password\" aria-label=\"Show password\" aria-pressed=\"false\" aria-controls=\"password\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "",
+        "attrs": "type=\"button\" class=\"lg-eye\" data-toggle-password=\"confirm\" aria-label=\"Show password\" aria-pressed=\"false\" aria-controls=\"confirm\""
+      },
+      {
+        "id": "signup-btn",
+        "type": "submit",
+        "text": "Create Account",
+        "attrs": "type=\"submit\" class=\"lg-btn lg-btn-pri\" id=\"signup-btn\""
+      }
+    ],
+    "inputs": [
+      {
+        "tag": "input",
+        "id": "fullname",
+        "name": "fullname",
+        "type": "text",
+        "placeholder": "Your Name",
+        "required": true
+      },
+      {
+        "tag": "input",
+        "id": "email",
+        "name": "email",
+        "type": "email",
+        "placeholder": "you@example.com",
+        "required": true
+      },
+      {
+        "tag": "input",
+        "id": "password",
+        "name": "password",
+        "type": "password",
+        "placeholder": "At least 6 characters",
+        "required": true
+      },
+      {
+        "tag": "input",
+        "id": "confirm",
+        "name": "confirm",
+        "type": "password",
+        "placeholder": "Re-enter your password",
+        "required": true
+      }
+    ],
+    "forms_count": 1,
+    "inline_script_count": 0,
+    "inline_script_sample": []
+  },
+  "register-manager.html": {
+    "title": "Manager Onboarding \u2014 CricketStats Pro",
+    "ids": [
+      "app-header",
+      "loading-box",
+      "error-box",
+      "error-msg",
+      "form-box",
+      "onboard-form",
+      "assigned-team",
+      "invited-email",
+      "fullname",
+      "password",
+      "confirm-password",
+      "form-error",
+      "submit-btn"
+    ],
+    "buttons": [
+      {
+        "id": "submit-btn",
+        "type": "submit",
+        "text": "Activate Manager Account",
+        "attrs": "type=\"submit\" class=\"btn btn-primary\" id=\"submit-btn\" style=\"width: 100%; height: 48px; font-size: 15px;\""
+      }
+    ],
+    "inputs": [
+      {
+        "tag": "input",
+        "id": "assigned-team",
+        "name": "",
+        "type": "text",
+        "placeholder": "",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "invited-email",
+        "name": "",
+        "type": "text",
+        "placeholder": "",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "fullname",
+        "name": "",
+        "type": "text",
+        "placeholder": "e.g. Jason Gillespie",
+        "required": true
+      },
+      {
+        "tag": "input",
+        "id": "password",
+        "name": "",
+        "type": "password",
+        "placeholder": "",
+        "required": true
+      },
+      {
+        "tag": "input",
+        "id": "confirm-password",
+        "name": "",
+        "type": "password",
+        "placeholder": "",
+        "required": true
+      }
+    ],
+    "forms_count": 1,
+    "inline_script_count": 1,
+    "inline_script_sample": [
+      "const params = new URLSearchParams(window.location.search);\n        const token = params.get('token');\n\n        if (!token) {\n            document.getElementById('loading-box').style.display = 'none';"
+    ]
+  },
+  "teams.html": {
+    "title": "Cricket Registry | Teams",
+    "ids": [
+      "app-header",
+      "flash-container",
+      "team-count-label",
+      "add-team-btn",
+      "teams-search",
+      "teams-grid",
+      "addTeamModal",
+      "addTeamTitle",
+      "add-team-form",
+      "t-name",
+      "t-country",
+      "t-type",
+      "t-coach",
+      "t-manager",
+      "t-logo",
+      "t-logo-file",
+      "t-logo-status",
+      "t-logo-preview",
+      "t-country-logo",
+      "t-country-logo-file",
+      "t-country-logo-status",
+      "t-country-logo-preview",
+      "team-error",
+      "team-submit",
+      "editTeamModal",
+      "editTeamTitle",
+      "edit-team-form",
+      "edit-t-original-name",
+      "edit-t-name",
+      "edit-t-country",
+      "edit-t-type",
+      "edit-t-coach",
+      "edit-t-manager",
+      "edit-t-logo",
+      "edit-t-logo-file",
+      "edit-t-logo-status",
+      "edit-t-logo-preview",
+      "edit-t-country-logo",
+      "edit-t-country-logo-file",
+      "edit-t-country-logo-status",
+      "edit-t-country-logo-preview",
+      "edit-team-error",
+      "edit-team-submit",
+      "deleteTeamModal",
+      "deleteTeamTitle",
+      "delete-team-text",
+      "delete-team-confirm"
+    ],
+    "buttons": [
+      {
+        "id": "add-team-btn",
+        "type": "button",
+        "text": "Add Team",
+        "attrs": "type=\"button\" class=\"btn-add-team admin-only\" id=\"add-team-btn\" hidden"
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "&times;",
+        "attrs": "type=\"button\" class=\"modal-close\" data-close=\"addTeamModal\" aria-label=\"Close dialog\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "Cancel",
+        "attrs": "type=\"button\" class=\"btn btn-o btn-sm\" data-close=\"addTeamModal\""
+      },
+      {
+        "id": "team-submit",
+        "type": "submit",
+        "text": "Add Team",
+        "attrs": "type=\"submit\" class=\"btn btn-p btn-sm\" id=\"team-submit\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "&times;",
+        "attrs": "type=\"button\" class=\"modal-close\" data-close=\"editTeamModal\" aria-label=\"Close dialog\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "Cancel",
+        "attrs": "type=\"button\" class=\"btn btn-o btn-sm\" data-close=\"editTeamModal\""
+      },
+      {
+        "id": "edit-team-submit",
+        "type": "submit",
+        "text": "Save Changes",
+        "attrs": "type=\"submit\" class=\"btn btn-p btn-sm\" id=\"edit-team-submit\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "&times;",
+        "attrs": "type=\"button\" class=\"modal-close\" data-close=\"deleteTeamModal\" aria-label=\"Close dialog\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "Cancel",
+        "attrs": "type=\"button\" class=\"btn btn-o btn-sm\" data-close=\"deleteTeamModal\""
+      },
+      {
+        "id": "delete-team-confirm",
+        "type": "button",
+        "text": "Delete",
+        "attrs": "type=\"button\" class=\"btn btn-d btn-sm\" id=\"delete-team-confirm\""
+      }
+    ],
+    "inputs": [
+      {
+        "tag": "input",
+        "id": "teams-search",
+        "name": "",
+        "type": "search",
+        "placeholder": "Search by team, country or coach\u2026",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "t-name",
+        "name": "",
+        "type": "text",
+        "placeholder": "e.g. Pakistan Cricket Team",
+        "required": true
+      },
+      {
+        "tag": "input",
+        "id": "t-country",
+        "name": "",
+        "type": "text",
+        "placeholder": "e.g. Pakistan",
+        "required": true
+      },
+      {
+        "tag": "select",
+        "id": "t-type",
+        "name": "",
+        "type": "select",
+        "placeholder": "",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "t-coach",
+        "name": "",
+        "type": "text",
+        "placeholder": "e.g. Mike Hesson",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "t-manager",
+        "name": "",
+        "type": "text",
+        "placeholder": "e.g. Mansoor Rana",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "t-logo",
+        "name": "",
+        "type": "text",
+        "placeholder": "e.g. images/teams/custom.png or pick local file below",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "t-logo-file",
+        "name": "",
+        "type": "file",
+        "placeholder": "",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "t-country-logo",
+        "name": "",
+        "type": "text",
+        "placeholder": "e.g. https://flagcdn.com/... or pick local file below",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "t-country-logo-file",
+        "name": "",
+        "type": "file",
+        "placeholder": "",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "edit-t-original-name",
+        "name": "",
+        "type": "hidden",
+        "placeholder": "",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "edit-t-name",
+        "name": "",
+        "type": "text",
+        "placeholder": "e.g. Pakistan Cricket Team",
+        "required": true
+      },
+      {
+        "tag": "input",
+        "id": "edit-t-country",
+        "name": "",
+        "type": "text",
+        "placeholder": "e.g. Pakistan",
+        "required": true
+      },
+      {
+        "tag": "select",
+        "id": "edit-t-type",
+        "name": "",
+        "type": "select",
+        "placeholder": "",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "edit-t-coach",
+        "name": "",
+        "type": "text",
+        "placeholder": "e.g. Mike Hesson",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "edit-t-manager",
+        "name": "",
+        "type": "text",
+        "placeholder": "",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "edit-t-logo",
+        "name": "",
+        "type": "text",
+        "placeholder": "e.g. images/teams/custom.png or pick local file below",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "edit-t-logo-file",
+        "name": "",
+        "type": "file",
+        "placeholder": "",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "edit-t-country-logo",
+        "name": "",
+        "type": "text",
+        "placeholder": "e.g. https://flagcdn.com/... or pick local file below",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "edit-t-country-logo-file",
+        "name": "",
+        "type": "file",
+        "placeholder": "",
+        "required": false
+      }
+    ],
+    "forms_count": 2,
+    "inline_script_count": 1,
+    "inline_script_sample": [
+      "if (!localStorage.getItem('cricketUser')) window.location.href = 'landing.html';"
+    ]
+  },
+  "roster.html": {
+    "title": "Cricket Registry | Team Roster",
+    "ids": [
+      "app-header",
+      "flash-container",
+      "back-to-teams",
+      "btn-export-csv",
+      "btn-roster-add-player",
+      "team-header-card",
+      "roster-team-crest",
+      "roster-team-type",
+      "roster-team-ctry-box",
+      "roster-flag-wrap",
+      "roster-team-country",
+      "roster-team-title",
+      "roster-head-coach",
+      "roster-manager-pill",
+      "roster-manager-name",
+      "roster-squad-size",
+      "roster-matching-count",
+      "featured-card",
+      "feat-portrait",
+      "feat-role-badge",
+      "feat-name",
+      "feat-team-ctry",
+      "feat-dob",
+      "feat-bat-style",
+      "feat-bowl-style",
+      "feat-bat-pos",
+      "feat-btn-modal",
+      "roster-search",
+      "roster-sort",
+      "role-count-all",
+      "role-count-batsman",
+      "role-count-bowler",
+      "role-count-allrounder",
+      "role-count-wicketkeeper",
+      "roster-table",
+      "roster-tbody",
+      "playerCardModal",
+      "player-modal-content",
+      "addPlayerModal",
+      "addPlayerTitle",
+      "add-player-form",
+      "ap-name",
+      "ap-role",
+      "ap-dob",
+      "ap-bat",
+      "ap-bowl",
+      "ap-pos",
+      "ap-pic",
+      "ap-error",
+      "ap-submit"
+    ],
+    "buttons": [
+      {
+        "id": "btn-export-csv",
+        "type": "button",
+        "text": "Export CSV",
+        "attrs": "type=\"button\" class=\"btn btn-o btn-sm\" id=\"btn-export-csv\" title=\"Export current squad roster as CSV\""
+      },
+      {
+        "id": "btn-roster-add-player",
+        "type": "button",
+        "text": "Add Player",
+        "attrs": "type=\"button\" class=\"btn btn-p btn-sm admin-only\" id=\"btn-roster-add-player\" hidden"
+      },
+      {
+        "id": "feat-btn-modal",
+        "type": "button",
+        "text": "View Full Player Card",
+        "attrs": "type=\"button\" class=\"btn btn-p btn-full\" id=\"feat-btn-modal\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "All (0)",
+        "attrs": "type=\"button\" class=\"role-pill active\" data-role=\"all\" role=\"tab\" aria-selected=\"true\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "Batsman (0)",
+        "attrs": "type=\"button\" class=\"role-pill\" data-role=\"Batsman\" role=\"tab\" aria-selected=\"false\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "Bowler (0)",
+        "attrs": "type=\"button\" class=\"role-pill\" data-role=\"Bowler\" role=\"tab\" aria-selected=\"false\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "All-Rounder (0)",
+        "attrs": "type=\"button\" class=\"role-pill\" data-role=\"AllRounder\" role=\"tab\" aria-selected=\"false\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "Wicket-Keeper (0)",
+        "attrs": "type=\"button\" class=\"role-pill\" data-role=\"WicketKeeper\" role=\"tab\" aria-selected=\"false\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "&times;",
+        "attrs": "type=\"button\" class=\"modal-close\" data-close=\"playerCardModal\" aria-label=\"Close dialog\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "&times;",
+        "attrs": "type=\"button\" class=\"modal-close\" data-close=\"addPlayerModal\" aria-label=\"Close dialog\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "Cancel",
+        "attrs": "type=\"button\" class=\"btn btn-o btn-sm\" data-close=\"addPlayerModal\""
+      },
+      {
+        "id": "ap-submit",
+        "type": "submit",
+        "text": "Add to Squad",
+        "attrs": "type=\"submit\" class=\"btn btn-p btn-sm\" id=\"ap-submit\""
+      }
+    ],
+    "inputs": [
+      {
+        "tag": "input",
+        "id": "roster-search",
+        "name": "",
+        "type": "search",
+        "placeholder": "Search squad players by name\u2026",
+        "required": false
+      },
+      {
+        "tag": "select",
+        "id": "roster-sort",
+        "name": "",
+        "type": "select",
+        "placeholder": "",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "ap-name",
+        "name": "",
+        "type": "text",
+        "placeholder": "e.g. Shaheen Afridi",
+        "required": true
+      },
+      {
+        "tag": "select",
+        "id": "ap-role",
+        "name": "",
+        "type": "select",
+        "placeholder": "",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "ap-dob",
+        "name": "",
+        "type": "date",
+        "placeholder": "",
+        "required": false
+      },
+      {
+        "tag": "select",
+        "id": "ap-bat",
+        "name": "",
+        "type": "select",
+        "placeholder": "",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "ap-bowl",
+        "name": "",
+        "type": "text",
+        "placeholder": "e.g. Left-arm Fast",
+        "required": false
+      },
+      {
+        "tag": "select",
+        "id": "ap-pos",
+        "name": "",
+        "type": "select",
+        "placeholder": "",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "ap-pic",
+        "name": "",
+        "type": "text",
+        "placeholder": "e.g. images/players/player.png or dummy.png",
+        "required": false
+      }
+    ],
+    "forms_count": 1,
+    "inline_script_count": 1,
+    "inline_script_sample": [
+      "if (!localStorage.getItem('cricketUser')) window.location.href = 'landing.html';"
+    ]
+  },
+  "players.html": {
+    "title": "Cricket Registry | Players",
+    "ids": [
+      "app-header",
+      "flash-container",
+      "player-count-label",
+      "add-player-btn",
+      "searchInput",
+      "countrySelect",
+      "role-filters",
+      "players-grid",
+      "addModal",
+      "addTitle",
+      "add-player-form",
+      "add-name",
+      "add-nat",
+      "add-team",
+      "add-role",
+      "add-dob",
+      "add-bat",
+      "add-bowl",
+      "add-batting-position",
+      "add-error",
+      "add-submit",
+      "editModal",
+      "editTitle",
+      "edit-player-form",
+      "edit-pid",
+      "edit-name",
+      "edit-nat",
+      "edit-role",
+      "edit-dob",
+      "edit-bat",
+      "edit-bowl",
+      "edit-batting-position",
+      "edit-error",
+      "edit-submit",
+      "deleteModal",
+      "deleteTitle",
+      "delete-text",
+      "delete-confirm",
+      "playerCardModal",
+      "player-modal-content"
+    ],
+    "buttons": [
+      {
+        "id": "add-player-btn",
+        "type": "button",
+        "text": "Add Player",
+        "attrs": "type=\"button\" class=\"btn-add-player admin-only\" id=\"add-player-btn\" hidden"
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "All",
+        "attrs": "class=\"filter-chip filter-btn active\" type=\"button\" data-role=\"\" aria-pressed=\"true\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "Batsman",
+        "attrs": "class=\"filter-chip filter-btn\" type=\"button\" data-role=\"Batsman\" aria-pressed=\"false\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "Bowler",
+        "attrs": "class=\"filter-chip filter-btn\" type=\"button\" data-role=\"Bowler\" aria-pressed=\"false\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "All-Rounder",
+        "attrs": "class=\"filter-chip filter-btn\" type=\"button\" data-role=\"AllRounder\" aria-pressed=\"false\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "Wicket-Keeper",
+        "attrs": "class=\"filter-chip filter-btn\" type=\"button\" data-role=\"WicketKeeper\" aria-pressed=\"false\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "&times;",
+        "attrs": "type=\"button\" class=\"modal-close\" data-close=\"addModal\" aria-label=\"Close dialog\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "Cancel",
+        "attrs": "type=\"button\" class=\"btn btn-o btn-sm\" data-close=\"addModal\""
+      },
+      {
+        "id": "add-submit",
+        "type": "submit",
+        "text": "Add Player",
+        "attrs": "type=\"submit\" class=\"btn btn-p btn-sm\" id=\"add-submit\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "&times;",
+        "attrs": "type=\"button\" class=\"modal-close\" data-close=\"editModal\" aria-label=\"Close dialog\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "Cancel",
+        "attrs": "type=\"button\" class=\"btn btn-o btn-sm\" data-close=\"editModal\""
+      },
+      {
+        "id": "edit-submit",
+        "type": "submit",
+        "text": "Save Changes",
+        "attrs": "type=\"submit\" class=\"btn btn-p btn-sm\" id=\"edit-submit\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "&times;",
+        "attrs": "type=\"button\" class=\"modal-close\" data-close=\"deleteModal\" aria-label=\"Close dialog\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "Cancel",
+        "attrs": "type=\"button\" class=\"btn btn-o btn-sm\" data-close=\"deleteModal\""
+      },
+      {
+        "id": "delete-confirm",
+        "type": "button",
+        "text": "Delete",
+        "attrs": "type=\"button\" class=\"btn btn-d btn-sm\" id=\"delete-confirm\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "&times;",
+        "attrs": "type=\"button\" class=\"modal-close\" data-close=\"playerCardModal\" aria-label=\"Close dialog\""
+      }
+    ],
+    "inputs": [
+      {
+        "tag": "input",
+        "id": "searchInput",
+        "name": "",
+        "type": "search",
+        "placeholder": "Search players by name, role or country...",
+        "required": false
+      },
+      {
+        "tag": "select",
+        "id": "countrySelect",
+        "name": "",
+        "type": "select",
+        "placeholder": "",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "add-name",
+        "name": "",
+        "type": "text",
+        "placeholder": "e.g. Babar Azam",
+        "required": true
+      },
+      {
+        "tag": "input",
+        "id": "add-nat",
+        "name": "",
+        "type": "text",
+        "placeholder": "e.g. Pakistan",
+        "required": true
+      },
+      {
+        "tag": "select",
+        "id": "add-team",
+        "name": "",
+        "type": "select",
+        "placeholder": "",
+        "required": false
+      },
+      {
+        "tag": "select",
+        "id": "add-role",
+        "name": "",
+        "type": "select",
+        "placeholder": "",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "add-dob",
+        "name": "",
+        "type": "date",
+        "placeholder": "",
+        "required": false
+      },
+      {
+        "tag": "select",
+        "id": "add-bat",
+        "name": "",
+        "type": "select",
+        "placeholder": "",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "add-bowl",
+        "name": "",
+        "type": "text",
+        "placeholder": "e.g. Right-arm Fast",
+        "required": false
+      },
+      {
+        "tag": "select",
+        "id": "add-batting-position",
+        "name": "",
+        "type": "select",
+        "placeholder": "",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "edit-pid",
+        "name": "",
+        "type": "hidden",
+        "placeholder": "",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "edit-name",
+        "name": "",
+        "type": "text",
+        "placeholder": "",
+        "required": true
+      },
+      {
+        "tag": "input",
+        "id": "edit-nat",
+        "name": "",
+        "type": "text",
+        "placeholder": "",
+        "required": true
+      },
+      {
+        "tag": "select",
+        "id": "edit-role",
+        "name": "",
+        "type": "select",
+        "placeholder": "",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "edit-dob",
+        "name": "",
+        "type": "date",
+        "placeholder": "",
+        "required": false
+      },
+      {
+        "tag": "select",
+        "id": "edit-bat",
+        "name": "",
+        "type": "select",
+        "placeholder": "",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "edit-bowl",
+        "name": "",
+        "type": "text",
+        "placeholder": "e.g. Right-arm Fast",
+        "required": false
+      },
+      {
+        "tag": "select",
+        "id": "edit-batting-position",
+        "name": "",
+        "type": "select",
+        "placeholder": "",
+        "required": false
+      }
+    ],
+    "forms_count": 2,
+    "inline_script_count": 1,
+    "inline_script_sample": [
+      "if (!localStorage.getItem('cricketUser')) window.location.href = 'landing.html';"
+    ]
+  },
+  "series.html": {
+    "title": "Cricket Registry | Series & Tournaments",
+    "ids": [
+      "uj",
+      "star",
+      "f-india",
+      "f-australia",
+      "f-pakistan",
+      "f-newzealand",
+      "f-england",
+      "f-srilanka",
+      "f-bangladesh",
+      "f-afghanistan",
+      "f-southafrica",
+      "f-westindies",
+      "app-header",
+      "flash-container",
+      "sub",
+      "create-series-btn",
+      "q",
+      "grid",
+      "role-hint-note",
+      "toast",
+      "tmsg",
+      "undo",
+      "seriesFormModal",
+      "seriesFormTag",
+      "seriesModalTitle",
+      "series-form",
+      "sf-id",
+      "sf-name-fld",
+      "sf-name",
+      "nameErr",
+      "sf-type",
+      "teamsPanelHeading",
+      "teams-selected-count",
+      "sf-team-search",
+      "sf-select-all-btn",
+      "sf-clear-all-btn",
+      "sf-team-hint",
+      "sf-teams-selector",
+      "sf-submit-btn",
+      "sf-submit-txt",
+      "squadSelectModal",
+      "ss-form-view",
+      "ss-crest-wrap",
+      "ss-team-crest",
+      "ss-series-badge",
+      "squadSelectTitle",
+      "ss-team-info",
+      "ss-team-strong",
+      "ss-selected-count",
+      "ss-max-count",
+      "ss-min-note",
+      "ss-btn-top15",
+      "ss-btn-all",
+      "ss-btn-clear",
+      "ss-progress-track",
+      "ss-progress-fill",
+      "ss-progress-status",
+      "ss-progress-step",
+      "ss-role-mix-strip",
+      "ss-footer-summary",
+      "ss-btn-cancel",
+      "ss-btn-draft",
+      "ss-btn-save",
+      "ss-selected-count-2",
+      "ss-roster-list",
+      "ss-done-view",
+      "ss-done-title",
+      "ss-done-desc",
+      "ss-btn-reopen",
+      "squadViewModal",
+      "sv-close",
+      "sv-title",
+      "sv-series-name",
+      "sv-series-meta",
+      "sv-type-tag",
+      "sv-stat-total",
+      "sv-stat-badge",
+      "sv-seg-meter",
+      "sv-seg-wk",
+      "sv-seg-bat",
+      "sv-seg-ar",
+      "sv-seg-bowl",
+      "sv-roles",
+      "sv-btn-export-csv",
+      "sv-team-tabs",
+      "sv-scroll",
+      "deleteSeriesModal",
+      "deleteSeriesTitle",
+      "del-series-text",
+      "confirm-delete-series-btn"
+    ],
+    "buttons": [
+      {
+        "id": "create-series-btn",
+        "type": "button",
+        "text": "Create Series",
+        "attrs": "class=\"create admin-only\" type=\"button\" id=\"create-series-btn\" hidden"
+      },
+      {
+        "id": "undo",
+        "type": "button",
+        "text": "Undo",
+        "attrs": "type=\"button\" id=\"undo\" hidden"
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "",
+        "attrs": "type=\"button\" class=\"series-dialog-close\" data-close=\"seriesFormModal\" aria-label=\"Close dialog\""
+      },
+      {
+        "id": "sf-select-all-btn",
+        "type": "button",
+        "text": "Select All",
+        "attrs": "type=\"button\" class=\"btn-quick-act\" id=\"sf-select-all-btn\""
+      },
+      {
+        "id": "sf-clear-all-btn",
+        "type": "button",
+        "text": "Clear",
+        "attrs": "type=\"button\" class=\"btn-quick-act\" id=\"sf-clear-all-btn\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "Cancel",
+        "attrs": "type=\"button\" class=\"btn-dialog-cancel\" data-close=\"seriesFormModal\""
+      },
+      {
+        "id": "sf-submit-btn",
+        "type": "submit",
+        "text": "Save Series",
+        "attrs": "type=\"submit\" class=\"btn-dialog-save\" id=\"sf-submit-btn\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "",
+        "attrs": "class=\"squad-select-x\" type=\"button\" data-close=\"squadSelectModal\" aria-label=\"Close dialog\""
+      },
+      {
+        "id": "ss-btn-top15",
+        "type": "button",
+        "text": "Select Top 15",
+        "attrs": "type=\"button\" class=\"btn-pill-action\" id=\"ss-btn-top15\" title=\"Select a balanced 15 (1 keeper, 5 batters, 3 all-rounders, 6 bowlers)\""
+      },
+      {
+        "id": "ss-btn-all",
+        "type": "button",
+        "text": "Select All (Max 25)",
+        "attrs": "type=\"button\" class=\"btn-pill-action\" id=\"ss-btn-all\" title=\"Select up to squad maximum\""
+      },
+      {
+        "id": "ss-btn-clear",
+        "type": "button",
+        "text": "Clear",
+        "attrs": "type=\"button\" class=\"btn-pill-action clear\" id=\"ss-btn-clear\" title=\"Clear selection\""
+      },
+      {
+        "id": "ss-btn-cancel",
+        "type": "button",
+        "text": "Cancel",
+        "attrs": "type=\"button\" class=\"btn-action ghost\" data-close=\"squadSelectModal\" id=\"ss-btn-cancel\""
+      },
+      {
+        "id": "ss-btn-draft",
+        "type": "button",
+        "text": "Save Draft",
+        "attrs": "type=\"button\" class=\"btn-action draft\" id=\"ss-btn-draft\""
+      },
+      {
+        "id": "ss-btn-save",
+        "type": "button",
+        "text": "Finalize &amp; Submit Squad",
+        "attrs": "type=\"button\" class=\"btn-action primary go\" id=\"ss-btn-save\" disabled aria-disabled=\"true\""
+      },
+      {
+        "id": "ss-btn-reopen",
+        "type": "button",
+        "text": "View &amp; Edit Squad",
+        "attrs": "class=\"btn-action primary go\" type=\"button\" id=\"ss-btn-reopen\""
+      },
+      {
+        "id": "sv-close",
+        "type": "button",
+        "text": "",
+        "attrs": "class=\"x\" type=\"button\" data-close=\"squadViewModal\" id=\"sv-close\" aria-label=\"Close dialog\""
+      },
+      {
+        "id": "sv-btn-export-csv",
+        "type": "button",
+        "text": "Copy Squad CSV",
+        "attrs": "type=\"button\" class=\"btn-csv\" id=\"sv-btn-export-csv\" aria-label=\"Copy squad CSV\" style=\"width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;border-radius:10px;border:1px solid #2a3b30;background:rgba(15,23,18,0.7);color:#d6dfd9;font-size:13px;font-weight:600;cursor:pointer;transition:0.2s;\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "&times;",
+        "attrs": "type=\"button\" class=\"modal-close\" data-close=\"deleteSeriesModal\" aria-label=\"Close dialog\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "Cancel",
+        "attrs": "type=\"button\" class=\"btn btn-o btn-sm\" data-close=\"deleteSeriesModal\""
+      },
+      {
+        "id": "confirm-delete-series-btn",
+        "type": "button",
+        "text": "Delete",
+        "attrs": "type=\"button\" class=\"btn btn-d btn-sm\" id=\"confirm-delete-series-btn\""
+      }
+    ],
+    "inputs": [
+      {
+        "tag": "input",
+        "id": "q",
+        "name": "",
+        "type": "search",
+        "placeholder": "Search by series or team name\u2026",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "sf-id",
+        "name": "",
+        "type": "hidden",
+        "placeholder": "",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "sf-name",
+        "name": "",
+        "type": "text",
+        "placeholder": "e.g. ICC Champions Trophy, Asia Cup 2026",
+        "required": true
+      },
+      {
+        "tag": "select",
+        "id": "sf-type",
+        "name": "",
+        "type": "select",
+        "placeholder": "",
+        "required": true
+      },
+      {
+        "tag": "input",
+        "id": "sf-team-search",
+        "name": "",
+        "type": "search",
+        "placeholder": "Search teams by name or country...",
+        "required": false
+      }
+    ],
+    "forms_count": 1,
+    "inline_script_count": 1,
+    "inline_script_sample": [
+      "if (!localStorage.getItem('cricketUser')) window.location.href = 'landing.html';"
+    ]
+  },
+  "admin.html": {
+    "title": "Admin Console \u2014 CricketStats Pro",
+    "ids": [
+      "app-header",
+      "tab-btn-managers",
+      "tab-btn-branding",
+      "panel-managers",
+      "summaryStrip",
+      "statCoveredCount",
+      "statCoveredMeter",
+      "statPendingCount",
+      "statFreeCount",
+      "inviteForm",
+      "fTeam",
+      "invite-team-select",
+      "errTeam",
+      "fEmail",
+      "invite-email-input",
+      "errEmail",
+      "btnInviteSubmit",
+      "inviteResultBox",
+      "resultTitle",
+      "inviteUrlCode",
+      "copyInviteBtn",
+      "mgrWrap",
+      "panel-branding",
+      "fSite",
+      "siteNameCount",
+      "siteNameInput",
+      "errSite",
+      "brandingLogoBox",
+      "logoDrop",
+      "logoFileInput",
+      "fileErr",
+      "dirtyIndicator",
+      "btnSaveBranding",
+      "btnDiscardBranding",
+      "btnResetBranding",
+      "pvNavMark",
+      "pvNavName",
+      "pvDocMark",
+      "pvDocName",
+      "toast"
+    ],
+    "buttons": [
+      {
+        "id": "tab-btn-managers",
+        "type": "button",
+        "text": "Manager Accounts &amp; Invitations",
+        "attrs": "class=\"tab\" role=\"tab\" id=\"tab-btn-managers\" aria-selected=\"true\" aria-controls=\"panel-managers\" type=\"button\" onclick=\"switchTab('managers')\""
+      },
+      {
+        "id": "tab-btn-branding",
+        "type": "button",
+        "text": "Platform Branding",
+        "attrs": "class=\"tab\" role=\"tab\" id=\"tab-btn-branding\" aria-selected=\"false\" aria-controls=\"panel-branding\" type=\"button\" tabindex=\"-1\" onclick=\"switchTab('branding')\""
+      },
+      {
+        "id": "btnInviteSubmit",
+        "type": "submit",
+        "text": "Create Invitation",
+        "attrs": "class=\"btn-action\" type=\"submit\" id=\"btnInviteSubmit\""
+      },
+      {
+        "id": "copyInviteBtn",
+        "type": "button",
+        "text": "Copy Link",
+        "attrs": "class=\"btn-action ghost\" type=\"button\" id=\"copyInviteBtn\" style=\"height: 44px;\""
+      },
+      {
+        "id": "btnSaveBranding",
+        "type": "button",
+        "text": "Save Branding",
+        "attrs": "class=\"btn-action\" type=\"button\" id=\"btnSaveBranding\""
+      },
+      {
+        "id": "btnDiscardBranding",
+        "type": "button",
+        "text": "Discard Changes",
+        "attrs": "class=\"btn-action ghost\" type=\"button\" id=\"btnDiscardBranding\""
+      },
+      {
+        "id": "btnResetBranding",
+        "type": "button",
+        "text": "Reset to Default",
+        "attrs": "class=\"btn-action ghost\" type=\"button\" id=\"btnResetBranding\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "${isRevoking ? 'Click to confirm' : 'Revoke Access",
+        "attrs": "class=\"sm-btn ${isRevoking ? 'confirm' : 'warn'}\" onclick=\"handleRevokeManager(${m.id})\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "Reinstate",
+        "attrs": "class=\"sm-btn primary\" onclick=\"handleReinstateManager(${m.id})\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "${isDeleting ? 'Click to confirm' : 'Delete'}",
+        "attrs": "class=\"sm-btn ${isDeleting ? 'confirm' : 'warn'}\" onclick=\"handleDeleteManager(${m.id})\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "${d} ${cnt}",
+        "attrs": "type=\"button\" class=\"fchip\" data-f=\"${d}\" aria-pressed=\"${invFilter === d}\" onclick=\"setInviteFilter('${d}')\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "Copy Link",
+        "attrs": "type=\"button\" class=\"sm-btn\" onclick=\"copyPendingInvite(${i.id}, '${esc(i.teamName)}')\""
+      },
+      {
+        "id": "",
+        "type": "button",
+        "text": "${isRevoking ? 'Click to confirm' : 'Revoke'}",
+        "attrs": "type=\"button\" class=\"sm-btn ${isRevoking ? 'confirm' : 'warn'}\" onclick=\"handleRevokeInvite(${i.id})\""
+      }
+    ],
+    "inputs": [
+      {
+        "tag": "select",
+        "id": "invite-team-select",
+        "name": "",
+        "type": "select",
+        "placeholder": "",
+        "required": true
+      },
+      {
+        "tag": "input",
+        "id": "invite-email-input",
+        "name": "",
+        "type": "email",
+        "placeholder": "manager@team.com",
+        "required": true
+      },
+      {
+        "tag": "input",
+        "id": "siteNameInput",
+        "name": "",
+        "type": "text",
+        "placeholder": "",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "logoFileInput",
+        "name": "",
+        "type": "file",
+        "placeholder": "",
+        "required": false
+      }
+    ],
+    "forms_count": 1,
+    "inline_script_count": 1,
+    "inline_script_sample": [
+      "// Authentication Guard\n        const user = JSON.parse(localStorage.getItem('cricketUser') || '{}');\n        const token = localStorage.getItem('cricketToken') || user.token;\n\n        if (!token || ("
+    ]
+  },
+  "profile.html": {
+    "title": "User Profile \u2014 CricketStats Pro",
+    "ids": [
+      "app-header",
+      "avatar-container",
+      "avatar-initial",
+      "display-name",
+      "display-role",
+      "avatar-input",
+      "remove-avatar-btn",
+      "profile-form",
+      "fullname-input",
+      "email-input",
+      "role-input",
+      "team-group",
+      "team-input",
+      "save-profile-btn",
+      "admin-console-link",
+      "profile-status",
+      "password-form",
+      "cur-pass-input",
+      "new-pass-input",
+      "pass-status"
+    ],
+    "buttons": [
+      {
+        "id": "remove-avatar-btn",
+        "type": "button",
+        "text": "Remove",
+        "attrs": "type=\"button\" class=\"btn btn-outline\" id=\"remove-avatar-btn\" style=\"font-size: 12px; padding: 6px 12px; border-color: #36423B; color: #98A49C;\""
+      },
+      {
+        "id": "save-profile-btn",
+        "type": "submit",
+        "text": "Save Changes",
+        "attrs": "type=\"submit\" class=\"btn btn-primary\" id=\"save-profile-btn\""
+      },
+      {
+        "id": "",
+        "type": "submit",
+        "text": "Update Password",
+        "attrs": "type=\"submit\" class=\"btn btn-primary\""
+      }
+    ],
+    "inputs": [
+      {
+        "tag": "input",
+        "id": "avatar-input",
+        "name": "",
+        "type": "file",
+        "placeholder": "",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "fullname-input",
+        "name": "",
+        "type": "text",
+        "placeholder": "",
+        "required": true
+      },
+      {
+        "tag": "input",
+        "id": "email-input",
+        "name": "",
+        "type": "email",
+        "placeholder": "",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "role-input",
+        "name": "",
+        "type": "text",
+        "placeholder": "",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "team-input",
+        "name": "",
+        "type": "text",
+        "placeholder": "",
+        "required": false
+      },
+      {
+        "tag": "input",
+        "id": "cur-pass-input",
+        "name": "",
+        "type": "password",
+        "placeholder": "",
+        "required": true
+      },
+      {
+        "tag": "input",
+        "id": "new-pass-input",
+        "name": "",
+        "type": "password",
+        "placeholder": "",
+        "required": true
+      }
+    ],
+    "forms_count": 2,
+    "inline_script_count": 1,
+    "inline_script_sample": [
+      "const user = JSON.parse(localStorage.getItem('cricketUser') || '{}');\n        const token = localStorage.getItem('cricketToken') || user.token;\n        if (!token) {\n            window.location.href ="
+    ]
+  }
+}

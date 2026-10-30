@@ -1,0 +1,1201 @@
+{
+  "python": [
+    {
+      "file": "app.py",
+      "name": "get_current_db_path",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "get_db",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "serve_root",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "serve_landing",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "serve_dashboard",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "serve_roster",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "serve_team_roster_route",
+      "params": "team_name"
+    },
+    {
+      "file": "app.py",
+      "name": "serve_series",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "favicon",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "serve_admin",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "serve_profile",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "serve_register_manager",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "register",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "login",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "logout",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "get_me_profile",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "update_me_profile",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "change_password",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "upload_avatar",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "delete_avatar",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "get_public_settings",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "update_branding_settings",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "upload_branding_logo",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "list_managers",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "invite_manager",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "list_invitations",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "revoke_invitation",
+      "params": "invite_id"
+    },
+    {
+      "file": "app.py",
+      "name": "revoke_manager",
+      "params": "manager_id"
+    },
+    {
+      "file": "app.py",
+      "name": "reinstate_manager",
+      "params": "manager_id"
+    },
+    {
+      "file": "app.py",
+      "name": "delete_manager",
+      "params": "manager_id"
+    },
+    {
+      "file": "app.py",
+      "name": "validate_invitation",
+      "params": "token"
+    },
+    {
+      "file": "app.py",
+      "name": "register_manager",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "list_teams",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "create_team",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "get_team_detail",
+      "params": "name"
+    },
+    {
+      "file": "app.py",
+      "name": "update_team",
+      "params": "name"
+    },
+    {
+      "file": "app.py",
+      "name": "delete_team",
+      "params": "name"
+    },
+    {
+      "file": "app.py",
+      "name": "upload_team_flag",
+      "params": "name"
+    },
+    {
+      "file": "app.py",
+      "name": "normalize_batting_pos",
+      "params": "val"
+    },
+    {
+      "file": "app.py",
+      "name": "display_batting_pos",
+      "params": "val"
+    },
+    {
+      "file": "app.py",
+      "name": "player_scope",
+      "params": "user"
+    },
+    {
+      "file": "app.py",
+      "name": "list_players",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "create_player",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "get_player",
+      "params": "pid"
+    },
+    {
+      "file": "app.py",
+      "name": "update_player",
+      "params": "pid"
+    },
+    {
+      "file": "app.py",
+      "name": "delete_player",
+      "params": "pid"
+    },
+    {
+      "file": "app.py",
+      "name": "upload_player_portrait",
+      "params": "pid"
+    },
+    {
+      "file": "app.py",
+      "name": "reassign_player",
+      "params": "pid"
+    },
+    {
+      "file": "app.py",
+      "name": "can_view_squad",
+      "params": "user, team_name, sub_status"
+    },
+    {
+      "file": "app.py",
+      "name": "clean_player_ids",
+      "params": "raw"
+    },
+    {
+      "file": "app.py",
+      "name": "save_squad",
+      "params": "conn, actor, series_id, raw_ids, final"
+    },
+    {
+      "file": "app.py",
+      "name": "list_series",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "create_series",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "get_series_detail",
+      "params": "series_id"
+    },
+    {
+      "file": "app.py",
+      "name": "update_series",
+      "params": "series_id"
+    },
+    {
+      "file": "app.py",
+      "name": "delete_series",
+      "params": "series_id"
+    },
+    {
+      "file": "app.py",
+      "name": "get_own_squad",
+      "params": "series_id"
+    },
+    {
+      "file": "app.py",
+      "name": "save_own_squad_draft",
+      "params": "series_id"
+    },
+    {
+      "file": "app.py",
+      "name": "submit_own_squad_final",
+      "params": "series_id"
+    },
+    {
+      "file": "app.py",
+      "name": "view_series_squad_readonly",
+      "params": "series_id, team_name"
+    },
+    {
+      "file": "app.py",
+      "name": "manager_squad_requests",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "issue_events_ticket",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "events_stream",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "generate_events",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "poll_changes",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "stats_overview",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "list_squads",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "handle_contact",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "admin_seed",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "dev_reset",
+      "params": ""
+    },
+    {
+      "file": "app.py",
+      "name": "serve_file",
+      "params": "path"
+    },
+    {
+      "file": "rbac.py",
+      "name": "register_db_path_getter",
+      "params": "func"
+    },
+    {
+      "file": "rbac.py",
+      "name": "new_conn",
+      "params": "db_path=None"
+    },
+    {
+      "file": "rbac.py",
+      "name": "write_txn",
+      "params": "db_path=None"
+    },
+    {
+      "file": "rbac.py",
+      "name": "__init__",
+      "params": "self, message, status=400, **extra"
+    },
+    {
+      "file": "rbac.py",
+      "name": "json_body",
+      "params": ""
+    },
+    {
+      "file": "rbac.py",
+      "name": "str_field",
+      "params": "data, key, *, required=True, max_len=200"
+    },
+    {
+      "file": "rbac.py",
+      "name": "email_field",
+      "params": "data, key='email'"
+    },
+    {
+      "file": "rbac.py",
+      "name": "password_field",
+      "params": "data, key='password'"
+    },
+    {
+      "file": "rbac.py",
+      "name": "hash_password",
+      "params": "pw"
+    },
+    {
+      "file": "rbac.py",
+      "name": "is_throttled",
+      "params": "key, max_attempts=5, window_sec=60"
+    },
+    {
+      "file": "rbac.py",
+      "name": "reset_throttle",
+      "params": "key"
+    },
+    {
+      "file": "rbac.py",
+      "name": "public_user",
+      "params": "user_dict"
+    },
+    {
+      "file": "rbac.py",
+      "name": "hash_token",
+      "params": "raw_token"
+    },
+    {
+      "file": "rbac.py",
+      "name": "create_session",
+      "params": "conn, user_id, user_agent=None"
+    },
+    {
+      "file": "rbac.py",
+      "name": "resolve_session",
+      "params": "conn, raw_token"
+    },
+    {
+      "file": "rbac.py",
+      "name": "revoke_session",
+      "params": "conn, raw_token"
+    },
+    {
+      "file": "rbac.py",
+      "name": "revoke_all_sessions",
+      "params": "conn, user_id, except_token=None"
+    },
+    {
+      "file": "rbac.py",
+      "name": "record_change",
+      "params": "conn, entity, entity_key, action, scope_team=None, scope_user_id=None"
+    },
+    {
+      "file": "rbac.py",
+      "name": "record_audit",
+      "params": "conn, user_id, action, target=None, detail=None, ip=None"
+    },
+    {
+      "file": "rbac.py",
+      "name": "access",
+      "params": "*allowed_roles, public=False"
+    },
+    {
+      "file": "rbac.py",
+      "name": "decorator",
+      "params": "f"
+    },
+    {
+      "file": "rbac.py",
+      "name": "wrapper",
+      "params": "*args, **kwargs"
+    },
+    {
+      "file": "rbac.py",
+      "name": "assert_rbac_policies",
+      "params": "app"
+    },
+    {
+      "file": "rbac.py",
+      "name": "setup_rbac",
+      "params": "app, get_db_func"
+    },
+    {
+      "file": "rbac.py",
+      "name": "_api_error",
+      "params": "e"
+    },
+    {
+      "file": "rbac.py",
+      "name": "_integrity",
+      "params": "e"
+    },
+    {
+      "file": "rbac.py",
+      "name": "resolve_auth_context",
+      "params": ""
+    },
+    {
+      "file": "rbac.py",
+      "name": "set_security_headers",
+      "params": "response"
+    },
+    {
+      "file": "migrations.py",
+      "name": "get_db",
+      "params": "db_path=DB_PATH"
+    },
+    {
+      "file": "migrations.py",
+      "name": "apply_migrations",
+      "params": "db_path=DB_PATH"
+    },
+    {
+      "file": "media.py",
+      "name": "process_and_save_image",
+      "params": "file_storage, kind='avatar'"
+    }
+  ],
+  "javascript": [
+    {
+      "file": "navbar.js",
+      "name": "icon",
+      "params": "name, size"
+    },
+    {
+      "file": "navbar.js",
+      "name": "esc",
+      "params": "v"
+    },
+    {
+      "file": "navbar.js",
+      "name": "getUser",
+      "params": null
+    },
+    {
+      "file": "navbar.js",
+      "name": "getToken",
+      "params": null
+    },
+    {
+      "file": "navbar.js",
+      "name": "fetchSettings",
+      "params": null
+    },
+    {
+      "file": "navbar.js",
+      "name": "appRoute",
+      "params": null
+    },
+    {
+      "file": "navbar.js",
+      "name": "linkHtml",
+      "params": "l, activeHref"
+    },
+    {
+      "file": "navbar.js",
+      "name": "linksHtml",
+      "params": "list"
+    },
+    {
+      "file": "navbar.js",
+      "name": "publicActions",
+      "params": null
+    },
+    {
+      "file": "navbar.js",
+      "name": "render",
+      "params": null
+    },
+    {
+      "file": "navbar.js",
+      "name": "logout",
+      "params": null
+    },
+    {
+      "file": "navbar.js",
+      "name": "wire",
+      "params": null
+    },
+    {
+      "file": "shell.js",
+      "name": "getUser",
+      "params": null
+    },
+    {
+      "file": "shell.js",
+      "name": "logout",
+      "params": null
+    },
+    {
+      "file": "shell.js",
+      "name": "esc",
+      "params": "value"
+    },
+    {
+      "file": "shell.js",
+      "name": "toast",
+      "params": "message, type"
+    },
+    {
+      "file": "auth.js",
+      "name": "showError",
+      "params": "msg"
+    },
+    {
+      "file": "auth.js",
+      "name": "validate",
+      "params": "form"
+    },
+    {
+      "file": "auth.js",
+      "name": "submit",
+      "params": "form, btn, idleLabel, busyLabel, run"
+    },
+    {
+      "file": "signup.js",
+      "name": "showError",
+      "params": "msg"
+    },
+    {
+      "file": "signup.js",
+      "name": "setFieldError",
+      "params": "f, msg"
+    },
+    {
+      "file": "signup.js",
+      "name": "setBusy",
+      "params": "busy"
+    },
+    {
+      "file": "teams.js",
+      "name": "authHeaders",
+      "params": null
+    },
+    {
+      "file": "teams.js",
+      "name": "isAdmin",
+      "params": null
+    },
+    {
+      "file": "teams.js",
+      "name": "teamCrestUrl",
+      "params": "name"
+    },
+    {
+      "file": "teams.js",
+      "name": "flagUrl",
+      "params": "team"
+    },
+    {
+      "file": "teams.js",
+      "name": "flagImg",
+      "params": "team"
+    },
+    {
+      "file": "teams.js",
+      "name": "crestImg",
+      "params": "team"
+    },
+    {
+      "file": "teams.js",
+      "name": "openModal",
+      "params": "id"
+    },
+    {
+      "file": "teams.js",
+      "name": "closeModal",
+      "params": "id"
+    },
+    {
+      "file": "teams.js",
+      "name": "showError",
+      "params": "msg"
+    },
+    {
+      "file": "teams.js",
+      "name": "showEditError",
+      "params": "msg"
+    },
+    {
+      "file": "teams.js",
+      "name": "setupLocalFilePicker",
+      "params": "fileInputId, textInputId, statusId, previewId"
+    },
+    {
+      "file": "teams.js",
+      "name": "updatePreview",
+      "params": "url"
+    },
+    {
+      "file": "teams.js",
+      "name": "onload",
+      "params": "e"
+    },
+    {
+      "file": "teams.js",
+      "name": "loadTeams",
+      "params": null
+    },
+    {
+      "file": "teams.js",
+      "name": "rosterFor",
+      "params": "teamName"
+    },
+    {
+      "file": "teams.js",
+      "name": "renderTeams",
+      "params": null
+    },
+    {
+      "file": "teams.js",
+      "name": "addTeam",
+      "params": null
+    },
+    {
+      "file": "teams.js",
+      "name": "openEditModal",
+      "params": "team"
+    },
+    {
+      "file": "teams.js",
+      "name": "saveEditTeam",
+      "params": null
+    },
+    {
+      "file": "teams.js",
+      "name": "openDeleteModal",
+      "params": "team"
+    },
+    {
+      "file": "teams.js",
+      "name": "confirmDelete",
+      "params": null
+    },
+    {
+      "file": "roster.js",
+      "name": "authHeaders",
+      "params": null
+    },
+    {
+      "file": "roster.js",
+      "name": "isAdmin",
+      "params": null
+    },
+    {
+      "file": "roster.js",
+      "name": "getTeamParam",
+      "params": null
+    },
+    {
+      "file": "roster.js",
+      "name": "teamCrestUrl",
+      "params": "name"
+    },
+    {
+      "file": "roster.js",
+      "name": "flagUrl",
+      "params": "team"
+    },
+    {
+      "file": "roster.js",
+      "name": "crestImg",
+      "params": "team"
+    },
+    {
+      "file": "roster.js",
+      "name": "loadRosterPage",
+      "params": null
+    },
+    {
+      "file": "roster.js",
+      "name": "showErrorState",
+      "params": "title, message"
+    },
+    {
+      "file": "roster.js",
+      "name": "renderTeamHeader",
+      "params": null
+    },
+    {
+      "file": "roster.js",
+      "name": "updateRoleCounts",
+      "params": null
+    },
+    {
+      "file": "roster.js",
+      "name": "renderFeaturedPlayer",
+      "params": "p"
+    },
+    {
+      "file": "roster.js",
+      "name": "onerror",
+      "params": ""
+    },
+    {
+      "file": "roster.js",
+      "name": "renderRosterTable",
+      "params": null
+    },
+    {
+      "file": "roster.js",
+      "name": "pick",
+      "params": null
+    },
+    {
+      "file": "roster.js",
+      "name": "exportRosterCSV",
+      "params": null
+    },
+    {
+      "file": "roster.js",
+      "name": "openModal",
+      "params": "id"
+    },
+    {
+      "file": "roster.js",
+      "name": "closeModal",
+      "params": "id"
+    },
+    {
+      "file": "roster.js",
+      "name": "detailedPlayerCard",
+      "params": "p"
+    },
+    {
+      "file": "roster.js",
+      "name": "openPlayerModal",
+      "params": "p"
+    },
+    {
+      "file": "roster.js",
+      "name": "closePlayerModal",
+      "params": null
+    },
+    {
+      "file": "roster.js",
+      "name": "openAddModal",
+      "params": null
+    },
+    {
+      "file": "roster.js",
+      "name": "closeAddModal",
+      "params": null
+    },
+    {
+      "file": "roster.js",
+      "name": "saveAddPlayer",
+      "params": null
+    },
+    {
+      "file": "players.js",
+      "name": "formatBattingPosition",
+      "params": "val"
+    },
+    {
+      "file": "players.js",
+      "name": "toBattingPositionCode",
+      "params": "val"
+    },
+    {
+      "file": "players.js",
+      "name": "teamCrestUrl",
+      "params": "name"
+    },
+    {
+      "file": "players.js",
+      "name": "authHeaders",
+      "params": null
+    },
+    {
+      "file": "players.js",
+      "name": "flagUrl",
+      "params": "nat"
+    },
+    {
+      "file": "players.js",
+      "name": "flagImg",
+      "params": "nat, cls"
+    },
+    {
+      "file": "players.js",
+      "name": "isAdmin",
+      "params": null
+    },
+    {
+      "file": "players.js",
+      "name": "isManager",
+      "params": null
+    },
+    {
+      "file": "players.js",
+      "name": "canEdit",
+      "params": "p"
+    },
+    {
+      "file": "players.js",
+      "name": "openModal",
+      "params": "id"
+    },
+    {
+      "file": "players.js",
+      "name": "closeModal",
+      "params": "id"
+    },
+    {
+      "file": "players.js",
+      "name": "showError",
+      "params": "id, msg"
+    },
+    {
+      "file": "players.js",
+      "name": "loadPlayers",
+      "params": null
+    },
+    {
+      "file": "players.js",
+      "name": "clearFilters",
+      "params": null
+    },
+    {
+      "file": "players.js",
+      "name": "applyFilters",
+      "params": null
+    },
+    {
+      "file": "players.js",
+      "name": "statsRow",
+      "params": "p"
+    },
+    {
+      "file": "players.js",
+      "name": "openPlayerModal",
+      "params": "p"
+    },
+    {
+      "file": "players.js",
+      "name": "playerCard",
+      "params": "p"
+    },
+    {
+      "file": "players.js",
+      "name": "detailedPlayerCard",
+      "params": "p"
+    },
+    {
+      "file": "players.js",
+      "name": "renderPlayers",
+      "params": "grouped"
+    },
+    {
+      "file": "players.js",
+      "name": "openAddModal",
+      "params": null
+    },
+    {
+      "file": "players.js",
+      "name": "submitAdd",
+      "params": null
+    },
+    {
+      "file": "players.js",
+      "name": "openEditModal",
+      "params": "p"
+    },
+    {
+      "file": "players.js",
+      "name": "submitEdit",
+      "params": null
+    },
+    {
+      "file": "players.js",
+      "name": "openDeleteModal",
+      "params": "p"
+    },
+    {
+      "file": "players.js",
+      "name": "confirmDelete",
+      "params": null
+    },
+    {
+      "file": "series.js",
+      "name": "authHeaders",
+      "params": null
+    },
+    {
+      "file": "series.js",
+      "name": "say",
+      "params": "m, undo"
+    },
+    {
+      "file": "series.js",
+      "name": "getTeamCrest",
+      "params": "teamName, customLogo"
+    },
+    {
+      "file": "series.js",
+      "name": "getCountryFlag",
+      "params": "country, customCountryLogo"
+    },
+    {
+      "file": "series.js",
+      "name": "renderTeamMedal",
+      "params": "teamName, country, logo, countryLogo"
+    },
+    {
+      "file": "series.js",
+      "name": "getSquadStatusKey",
+      "params": "squadStatus, squadCount"
+    },
+    {
+      "file": "series.js",
+      "name": "getRoleBadgeClass",
+      "params": "role"
+    },
+    {
+      "file": "series.js",
+      "name": "openModal",
+      "params": "id"
+    },
+    {
+      "file": "series.js",
+      "name": "closeModal",
+      "params": "id"
+    },
+    {
+      "file": "series.js",
+      "name": "init",
+      "params": null
+    },
+    {
+      "file": "series.js",
+      "name": "setupEventListeners",
+      "params": null
+    },
+    {
+      "file": "series.js",
+      "name": "loadTeams",
+      "params": null
+    },
+    {
+      "file": "series.js",
+      "name": "loadSeries",
+      "params": null
+    },
+    {
+      "file": "series.js",
+      "name": "renderTabs",
+      "params": null
+    },
+    {
+      "file": "series.js",
+      "name": "getFilteredSeries",
+      "params": null
+    },
+    {
+      "file": "series.js",
+      "name": "teamRow",
+      "params": "x, t, userRole, managedTeam"
+    },
+    {
+      "file": "series.js",
+      "name": "card",
+      "params": "x, userRole, managedTeam"
+    },
+    {
+      "file": "series.js",
+      "name": "renderSeriesGrid",
+      "params": null
+    },
+    {
+      "file": "series.js",
+      "name": "getActiveRule",
+      "params": null
+    },
+    {
+      "file": "series.js",
+      "name": "updateTeamsCounterAndHint",
+      "params": "isSubmitted"
+    },
+    {
+      "file": "series.js",
+      "name": "clearFormErrors",
+      "params": null
+    },
+    {
+      "file": "series.js",
+      "name": "openCreateSeriesModal",
+      "params": null
+    },
+    {
+      "file": "series.js",
+      "name": "openEditSeriesModal",
+      "params": "seriesId"
+    },
+    {
+      "file": "series.js",
+      "name": "renderFilteredTeams",
+      "params": null
+    },
+    {
+      "file": "series.js",
+      "name": "toggleTeam",
+      "params": ""
+    },
+    {
+      "file": "series.js",
+      "name": "renderTeamsMultiSelector",
+      "params": "preSelectedTeamNames"
+    },
+    {
+      "file": "series.js",
+      "name": "handleSeriesFormSubmit",
+      "params": "e"
+    },
+    {
+      "file": "series.js",
+      "name": "openDeleteModal",
+      "params": "seriesId"
+    },
+    {
+      "file": "series.js",
+      "name": "handleConfirmDelete",
+      "params": null
+    },
+    {
+      "file": "series.js",
+      "name": "handleUndoDelete",
+      "params": null
+    },
+    {
+      "file": "series.js",
+      "name": "openSquadSelectorModal",
+      "params": "seriesId, teamName"
+    },
+    {
+      "file": "series.js",
+      "name": "getFilteredRoster",
+      "params": null
+    },
+    {
+      "file": "series.js",
+      "name": "updateSquadSelectorView",
+      "params": null
+    },
+    {
+      "file": "series.js",
+      "name": "renderSquadRosterList",
+      "params": null
+    },
+    {
+      "file": "series.js",
+      "name": "togglePlayerSelection",
+      "params": "playerID, isSelected, rowElement"
+    },
+    {
+      "file": "series.js",
+      "name": "handleSaveSquad",
+      "params": "isFinal = true"
+    },
+    {
+      "file": "series.js",
+      "name": "bustSvg",
+      "params": "teamName, w, visible = false"
+    },
+    {
+      "file": "series.js",
+      "name": "normalizeRole",
+      "params": "role"
+    },
+    {
+      "file": "series.js",
+      "name": "sortSquadList",
+      "params": "list"
+    },
+    {
+      "file": "series.js",
+      "name": "openSquadViewModal",
+      "params": "seriesId"
+    },
+    {
+      "file": "series.js",
+      "name": "renderSquadViewTeams",
+      "params": null
+    },
+    {
+      "file": "series.js",
+      "name": "renderSquadViewContent",
+      "params": null
+    },
+    {
+      "file": "series.js",
+      "name": "handleExportSquadCSV",
+      "params": null
+    },
+    {
+      "file": "series.js",
+      "name": "done",
+      "params": ""
+    },
+    {
+      "file": "series.js",
+      "name": "fb",
+      "params": ""
+    }
+  ]
+}

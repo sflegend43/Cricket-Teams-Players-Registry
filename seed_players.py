@@ -307,9 +307,8 @@ for pid, name, dob, nat, bat, bowl, role, order_ in players:
     pic_path = f"Players Pics/{name}.png"
     conn.execute("""
         INSERT OR REPLACE INTO Players
-            (playerID, playerName, playerDOB, playerNationality, playerRole, battingStyle, bowlingStyle, battingOrder, playerPic,
-             matchesPlayed, runsScored, wicketsTaken)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, 0)
+            (playerID, playerName, playerDOB, playerNationality, playerRole, battingStyle, bowlingStyle, battingOrder, playerPic)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
     """, (pid, name, dob, nat, role, bat, bowl, order_, pic_path))
 
 conn.commit()

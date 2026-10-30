@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>System Administration — Console</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cabinet+Grotesk:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #070B08;
+            --panel: #0D1510;
+            --panel-2: #121C16;
+            --field: #090F0B;
+            --line: #1E2B22;
+            --line-2: #283A2E;
+            --fg: #F3F7F1;
+            --muted: #98A89D;
+            --lime: #B4FF2C;
+            --lime-soft: rgba(180, 255, 44, 0.12);
+            --lime-line: rgba(180, 255, 44, 0.42);
+            --amber: #FFB84D;
+            --danger: #FF7B7B;
+            --grey: #8A9A90;
+            --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            color-scheme: dark;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--fg);
+            font-family: var(--font);
+            font-size: 14.5px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            padding: 16px 20px 80px;
+        }
+        a { color: inherit; text-decoration: none; }
+        svg { display: block; }
+        button, input, select { font: inherit; color: inherit; }
+        :focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; border-radius: 10px; }
+        [hidden] { display: none !important; }
+        .page { max-width: 1240px; margin: 0 auto; display: grid; gap: 24px; }
+        .tnum { font-variant-numeric: tabular-nums; }
+
+        /* Navigation Mockup */
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 10px 20px;
+            border-radius: 999px;
+            border: 1px solid var(--lime-line);
+            background: linear-gradient(180deg, #0A100C, #070B08);
+            box-shadow: 0 0 28px rgba(180, 255, 44, 0.08);
+        }
+        .brand { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 700; white-space: nowrap; }
+        .brand .mark { width: 38px; height: 38px; border-radius: 12px; background: var(--lime); color: #0A100C; display: grid; place-items: center; flex-shrink: 0; overflow: hidden; }
+        .brand .mark img { width: 100%; height: 100%; object-fit: cover; }
+        .brand b { color: var(--lime); font-weight: 700; }
+        .links { display: flex; align-items: center; gap: 6px; margin-inline: auto; }
+        .links a { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; color: #CDD7D0; font-weight: 500; font-size: 14px; transition: 0.2s; }
+        .links a svg { width: 18px; height: 18px; }
+        .links a:hover { color: var(--fg); background: var(--panel-2); }
+        .user-actions { display: flex; align-items: center; gap: 10px; }
+        .pillbtn { display: flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+        .pillbtn:hover { border-color: var(--lime); color: var(--lime); }
+        .pillbtn.on { background: var(--lime); border-color: var(--lime); color: #0A100C; box-shadow: 0 0 20px rgba(180, 255, 44, 0.25); }
+        .me { display: flex; align-items: center; gap: 10px; padding: 4px 14px 4px 4px; border-radius: 999px; border: 1px solid var(--line-2); }
+        .me .av { width: 32px; height: 32px; border-radius: 50%; background: var(--lime); color: #0A100C; display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+        .me b { display: block; font-size: 13.5px; font-weight: 600; line-height: 1.15; }
+        .me small { color: var(--muted); font-size: 11.5px; }
+
+        /* Headings & Tabs */
+        .head { position: relative; isolation: isolate; }
+        .head::before { content: ""; position: absolute; z-index: -1; left: -60px; top: -40px; width: 500px; height: 180px; background: radial-gradient(closest-side, rgba(180, 255, 44, 0.08), transparent); pointer-events: none; }
+        .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--lime); }
+        .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 10px var(--lime); }
+        .head h1 { margin: 8px 0 6px; font-family: 'Cabinet Grotesk', var(--font); font-size: clamp(30px, 4.2vw, 44px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 900; }
+        .head h1 span { color: var(--lime); }
+        .head p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+        .tabs { display: flex; gap: 6px; padding: 5px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); width: max-content; max-width: 100%; overflow-x: auto; }
+        .tab { display: inline-flex; align-items: center; gap: 9px; height: 42px; padding: 0 18px; border-radius: 10px; border: 0; background: transparent; color: #C5D2C9; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: 0.2s; }
+        .tab svg { width: 18px; height: 18px; }
+        .tab:hover { color: var(--fg); background: var(--panel-2); }
+        .tab[aria-selected="true"] { background: var(--lime); color: #0A100C; font-weight: 700; box-shadow: 0 0 20px rgba(180, 255, 44, 0.22); }
+
+        /* Cards */
+        .stack { display: grid; gap: 24px; }
+        .card { border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(180deg, var(--panel), #080D0A); padding: 24px; min-width: 0; }
+        .card h2 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
+        .card .lead { margin: 4px 0 0; color: var(--muted); font-size: 14px; max-width: 70ch; }
+        .chead { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+
+        /* Summary Strip */
+        .strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+        .stat { display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 16px; border: 1px solid var(--line); background: linear-gradient(180deg, var(--panel), #080D0A); }
+        .stat .ic { width: 46px; height: 46px; border-radius: 13px; border: 1px solid var(--lime-line); background: var(--lime-soft); color: var(--lime); display: grid; place-items: center; flex-shrink: 0; }
+        .stat .ic svg { width: 22px; height: 22px; }
+        .stat b { display: block; font-size: 26px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
+        .stat span { display: block; margin-top: 3px; font-size: 13px; color: var(--muted); }
+        .meter { height: 5px; border-radius: 4px; background: #18221B; margin-top: 8px; overflow: hidden; }
+        .meter i { display: block; height: 100%; background: var(--lime); border-radius: 4px; box-shadow: 0 0 8px rgba(180, 255, 44, 0.45); }
+
+        /* Form Controls */
+        .invite { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 14px; align-items: end; }
+        .fld label { display: block; margin-bottom: 7px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #A4B2A9; }
+        .ctl { position: relative; }
+        .input { width: 100%; height: 48px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--field); font-size: 14.5px; outline: none; transition: 0.2s; appearance: none; -webkit-appearance: none; }
+        .input::placeholder { color: #58675F; }
+        .input:hover { border-color: #384A3E; }
+        .input:focus { border-color: var(--lime); box-shadow: 0 0 0 3px var(--lime-soft); }
+        select.input { padding-right: 42px; cursor: pointer; }
+        select.input option { background: #0E1611; color: var(--fg); }
+        select.input option:disabled { color: #667A6D; }
+        .ctl .chev { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; pointer-events: none; color: #9FB1A5; }
+        .fld.bad .input { border-color: var(--danger); box-shadow: 0 0 0 3px rgba(255, 123, 123, 0.14); }
+        .err { display: none; margin: 6px 0 0; font-size: 12.5px; color: var(--danger); }
+        .fld.bad .err { display: block; }
+        .btn { height: 48px; padding: 0 22px; border-radius: 12px; border: 0; background: var(--lime); color: #0A100C; font-size: 14.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 9px; white-space: nowrap; transition: 0.2s; box-shadow: 0 0 20px rgba(180, 255, 44, 0.18); }
+        .btn:hover { transform: translateY(-1px); box-shadow: 0 0 28px rgba(180, 255, 44, 0.35); }
+        .btn svg { width: 18px; height: 18px; }
+        .btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line-2); box-shadow: none; }
+        .btn.ghost:hover { border-color: var(--lime-line); color: var(--lime); transform: none; }
+        .btn[disabled] { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+        .rules { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 16px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 13px; }
+        .rules li { display: flex; align-items: center; gap: 7px; }
+        .rules li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--lime); }
+
+        .result { margin-top: 18px; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--lime-line); background: rgba(180, 255, 44, 0.05); display: grid; gap: 10px; }
+        .result b { font-size: 15px; color: var(--lime); }
+        .result .row { display: flex; gap: 10px; flex-wrap: wrap; }
+        .result code { flex: 1; min-width: 220px; padding: 11px 14px; border-radius: 10px; background: var(--field); border: 1px solid var(--line-2); font-size: 13px; color: #D6F7A0; overflow-wrap: anywhere; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+        .result small { color: var(--muted); font-size: 12.5px; }
+
+        /* Tables */
+        .tw { overflow-x: auto; margin: 0 -4px; padding: 0 4px; }
+        table { width: 100%; border-collapse: collapse; min-width: 740px; }
+        th { padding: 12px 16px; text-align: left; font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #A4B2A9; font-weight: 700; background: var(--panel-2); }
+        th:first-child { border-radius: 10px 0 0 10px; } th:last-child { border-radius: 0 10px 10px 0; text-align: right; }
+        td { padding: 14px 16px; border-bottom: 1px solid var(--line); font-size: 14px; vertical-align: middle; }
+        td:last-child { text-align: right; white-space: nowrap; }
+        tr:last-child td { border-bottom: 0; }
+        tr:hover td { background: rgba(180, 255, 44, 0.02); }
+        td .t { font-weight: 600; color: var(--fg); }
+        td .sub { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; }
+        .muted { color: var(--muted); }
+        .pill { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--grey); }
+        .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+        .pill[data-s="Active"], .pill[data-s="active"], .pill[data-s="RUNNING"] { color: var(--lime); border-color: var(--lime-line); background: var(--lime-soft); }
+        .pill[data-s="Pending"], .pill[data-s="UPCOMING"] { color: var(--amber); border-color: rgba(255, 184, 77, 0.45); background: rgba(255, 184, 77, 0.08); }
+        .pill[data-s="Revoked"], .pill[data-s="Expired"] { color: var(--danger); border-color: rgba(255, 123, 123, 0.4); background: rgba(255, 123, 123, 0.07); }
+        .pill[data-s="Used"], .pill[data-s="FINISHED"] { color: #8FD1FF; border-color: rgba(143, 209, 255, 0.35); background: rgba(143, 209, 255, 0.07); }
+        .acts { display: inline-flex; gap: 8px; }
+        .sm { height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line-2); background: transparent; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px; }
+        .sm svg { width: 14px; height: 14px; }
+        .sm:hover { border-color: var(--lime-line); color: var(--lime); }
+        .sm.warn:hover, .sm.confirm { border-color: rgba(255, 123, 123, 0.6); color: var(--danger); }
+        .sm.confirm { background: rgba(255, 123, 123, 0.12); }
+        .sm.primary { background: var(--lime); color: #0A100C; border-color: var(--lime); }
+        .dash { color: #586A5F; }
+        .empty { padding: 34px 16px; text-align: center; color: var(--muted); border: 1px dashed var(--line-2); border-radius: 14px; }
+        .empty b { display: block; color: var(--fg); margin-bottom: 4px; font-size: 15px; }
+        .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+        .fchip { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 5px 0 12px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; font-size: 13px; font-weight: 500; cursor: pointer; transition: 0.2s; }
+        .fchip span { min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--panel-2); color: var(--muted); font-size: 11.5px; font-weight: 700; display: grid; place-items: center; }
+        .fchip:hover { border-color: var(--lime-line); }
+        .fchip[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: #0A100C; font-weight: 700; }
+        .fchip[aria-pressed="true"] span { background: #0A100C; color: var(--lime); }
+
+        /* Branding */
+        .brand-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 24px; align-items: start; }
+        .sep { height: 1px; background: var(--line); margin: 22px 0; }
+        .count { float: right; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted); font-size: 12px; }
+        .logo-row { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+        .logo-box { width: 88px; height: 88px; border-radius: 20px; border: 1px solid var(--line-2); background: var(--field); display: grid; place-items: center; overflow: hidden; flex-shrink: 0; color: var(--lime); }
+        .logo-box img { width: 100%; height: 100%; object-fit: cover; }
+        .logo-box.def { background: var(--lime); color: #0A100C; border-color: var(--lime); }
+        .logo-box svg { width: 40px; height: 40px; }
+        .drop { flex: 1; min-width: 240px; padding: 18px; border-radius: 14px; border: 1.5px dashed var(--line-2); background: rgba(13, 21, 16, 0.6); cursor: pointer; display: grid; gap: 4px; transition: 0.2s; }
+        .drop:hover, .drop.over { border-color: var(--lime); background: var(--lime-soft); }
+        .drop b { font-size: 14.5px; }
+        .drop span { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+        .drop input { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; }
+        .drop:focus-within { outline: 2px solid var(--lime); outline-offset: 3px; }
+        .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+        .dirty { display: none; align-items: center; gap: 8px; margin-top: 14px; color: var(--amber); font-size: 13px; font-weight: 500; }
+        .dirty.show { display: flex; }
+        .dirty::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
+        .pv { position: sticky; top: 16px; }
+        .pv h3 { margin: 0 0 4px; font-size: 17px; font-weight: 700; }
+        .pv p { margin: 0 0 16px; color: var(--muted); font-size: 13.5px; }
+        .tag { display: inline-block; margin-bottom: 8px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+        .mock { border: 1px solid var(--lime-line); border-radius: 999px; padding: 10px 16px; background: linear-gradient(180deg, #0A100C, #070B08); display: flex; align-items: center; gap: 12px; overflow: hidden; }
+        .mock .brand { font-size: 17px; }
+        .mock .brand .mark { width: 32px; height: 32px; border-radius: 10px; }
+        .mock .dots { margin-left: auto; display: flex; gap: 5px; }
+        .mock .dots i { width: 26px; height: 6px; border-radius: 3px; background: #1C2820; }
+        .mock-doc { margin-top: 14px; border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; align-items: center; gap: 12px; background: var(--panel); }
+        .mock-doc .mark { width: 40px; height: 40px; border-radius: 11px; background: var(--lime); color: #0A100C; display: grid; place-items: center; overflow: hidden; flex-shrink: 0; }
+        .mock-doc .mark img { width: 100%; height: 100%; object-fit: cover; }
+        .mock-doc b { display: block; font-size: 14.5px; }
+        .mock-doc small { color: var(--muted); font-size: 12px; }
+
+        .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); padding: 11px 20px; border-radius: 999px; background: #101A13; border: 1px solid var(--lime-line); font-size: 13.5px; opacity: 0; pointer-events: none; transition: 0.25s ease; max-width: calc(100vw - 32px); text-align: center; z-index: 100; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+        @media (max-width: 1024px) {
+            .brand-grid { grid-template-columns: minmax(0, 1fr); }
+            .pv { position: static; }
+        }
+        @media (max-width: 880px) {
+            .nav { flex-wrap: wrap; border-radius: 24px; padding: 12px 16px; gap: 12px; }
+            .links { order: 3; width: 100%; margin: 0; overflow-x: auto; padding-bottom: 2px; }
+            .user-actions { margin-left: auto; }
+            .invite { grid-template-columns: minmax(0, 1fr); }
+            .invite .btn { width: 100%; }
+            .strip { grid-template-columns: minmax(0, 1fr); }
+        }
+        @media (max-width: 640px) {
+            .pillbtn span, .me div { display: none; }
+            .pillbtn { padding: 9px; }
+            .me { padding: 4px; }
+            .card { padding: 18px 16px; border-radius: 16px; }
+            .tabs { width: 100%; }
+            .tab { flex: 1; justify-content: center; padding: 0 10px; font-size: 13px; }
+            table { min-width: 0; }
+            thead { display: none; }
+            table, tbody, tr, td { display: block; width: 100%; }
+            tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+            tr:last-child { border-bottom: 0; }
+            td { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 6px 0; border: 0; text-align: right !important; }
+            td::before { content: attr(data-l); color: var(--muted); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; text-align: left; flex-shrink: 0; }
+            td.nolabel::before { display: none; }
+            td.nolabel { justify-content: flex-start; text-align: left !important; }
+            td:last-child { white-space: normal; }
+            .tw { margin: 0; padding: 0; }
+            .btn.ghost, .btns .btn { flex: 1; }
+        }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    </style>
+</head>
+<body>
+
+<div class="page">
+    <!-- Navbar Preview Mockup -->
+    <header class="nav">
+        <a class="brand" href="#" aria-label="Site home">
+            <span class="mark" id="navMark">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <circle cx="12" cy="12" r="9"/><path d="M5.5 18.5 18.5 5.5M9 21l12-12"/>
+                </svg>
+            </span>
+            <span class="nm" id="navName"></span>
+        </a>
+        <nav class="links" aria-label="Main navigation">
+            <a href="index.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                    <rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>
+                </svg>
+                Dashboard
+            </a>
+            <a href="players.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/>
+                </svg>
+                Players
+            </a>
+            <a href="teams.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14.2c2.4 0 4 1.7 4 4.2"/>
+                </svg>
+                Teams
+            </a>
+            <a href="series.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/>
+                </svg>
+                Series
+            </a>
+        </nav>
+        <div class="user-actions">
+            <button class="pillbtn on" type="button" aria-current="page">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>
+                </svg>
+                <span>Console</span>
+            </button>
+            <div class="me"><span class="av">A</span><div><b>System Admin</b><small>Admin</small></div></div>
+            <button class="pillbtn" type="button" onclick="location.href='index.html'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M14 8l4 4-4 4M18 12H9"/>
+                </svg>
+                <span>Exit</span>
+            </button>
+        </div>
+    </header>
+
+    <section class="head">
+        <div>
+            <span class="eyebrow">Admin console</span>
+            <h1>System <span>Administration</span></h1>
+            <p>Manage team managers, invitations, platform branding, and tournament lifecycles.</p>
+        </div>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="Administration sections">
+        <button class="tab" role="tab" id="t-mgr" aria-selected="true" aria-controls="p-mgr" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M17 8v6M14 11h6"/>
+            </svg>
+            Manager Accounts &amp; Invitations
+        </button>
+        <button class="tab" role="tab" id="t-brand" aria-selected="false" aria-controls="p-brand" type="button" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .8-1.7 1.8-1.7H16a5 5 0 0 0 5-5c0-3.9-4-7-9-7Z"/>
+                <circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/>
+            </svg>
+            Platform Branding
+        </button>
+        <button class="tab" role="tab" id="t-tourn" aria-selected="false" aria-controls="p-tourn" type="button" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.45 1-1 1H8c-.55 0-1 .45-1 1v3h10v-3c0-.55-.45-1-1-1h-1c-.55 0-1-.45-1-1v-2.34M7 4h10v6c0 2.76-2.24 5-5 5s-5-2.24-5-5V4Z"/>
+            </svg>
+            Series &amp; Tournaments Status
+        </button>
+    </div>
+
+    <!-- ===== TAB 1: Managers ===== -->
+    <section id="p-mgr" role="tabpanel" aria-labelledby="t-mgr" class="stack">
+        <div class="strip" id="strip"></div>
+
+        <div class="card">
+            <div class="chead">
+                <div>
+                    <h2>Invite Team Manager</h2>
+                    <p class="lead">Create a secure, single-use invitation link tied to one team. The manager opens the link to set up their account.</p>
+                </div>
+            </div>
+            <form class="invite" id="inviteForm" novalidate>
+                <div class="fld" id="fTeam">
+                    <label for="team">Team</label>
+                    <div class="ctl">
+                        <select class="input" id="team"></select>
+                        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </div>
+                    <p class="err">Choose a team.</p>
+                </div>
+                <div class="fld" id="fEmail">
+                    <label for="email">Manager email</label>
+                    <input class="input" id="email" type="email" inputmode="email" placeholder="manager@team.com" autocomplete="off">
+                    <p class="err">Enter a valid email address.</p>
+                </div>
+                <button class="btn" type="submit">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 20 4l-4 16-4.5-6.5L4 12Z"/><path d="m11.5 13.5 4.5-6"/></svg>
+                    Create Invitation
+                </button>
+            </form>
+            <ul class="rules">
+                <li>One link works once</li>
+                <li>Expires after 7 days</li>
+                <li>One active manager or pending invite per team</li>
+            </ul>
+            <div class="result" id="result" hidden>
+                <b id="resultT"></b>
+                <div class="row">
+                    <code id="link"></code>
+                    <button class="btn ghost" type="button" id="copy" style="height:44px">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>
+                        Copy link
+                    </button>
+                </div>
+                <small>Send this link to the manager directly. Copy and save it now, as single-use invitation tokens cannot be retrieved after leaving.</small>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="chead">
+                <div>
+                    <h2>Active Team Managers</h2>
+                    <p class="lead">Each team can have one manager. Revoking access blocks sign-in and frees the team for a new invitation.</p>
+                </div>
+            </div>
+            <div class="tw" id="mgrWrap"></div>
+        </div>
+    </section>
+
+    <!-- ===== TAB 2: Branding ===== -->
+    <section id="p-brand" role="tabpanel" aria-labelledby="t-brand" hidden>
+        <div class="brand-grid">
+            <div class="card">
+                <div class="chead" style="margin-bottom:20px">
+                    <div>
+                        <h2>Global Branding Settings</h2>
+                        <p class="lead">Set the platform name and logo shown in every navbar, sign-in page and document header.</p>
+                    </div>
+                </div>
+                <div class="fld" id="fSite">
+                    <label for="siteName">Site name <span class="count tnum" id="cnt">0 / 40</span></label>
+                    <input class="input" id="siteName" type="text" maxlength="40" autocomplete="off">
+                    <p class="err">Enter a site name (1 to 40 characters).</p>
+                </div>
+                <div class="sep"></div>
+                <div class="fld">
+                    <label>Site logo</label>
+                    <div class="logo-row">
+                        <div class="logo-box def" id="logoBox"></div>
+                        <label class="drop" id="drop">
+                            <input type="file" id="file" accept="image/png,image/jpeg,image/webp">
+                            <b>Upload new logo</b>
+                            <span>PNG, JPG or WebP, up to 2 MB. Square images look best. Click or drop a file here.</span>
+                        </label>
+                    </div>
+                    <p class="err" id="fileErr" style="display:none"></p>
+                </div>
+                <div class="dirty" id="dirty">You have unsaved changes.</div>
+                <div class="btns">
+                    <button class="btn" type="button" id="save">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5V4Z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>
+                        Save Branding
+                    </button>
+                    <button class="btn ghost" type="button" id="discard">Discard changes</button>
+                    <button class="btn ghost" type="button" id="reset">Reset to default</button>
+                </div>
+            </div>
+
+            <aside class="card pv" aria-label="Live preview">
+                <h3>Live preview</h3>
+                <p>This is how your changes will look. Nothing changes for other users until you save.</p>
+                <span class="tag">Navbar</span>
+                <div class="mock"><span class="brand"><span class="mark" id="pvMark"></span><span class="nm" id="pvName"></span></span><span class="dots"><i></i><i></i><i></i></span></div>
+                <div style="height:18px"></div>
+                <span class="tag">Document header</span>
+                <div class="mock-doc"><span class="mark" id="pvDoc"></span><div><b id="pvDocName"></b><small>Official platform document</small></div></div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- ===== TAB 3: Tournaments ===== -->
+    <section id="p-tourn" role="tabpanel" aria-labelledby="t-tourn" hidden>
+        <div class="card">
+            <div class="chead">
+                <div>
+                    <h2>Series &amp; Tournaments Lifecycle Guard</h2>
+                    <p class="lead">Review squad finalization status across all participating teams and manage tournament progression.</p>
+                </div>
+            </div>
+            <div class="tw" id="tournWrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Series Name</th>
+                            <th>Format</th>
+                            <th>Teams</th>
+                            <th>Squads Status</th>
+                            <th>Series Status</th>
+                            <th style="text-align: right;">Lifecycle Controls</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-l="Series" class="nolabel"><span class="t">Champions Trophy 2026</span></td>
+                            <td data-l="Format" class="muted">ODI</td>
+                            <td data-l="Teams">8 Teams</td>
+                            <td data-l="Squads"><span style="color:var(--lime);font-weight:600;">8 / 8 Finalized</span></td>
+                            <td data-l="Status"><span class="pill" data-s="RUNNING">RUNNING</span></td>
+                            <td data-l="Actions"><button class="sm" style="border-color:var(--lime);color:var(--lime)">Mark Finished</button></td>
+                        </tr>
+                        <tr>
+                            <td data-l="Series" class="nolabel"><span class="t">T20 Super League</span></td>
+                            <td data-l="Format" class="muted">T20</td>
+                            <td data-l="Teams">6 Teams</td>
+                            <td data-l="Squads"><span style="color:var(--amber);font-weight:600;">4 / 6 Finalized</span></td>
+                            <td data-l="Status"><span class="pill" data-s="UPCOMING">UPCOMING</span></td>
+                            <td data-l="Actions"><button class="sm primary">Start Series</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+    var TEAMS = ["Pakistan Cricket Team", "Indian Cricket Team", "Australian Cricket Team", "England Cricket Team", "New Zealand Cricket Team", "South Africa Cricket Team", "West Indies Cricket Team", "Sri Lanka Cricket Team", "Bangladesh Cricket Team", "Afghanistan Cricket Team"];
+    var $ = function(i){ return document.getElementById(i); };
+    var esc = function(s){ return String(s).replace(/[&<>"]/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]; }); };
+    var HR = 3600e3, NOW = Date.now();
+    var pad = function(n){ return String(n).padStart(2,'0'); };
+    var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    function fmt(t){ var d = new Date(t); return d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()+', '+pad(d.getHours())+':'+pad(d.getMinutes()); }
+    var token = function(){
+        var a = new Uint8Array(16);
+        (window.crypto||{getRandomValues:function(x){for(var i=0;i<x.length;i++)x[i]=Math.random()*256;}}).getRandomValues(a);
+        return Array.prototype.map.call(a, function(b){ return pad(b.toString(16)).slice(-2); }).join('');
+    };
+
+    var M = [
+        {id:1, name:"Imran Qureshi", team:"Pakistan Cricket Team", email:"imran@pakistan-team.example", status:"Active", last:NOW-3*HR},
+        {id:2, name:"Daniel Cooper", team:"Australian Cricket Team", email:"daniel@aus-team.example", status:"Active", last:NOW-20*HR}
+    ];
+    var INV = [
+        {id:1, team:"England Cricket Team", email:"eng.mgr@england-team.example", created:NOW-2*HR, expires:NOW+(7*24-2)*HR, status:"Pending", tok:token()},
+        {id:2, team:"Sri Lanka Cricket Team", email:"slc.mgr@srilanka-team.example", created:NOW-9*24*HR, expires:NOW-2*24*HR, status:"Pending", tok:token()},
+        {id:3, team:"New Zealand Cricket Team", email:"new@nz.com", created:NOW-6*HR, expires:NOW+(72-6)*HR, status:"Revoked", tok:token()},
+        {id:4, team:"New Zealand Cricket Team", email:"old@nz.com", created:NOW-6*HR, expires:NOW-30*HR, status:"Revoked", tok:token()},
+        {id:5, team:"Australian Cricket Team", email:"daniel@aus-team.example", created:NOW-30*HR, expires:NOW+(7*24-30)*HR, status:"Used", tok:token()},
+        {id:6, team:"Pakistan Cricket Team", email:"imran@pakistan-team.example", created:NOW-4*24*HR, expires:NOW+3*24*HR, status:"Used", tok:token()}
+    ];
+    var invFilter = "All", nextM = 3, nextI = 7, confirmKey = null, timer, confirmTimer;
+
+    function effective(i){ return (i.status==="Pending" && i.expires<Date.now()) ? "Expired" : i.status; }
+    function activeMgr(t){ return M.some(function(m){ return m.team===t && m.status==="Active"; }); }
+    function pendingInv(t){ return INV.some(function(i){ return i.team===t && effective(i)==="Pending"; }); }
+    function toast(m){ var t=$('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(timer); timer=setTimeout(function(){ t.classList.remove('show'); }, 2600); }
+
+    var icon = {
+        users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14.2c2.4 0 4 1.7 4 4.2"/></svg>',
+        mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>',
+        shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.5 3.1 7.7 7.5 9.5 4.4-1.8 7.5-5 7.5-9.5V6L12 3Z"/></svg>',
+        copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>'
+    };
+
+    function strip(){
+        var covered = TEAMS.filter(activeMgr).length, pend = INV.filter(function(i){ return effective(i)==="Pending"; }).length, free = TEAMS.length - covered;
+        $('strip').innerHTML =
+            '<div class="stat"><span class="ic">'+icon.shield+'</span><div style="flex:1;min-width:0"><b class="tnum">'+covered+' / '+TEAMS.length+'</b><span>Teams with a manager</span><div class="meter"><i style="width:'+(covered/TEAMS.length*100)+'%"></i></div></div></div>'+
+            '<div class="stat"><span class="ic">'+icon.mail+'</span><div><b class="tnum">'+pend+'</b><span>Pending invitations</span></div></div>'+
+            '<div class="stat"><span class="ic">'+icon.users+'</span><div><b class="tnum">'+free+'</b><span>Teams without a manager</span></div></div>';
+    }
+
+    function teamSel(){
+        var cur = $('team').value;
+        $('team').innerHTML = '<option value="">Select team…</option>' + TEAMS.map(function(t){
+            var why = activeMgr(t) ? ' (has manager)' : pendingInv(t) ? ' (invite pending)' : '';
+            return '<option value="'+esc(t)+'"'+(why?' disabled':'')+'>'+esc(t)+why+'</option>';
+        }).join('');
+        if(cur && !activeMgr(cur) && !pendingInv(cur)) $('team').value = cur;
+    }
+
+    function actBtn(key, label, cls, extra){
+        var asking = confirmKey === key;
+        return '<button type="button" class="sm '+(asking?'confirm':cls)+'" data-k="'+key+'" '+extra+'>'+(asking?'Click to confirm':label)+'</button>';
+    }
+
+    function mgrTable(){
+        if(!M.length){ $('mgrWrap').innerHTML = '<div class="empty"><b>No team managers yet</b>Create an invitation above. Managers appear here after they accept it.</div>'; return; }
+        $('mgrWrap').innerHTML = '<table><thead><tr><th>Name</th><th>Assigned team</th><th>Email</th><th>Status</th><th>Last login</th><th>Actions</th></tr></thead><tbody>' +
+            M.map(function(m){
+                return '<tr><td data-l="Name" class="nolabel"><span class="t">'+esc(m.name)+'</span></td><td data-l="Team">'+esc(m.team)+'</td><td data-l="Email" class="muted">'+esc(m.email)+'</td>'+
+                    '<td data-l="Status"><span class="pill" data-s="'+m.status+'">'+m.status+'</span></td><td data-l="Last login" class="muted tnum">'+(m.last?fmt(m.last):'Never')+'</td>'+
+                    '<td data-l="Actions"><span class="acts">'+(m.status==="Active"?actBtn('rv'+m.id,'Revoke access','warn','data-a="revoke" data-id="'+m.id+'"'):'')+actBtn('rm'+m.id,'Remove','warn','data-a="remove" data-id="'+m.id+'"')+'</span></td></tr>';
+            }).join('') + '</tbody></table>';
+    }
+
+    function invTable(){
+        var wrap = $('invWrap');
+        if(!wrap) return;
+        var all = INV.slice().sort(function(a,b){ return b.created - a.created; });
+        var defs = ["All","Pending","Used","Revoked","Expired"];
+        var filterWrap = $('invFilters');
+        if(filterWrap) {
+            filterWrap.innerHTML = defs.map(function(d){
+                var n = d === "All" ? all.length : all.filter(function(i){ return effective(i)===d; }).length;
+                return '<button type="button" class="fchip" data-f="'+d+'" aria-pressed="'+(invFilter===d)+'">'+d+'<span class="tnum">'+n+'</span></button>';
+            }).join('');
+        }
+        var rows = all.filter(function(i){ return invFilter==="All" || effective(i)===invFilter; });
+        if(!rows.length){ wrap.innerHTML = '<div class="empty"><b>No invitations here</b>Try another filter above.</div>'; return; }
+        wrap.innerHTML = '<table><thead><tr><th>Team</th><th>Invited email</th><th>Created</th><th>Expires</th><th>Status</th><th>Actions</th></tr></thead><tbody>' +
+            rows.map(function(i){
+                var s = effective(i), acts = '<span class="dash">—</span>';
+                if(s === "Pending") acts = '<span class="acts"><button type="button" class="sm" data-a="copyinv" data-id="'+i.id+'">'+icon.copy+'Copy link</button>'+actBtn('ri'+i.id,'Revoke','warn','data-a="revokeinv" data-id="'+i.id+'"')+'</span>';
+                return '<tr><td data-l="Team" class="nolabel"><span class="t">'+esc(i.team)+'</span></td><td data-l="Email" class="muted">'+esc(i.email)+'</td><td data-l="Created" class="muted tnum">'+fmt(i.created)+'</td><td data-l="Expires" class="muted tnum">'+fmt(i.expires)+'</td>'+
+                    '<td data-l="Status"><span class="pill" data-s="'+s+'">'+s+'</span></td><td data-l="Actions">'+acts+'</td></tr>';
+            }).join('') + '</tbody></table>';
+    }
+
+    function renderMgr(){ strip(); teamSel(); mgrTable(); invTable(); }
+
+    function ask(k){
+        confirmKey = k;
+        clearTimeout(confirmTimer);
+        confirmTimer = setTimeout(function(){ confirmKey = null; mgrTable(); invTable(); }, 3500);
+        mgrTable(); invTable();
+    }
+    function link(i){ return location.origin.replace('null','')+'/register-manager.html?token='+i.tok; }
+
+    $('mgrWrap').addEventListener('click', function(e){
+        var b = e.target.closest('[data-a]'); if(!b) return;
+        var id = +b.dataset.id, m = M.find(function(x){ return x.id===id; }), k = b.dataset.k;
+        if(confirmKey !== k){ ask(k); return; }
+        confirmKey = null;
+        if(b.dataset.a === "revoke"){ m.status = "Revoked"; toast('Access revoked for '+m.name+'.'); }
+        if(b.dataset.a === "remove"){ M.splice(M.indexOf(m), 1); toast(m.name+' removed.'); }
+        renderMgr();
+    });
+
+    var invWrapEl = $('invWrap');
+    if(invWrapEl) {
+        invWrapEl.addEventListener('click', function(e){
+            var f = e.target.closest('[data-f]'); if(f){ invFilter = f.dataset.f; invTable(); return; }
+            var b = e.target.closest('[data-a]'); if(!b) return;
+            var i = INV.find(function(x){ return x.id===+b.dataset.id; });
+            if(b.dataset.a === "copyinv"){ copyText(link(i), 'Invitation link copied.'); return; }
+            if(b.dataset.a === "revokeinv"){
+                if(confirmKey !== b.dataset.k){ ask(b.dataset.k); return; }
+                confirmKey = null; i.status = "Revoked"; toast('Invitation revoked.'); renderMgr();
+            }
+        });
+    }
+
+    function copyText(t, msg){
+        var ok = function(){ toast(msg); };
+        var fb = function(){ var a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try{ document.execCommand('copy'); ok(); }catch(e){ toast('Copy link manually.'); } document.body.removeChild(a); };
+        if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok, fb); } else fb();
+    }
+
+    var okEmail = function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); };
+    $('inviteForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        var t = $('team').value, em = $('email').value.trim(), bt = !t, be = !okEmail(em);
+        $('fTeam').classList.toggle('bad', bt); $('fEmail').classList.toggle('bad', be);
+        if(bt){ $('team').focus(); return; }
+        if(be){ $('email').focus(); return; }
+        if(activeMgr(t) || pendingInv(t)){ toast('That team already has a manager or a pending invitation.'); return; }
+        var inv = { id: nextI++, team: t, email: em, created: Date.now(), expires: Date.now()+7*24*HR, status: "Pending", tok: token() };
+        INV.push(inv);
+        $('resultT').textContent = 'Invitation created for '+em+' ('+t+')';
+        $('link').textContent = link(inv); $('result').hidden = false; $('result').dataset.id = inv.id;
+        $('email').value = ''; $('team').value = '';
+        renderMgr(); toast('Invitation created. Copy the link and share it.');
+    });
+    $('team').addEventListener('change', function(){ $('fTeam').classList.remove('bad'); });
+    $('email').addEventListener('input', function(){ if($('fEmail').classList.contains('bad')) $('fEmail').classList.toggle('bad', !okEmail(this.value)); });
+    $('copy').addEventListener('click', function(){ copyText($('link').textContent, 'Invitation link copied.'); });
+
+    /* Tabs */
+    var tabs = [["t-mgr","p-mgr"], ["t-brand","p-brand"], ["t-tourn","p-tourn"]];
+    function showTab(i){
+        tabs.forEach(function(t, n){
+            $(t[0]).setAttribute('aria-selected', String(n === i));
+            $(t[0]).tabIndex = n === i ? 0 : -1;
+            $(t[1]).hidden = n !== i;
+        });
+    }
+    tabs.forEach(function(t, i){
+        $(t[0]).addEventListener('click', function(){ showTab(i); });
+        $(t[0]).addEventListener('keydown', function(e){
+            if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+                var n = (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+                showTab(n); $(tabs[n][0]).focus();
+            }
+        });
+    });
+
+    /* Branding */
+    var DEFAULT_NAME = "CricketStats Pro", saved = {name: DEFAULT_NAME, logo: null}, draft = {name: DEFAULT_NAME, logo: null};
+    var defIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.5 18.5 18.5 5.5M9 21l12-12"/></svg>';
+    function nameHTML(n){
+        var w = n.trim().split(/\s+/); if(w.length < 2) return esc(n.trim());
+        var last = w.pop(); return esc(w.join(' ')) + ' <b>' + esc(last) + '</b>';
+    }
+    function markHTML(l){ return l ? '<img alt="" src="'+l+'">' : defIcon; }
+    function applyNav(){
+        $('navName').innerHTML = nameHTML(saved.name); $('navMark').innerHTML = markHTML(saved.logo);
+    }
+    function applyPreview(){
+        var n = draft.name.trim() || 'Site name';
+        $('pvName').innerHTML = nameHTML(n); $('pvMark').innerHTML = markHTML(draft.logo);
+        $('pvDocName').textContent = n; $('pvDoc').innerHTML = markHTML(draft.logo);
+        var lb = $('logoBox'); lb.innerHTML = markHTML(draft.logo); lb.classList.toggle('def', !draft.logo);
+        $('cnt').textContent = draft.name.length + ' / 40';
+        var dirty = draft.name !== saved.name || draft.logo !== saved.logo;
+        $('dirty').classList.toggle('show', dirty);
+    }
+    $('siteName').value = saved.name;
+    $('siteName').addEventListener('input', function(){ draft.name = this.value; if($('fSite').classList.contains('bad')) $('fSite').classList.toggle('bad', !this.value.trim()); applyPreview(); });
+    function pick(f){
+        var er = $('fileErr'); er.style.display = 'none';
+        if(!f) return;
+        if(['image/png','image/jpeg','image/webp'].indexOf(f.type) < 0){ er.textContent = 'Use a PNG, JPG or WebP image.'; er.style.display = 'block'; return; }
+        if(f.size > 2*1024*1024){ er.textContent = 'That file is over 2 MB. Choose a smaller image.'; er.style.display = 'block'; return; }
+        var r = new FileReader(); r.onload = function(){ draft.logo = r.result; applyPreview(); }; r.readAsDataURL(f);
+    }
+    $('file').addEventListener('change', function(){ pick(this.files[0]); this.value = ''; });
+    var drop = $('drop');
+    ['dragenter','dragover'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add('over'); }); });
+    ['dragleave','drop'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove('over'); }); });
+    drop.addEventListener('drop', function(e){ pick(e.dataTransfer.files[0]); });
+    $('save').addEventListener('click', function(){
+        if(!draft.name.trim()){ $('fSite').classList.add('bad'); $('siteName').focus(); return; }
+        saved = {name: draft.name.trim(), logo: draft.logo}; draft = {name: saved.name, logo: saved.logo};
+        $('siteName').value = saved.name; applyNav(); applyPreview(); toast('Branding saved.');
+    });
+    $('discard').addEventListener('click', function(){ draft = {name: saved.name, logo: saved.logo}; $('siteName').value = draft.name; $('fSite').classList.remove('bad'); applyPreview(); toast('Changes discarded.'); });
+    $('reset').addEventListener('click', function(){ draft = {name: DEFAULT_NAME, logo: null}; $('siteName').value = DEFAULT_NAME; applyPreview(); toast('Defaults loaded.'); });
+
+    applyNav(); applyPreview(); renderMgr();
+})();
+</script>
+</body>
+</html>

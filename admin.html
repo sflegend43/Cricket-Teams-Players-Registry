@@ -2,261 +2,1112 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Admin Console — CricketStats Pro</title>
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cabinet+Grotesk:wght@700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="navbar.css">
     <link rel="stylesheet" href="app.css">
     <style>
-        .admin-container {
-            max-width: 1200px;
-            margin: 40px auto;
-            padding: 0 20px;
+        :root {
+            --adm-bg: #070B08;
+            --adm-panel: #0D1510;
+            --adm-panel-2: #121C16;
+            --adm-field: #090F0B;
+            --adm-line: #1E2B22;
+            --adm-line-2: #283A2E;
+            --adm-fg: #F3F7F1;
+            --adm-muted: #98A89D;
+            --adm-lime: #B4FF2C;
+            --adm-lime-soft: rgba(180, 255, 44, 0.12);
+            --adm-lime-line: rgba(180, 255, 44, 0.42);
+            --adm-amber: #FFB84D;
+            --adm-danger: #FF7B7B;
+            --adm-grey: #8A9A90;
+            --adm-font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            color-scheme: dark;
         }
-        .admin-tabs {
+
+        body {
+            background: var(--adm-bg);
+            color: var(--adm-fg);
+            font-family: var(--adm-font);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .tnum { font-variant-numeric: tabular-nums; }
+
+        .page-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 20px 20px 80px;
+            display: grid;
+            gap: 24px;
+        }
+
+        /* Hero Header */
+        .head {
+            position: relative;
+            isolation: isolate;
             display: flex;
-            gap: 12px;
-            border-bottom: 1px solid #26332B;
-            margin-bottom: 32px;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding-top: 4px;
+            text-align: left;
+        }
+        .head > div {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+        }
+        .head::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            left: -60px;
+            top: -40px;
+            width: 520px;
+            height: 200px;
+            background: radial-gradient(closest-side, rgba(180, 255, 44, 0.08), transparent);
+            pointer-events: none;
+        }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--adm-lime);
+        }
+        .eyebrow::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--adm-lime);
+            box-shadow: 0 0 10px var(--adm-lime);
+        }
+        .head h1 {
+            margin: 8px 0 6px;
+            font-family: 'Cabinet Grotesk', var(--adm-font);
+            font-size: clamp(30px, 4.2vw, 44px);
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            font-weight: 900;
+        }
+        .head h1 span { color: var(--adm-lime); }
+        .head p {
+            margin: 0;
+            color: var(--adm-muted);
+            font-size: 15.5px;
+            max-width: 75ch;
+        }
+
+        /* Tabs Bar */
+        .tabs {
+            display: flex;
+            gap: 6px;
+            padding: 5px;
+            border-radius: 14px;
+            border: 1px solid var(--adm-line);
+            background: var(--adm-panel);
+            width: max-content;
+            max-width: 100%;
             overflow-x: auto;
         }
-        .admin-tab {
-            padding: 12px 20px;
+        .tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            height: 42px;
+            padding: 0 18px;
+            border-radius: 10px;
+            border: 0;
+            background: transparent;
+            color: #C5D2C9;
             font-size: 14px;
-            font-weight: 700;
-            color: #98A49C;
-            background: none;
-            border: none;
-            border-bottom: 2px solid transparent;
+            font-weight: 600;
             cursor: pointer;
             white-space: nowrap;
             transition: all 0.2s ease;
         }
-        .admin-tab.active {
-            color: #B7FF2A;
-            border-bottom-color: #B7FF2A;
+        .tab svg { width: 18px; height: 18px; flex-shrink: 0; }
+        .tab:hover {
+            color: var(--adm-fg);
+            background: var(--adm-panel-2);
         }
-        .admin-card {
-            background: #141B17;
-            border: 1px solid #26332B;
-            border-radius: 16px;
-            padding: 28px;
-            margin-bottom: 32px;
+        .tab[aria-selected="true"] {
+            background: var(--adm-lime);
+            color: #0A100C;
+            font-weight: 700;
+            box-shadow: 0 0 20px rgba(180, 255, 44, 0.22);
         }
-        .table-responsive {
-            overflow-x: auto;
+
+        /* Cards & Section Stacks */
+        .stack { display: grid; gap: 24px; }
+        .card {
+            border: 1px solid var(--adm-line);
+            border-radius: 20px;
+            background: linear-gradient(180deg, var(--adm-panel), #080D0A);
+            padding: 24px;
+            min-width: 0;
         }
-        .admin-table {
-            width: 100%;
-            border-collapse: collapse;
+        .card h2 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+        }
+        .card .lead {
+            margin: 4px 0 0;
+            color: var(--adm-muted);
             font-size: 14px;
-            text-align: left;
+            max-width: 70ch;
         }
-        .admin-table th {
-            padding: 12px 16px;
-            background: #19221D;
-            color: #98A49C;
+        .chead {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        /* Summary Strip */
+        .strip {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 20px;
+            border-radius: 16px;
+            border: 1px solid var(--adm-line);
+            background: linear-gradient(180deg, var(--adm-panel), #080D0A);
+        }
+        .stat .ic {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            border: 1px solid var(--adm-lime-line);
+            background: var(--adm-lime-soft);
+            color: var(--adm-lime);
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+        .stat .ic svg { width: 22px; height: 22px; }
+        .stat b {
+            display: block;
+            font-size: 26px;
+            line-height: 1.1;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+        .stat span {
+            display: block;
+            margin-top: 3px;
+            font-size: 13px;
+            color: var(--adm-muted);
+        }
+        .meter {
+            height: 5px;
+            border-radius: 4px;
+            background: #18221B;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        .meter i {
+            display: block;
+            height: 100%;
+            background: var(--adm-lime);
+            border-radius: 4px;
+            box-shadow: 0 0 8px rgba(180, 255, 44, 0.45);
+            transition: width 0.4s ease;
+        }
+
+        /* Form Controls */
+        .invite-form-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+            gap: 14px;
+            align-items: end;
+        }
+        .fld label {
+            display: block;
+            margin-bottom: 7px;
             font-size: 12px;
             font-weight: 700;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
-            border-bottom: 1px solid #26332B;
+            color: #A4B2A9;
         }
-        .admin-table td {
-            padding: 14px 16px;
-            border-bottom: 1px solid #1E2822;
-            color: #F4F7F2;
-        }
-        .admin-table tr:hover td {
-            background: rgba(183, 255, 42, 0.02);
-        }
-        .badge-active {
-            background: rgba(183, 255, 42, 0.15);
-            color: #B7FF2A;
-            padding: 3px 8px;
-            border-radius: 999px;
-            font-size: 11px;
-            font-weight: 700;
-        }
-        .badge-revoked {
-            background: rgba(255, 82, 82, 0.15);
-            color: #FF5252;
-            padding: 3px 8px;
-            border-radius: 999px;
-            font-size: 11px;
-            font-weight: 700;
-        }
-        .invite-box {
-            background: #19221D;
-            border: 1px solid #26332B;
+        .ctl { position: relative; }
+        .input {
+            width: 100%;
+            height: 48px;
+            padding: 0 16px;
             border-radius: 12px;
-            padding: 20px;
-            margin-top: 16px;
+            border: 1px solid var(--adm-line-2);
+            background: var(--adm-field);
+            color: var(--adm-fg);
+            font-size: 14.5px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+        .input::placeholder { color: #58675F; }
+        .input:hover { border-color: #384A3E; }
+        .input:focus {
+            border-color: var(--adm-lime);
+            box-shadow: 0 0 0 3px var(--adm-lime-soft);
+        }
+        select.input {
+            padding-right: 42px;
+            cursor: pointer;
+        }
+        select.input option {
+            background: #0E1611;
+            color: var(--adm-fg);
+        }
+        select.input option:disabled {
+            color: #667A6D;
+        }
+        .ctl .chev {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            pointer-events: none;
+            color: #9FB1A5;
+        }
+        .fld.bad .input {
+            border-color: var(--adm-danger);
+            box-shadow: 0 0 0 3px rgba(255, 123, 123, 0.14);
+        }
+        .err {
             display: none;
+            margin: 6px 0 0;
+            font-size: 12.5px;
+            color: var(--adm-danger);
         }
-        .copy-input-group {
+        .fld.bad .err { display: block; }
+
+        /* Buttons */
+        .btn-action {
+            height: 48px;
+            padding: 0 22px;
+            border-radius: 12px;
+            border: 0;
+            background: var(--adm-lime);
+            color: #0A100C;
+            font-size: 14.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            box-shadow: 0 0 20px rgba(180, 255, 44, 0.18);
+        }
+        .btn-action:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 28px rgba(180, 255, 44, 0.35);
+        }
+        .btn-action svg { width: 18px; height: 18px; }
+        .btn-action.ghost {
+            background: transparent;
+            color: var(--adm-fg);
+            border: 1px solid var(--adm-line-2);
+            box-shadow: none;
+        }
+        .btn-action.ghost:hover {
+            border-color: var(--adm-lime-line);
+            color: var(--adm-lime);
+            transform: none;
+        }
+        .btn-action[disabled] {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .rules {
             display: flex;
-            gap: 8px;
-            margin-top: 8px;
-        }
-        .copy-input-group input {
-            flex-grow: 1;
-            padding: 10px 14px;
-            background: #0B0F0D;
-            border: 1px solid #36423B;
-            border-radius: 8px;
-            color: #B7FF2A;
-            font-family: monospace;
+            flex-wrap: wrap;
+            gap: 8px 20px;
+            margin: 16px 0 0;
+            padding: 0;
+            list-style: none;
+            color: var(--adm-muted);
             font-size: 13px;
+        }
+        .rules li {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .rules li::before {
+            content: "";
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--adm-lime);
+        }
+
+        /* Result Box */
+        .result-box {
+            margin-top: 18px;
+            padding: 16px 18px;
+            border-radius: 14px;
+            border: 1px solid var(--adm-lime-line);
+            background: rgba(180, 255, 44, 0.05);
+            display: grid;
+            gap: 10px;
+        }
+        .result-box b {
+            font-size: 15px;
+            color: var(--adm-lime);
+        }
+        .result-box .row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .result-box code {
+            flex: 1;
+            min-width: 220px;
+            padding: 11px 14px;
+            border-radius: 10px;
+            background: var(--adm-field);
+            border: 1px solid var(--adm-line-2);
+            font-size: 13px;
+            color: #D6F7A0;
+            overflow-wrap: anywhere;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+        .result-box small {
+            color: var(--adm-muted);
+            font-size: 12.5px;
+        }
+
+        /* Tables & Lists */
+        .tw {
+            overflow-x: auto;
+            margin: 0 -4px;
+            padding: 0 4px;
+        }
+        table.adm-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 740px;
+        }
+        table.adm-table th {
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 11.5px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #A4B2A9;
+            font-weight: 700;
+            background: var(--adm-panel-2);
+        }
+        table.adm-table th:first-child { border-radius: 10px 0 0 10px; }
+        table.adm-table th:last-child { border-radius: 0 10px 10px 0; text-align: right; }
+        table.adm-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--adm-line);
+            font-size: 14px;
+            vertical-align: middle;
+        }
+        table.adm-table td:last-child {
+            text-align: right;
+            white-space: nowrap;
+        }
+        table.adm-table tr:last-child td { border-bottom: 0; }
+        table.adm-table tr:hover td {
+            background: rgba(180, 255, 44, 0.02);
+        }
+        .t-bold { font-weight: 600; color: var(--adm-fg); }
+        .t-team { color: var(--adm-lime); font-weight: 600; }
+        .muted-text { color: var(--adm-muted); font-size: 13.5px; }
+
+        /* Status Pills */
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 4px 11px;
+            border-radius: 999px;
+            border: 1px solid var(--adm-line-2);
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--adm-grey);
+        }
+        .pill::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+        .pill[data-s="Active"], .pill[data-s="active"] {
+            color: var(--adm-lime);
+            border-color: var(--adm-lime-line);
+            background: var(--adm-lime-soft);
+        }
+        .pill[data-s="Pending"] {
+            color: var(--adm-amber);
+            border-color: rgba(255, 184, 77, 0.45);
+            background: rgba(255, 184, 77, 0.08);
+        }
+        .pill[data-s="Revoked"], .pill[data-s="revoked"], .pill[data-s="Expired"], .pill[data-s="expired"] {
+            color: var(--adm-danger);
+            border-color: rgba(255, 123, 123, 0.4);
+            background: rgba(255, 123, 123, 0.07);
+        }
+        .pill[data-s="Used"], .pill[data-s="used"] {
+            color: #8FD1FF;
+            border-color: rgba(143, 209, 255, 0.35);
+            background: rgba(143, 209, 255, 0.07);
+        }
+
+        /* Table Action Buttons */
+        .acts { display: inline-flex; gap: 8px; }
+        .sm-btn {
+            height: 34px;
+            padding: 0 12px;
+            border-radius: 8px;
+            border: 1px solid var(--adm-line-2);
+            background: transparent;
+            color: var(--adm-fg);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .sm-btn svg { width: 14px; height: 14px; }
+        .sm-btn:hover {
+            border-color: var(--adm-lime-line);
+            color: var(--adm-lime);
+        }
+        .sm-btn.warn:hover, .sm-btn.confirm {
+            border-color: rgba(255, 123, 123, 0.6);
+            color: var(--adm-danger);
+        }
+        .sm-btn.confirm {
+            background: rgba(255, 123, 123, 0.12);
+        }
+        .sm-btn.primary {
+            background: var(--adm-lime);
+            color: #0A100C;
+            border-color: var(--adm-lime);
+        }
+        .sm-btn.primary:hover {
+            box-shadow: 0 0 14px rgba(180, 255, 44, 0.3);
+        }
+
+        .empty {
+            padding: 34px 16px;
+            text-align: center;
+            color: var(--adm-muted);
+            border: 1px dashed var(--adm-line-2);
+            border-radius: 14px;
+        }
+        .empty b {
+            display: block;
+            color: var(--adm-fg);
+            margin-bottom: 4px;
+            font-size: 15px;
+        }
+
+        /* Filter Chips */
+        .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+        .fchip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            height: 36px;
+            padding: 0 5px 0 12px;
+            border-radius: 999px;
+            border: 1px solid var(--adm-line-2);
+            background: transparent;
+            color: var(--adm-fg);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .fchip span {
+            min-width: 20px;
+            height: 20px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background: var(--adm-panel-2);
+            color: var(--adm-muted);
+            font-size: 11.5px;
+            font-weight: 700;
+            display: grid;
+            place-items: center;
+        }
+        .fchip:hover { border-color: var(--adm-lime-line); }
+        .fchip[aria-pressed="true"] {
+            background: var(--adm-lime);
+            border-color: var(--adm-lime);
+            color: #0A100C;
+            font-weight: 700;
+        }
+        .fchip[aria-pressed="true"] span {
+            background: #0A100C;
+            color: var(--adm-lime);
+        }
+
+        /* Branding Layout */
+        .brand-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+            gap: 24px;
+            align-items: start;
+        }
+        .sep {
+            height: 1px;
+            background: var(--adm-line);
+            margin: 22px 0;
+        }
+        .count {
+            float: right;
+            font-weight: 500;
+            letter-spacing: 0;
+            text-transform: none;
+            color: var(--adm-muted);
+            font-size: 12px;
+        }
+        .logo-row {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo-box {
+            width: 88px;
+            height: 88px;
+            border-radius: 20px;
+            border: 1px solid var(--adm-line-2);
+            background: var(--adm-field);
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            flex-shrink: 0;
+            color: var(--adm-lime);
+        }
+        .logo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .logo-box.def {
+            background: var(--adm-lime);
+            color: #0A100C;
+            border-color: var(--adm-lime);
+        }
+        .logo-box svg { width: 40px; height: 40px; }
+        .drop {
+            flex: 1;
+            min-width: 240px;
+            padding: 18px;
+            border-radius: 14px;
+            border: 1.5px dashed var(--adm-line-2);
+            background: rgba(13, 21, 16, 0.6);
+            cursor: pointer;
+            display: grid;
+            gap: 4px;
+            transition: all 0.2s ease;
+        }
+        .drop:hover, .drop.over {
+            border-color: var(--adm-lime);
+            background: var(--adm-lime-soft);
+        }
+        .drop b { font-size: 14.5px; color: var(--adm-fg); }
+        .drop span { font-size: 12.5px; color: var(--adm-muted); line-height: 1.4; }
+        .drop input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+            width: 1px;
+            height: 1px;
+        }
+        .drop:focus-within {
+            outline: 2px solid var(--adm-lime);
+            outline-offset: 3px;
+        }
+        .btns-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 22px;
+        }
+        .dirty {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            margin-top: 14px;
+            color: var(--adm-amber);
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .dirty.show { display: flex; }
+        .dirty::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--adm-amber);
+        }
+
+        /* Live Preview Aside */
+        .pv {
+            position: sticky;
+            top: 100px;
+        }
+        .pv h3 {
+            margin: 0 0 4px;
+            font-size: 17px;
+            font-weight: 700;
+        }
+        .pv p {
+            margin: 0 0 16px;
+            color: var(--adm-muted);
+            font-size: 13.5px;
+        }
+        .tag {
+            display: inline-block;
+            margin-bottom: 8px;
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--adm-muted);
+            font-weight: 700;
+        }
+        .mock {
+            border: 1px solid var(--adm-lime-line);
+            border-radius: 999px;
+            padding: 10px 16px;
+            background: linear-gradient(180deg, #0A100C, #070B08);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            overflow: hidden;
+        }
+        .mock .mock-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 17px;
+            font-weight: 700;
+            min-width: 0;
+        }
+        .mock .mock-brand .mock-mark {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            background: var(--adm-lime);
+            color: #0A100C;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .mock .mock-brand .mock-mark img { width: 100%; height: 100%; object-fit: cover; }
+        .mock .mock-brand b { color: var(--adm-lime); }
+        .mock .mock-dots {
+            margin-left: auto;
+            display: flex;
+            gap: 5px;
+        }
+        .mock .mock-dots i {
+            width: 26px;
+            height: 6px;
+            border-radius: 3px;
+            background: #1C2820;
+        }
+        .mock-doc {
+            margin-top: 14px;
+            border: 1px solid var(--adm-line);
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--adm-panel);
+        }
+        .mock-doc .mock-mark {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            background: var(--adm-lime);
+            color: #0A100C;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .mock-doc .mock-mark img { width: 100%; height: 100%; object-fit: cover; }
+        .mock-doc b { display: block; font-size: 14.5px; }
+        .mock-doc small { color: var(--adm-muted); font-size: 12px; }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+            transform: translate(-50%, 20px);
+            padding: 11px 20px;
+            border-radius: 999px;
+            background: #101A13;
+            border: 1px solid var(--adm-lime-line);
+            color: var(--adm-fg);
+            font-size: 13.5px;
+            font-weight: 500;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.25s ease;
+            max-width: calc(100vw - 32px);
+            text-align: center;
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1024px) {
+            .brand-grid { grid-template-columns: minmax(0, 1fr); }
+            .pv { position: static; }
+        }
+        @media (max-width: 880px) {
+            .strip { grid-template-columns: minmax(0, 1fr); }
+            .invite-form-grid { grid-template-columns: minmax(0, 1fr); }
+            .invite-form-grid .btn-action { width: 100%; }
+        }
+        @media (max-width: 640px) {
+            .page-container { padding: 16px 14px 60px; gap: 20px; }
+            .card { padding: 18px 16px; border-radius: 16px; }
+            .tabs { width: 100%; }
+            .tab { flex: 1; justify-content: center; padding: 0 10px; font-size: 13px; }
+            table.adm-table { min-width: 0; }
+            table.adm-table thead { display: none; }
+            table.adm-table, table.adm-table tbody, table.adm-table tr, table.adm-table td {
+                display: block;
+                width: 100%;
+            }
+            table.adm-table tr {
+                padding: 12px 0;
+                border-bottom: 1px solid var(--adm-line);
+            }
+            table.adm-table tr:last-child { border-bottom: 0; }
+            table.adm-table td {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 14px;
+                padding: 6px 0;
+                border: 0;
+                text-align: right !important;
+            }
+            table.adm-table td::before {
+                content: attr(data-l);
+                color: var(--adm-muted);
+                font-size: 11.5px;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                font-weight: 700;
+                text-align: left;
+                flex-shrink: 0;
+            }
+            table.adm-table td.nolabel::before { display: none; }
+            table.adm-table td.nolabel { justify-content: flex-start; text-align: left !important; }
+            table.adm-table td:last-child { white-space: normal; }
+            .tw { margin: 0; padding: 0; }
+            .btns-row .btn-action { flex: 1; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            * { transition: none !important; }
         }
     </style>
 </head>
-<body style="background: #0B0F0D; color: #F4F7F2; min-height: 100vh;">
+<body>
+    <!-- Capsule Header from navbar.js -->
     <div id="app-header" data-variant="app" data-current="admin.html"></div>
 
-    <div class="admin-container">
-        <h1 style="font-family: 'Cabinet Grotesk', sans-serif; font-size: 32px; font-weight: 900; margin-bottom: 4px;">System Administration</h1>
-        <p style="color: #98A49C; margin-bottom: 28px;">Manage managers, invite tokens, branding, and platform settings.</p>
+    <div class="page-container">
+        <!-- Page Title & Eyebrow -->
+        <section class="head">
+            <div>
+                <span class="eyebrow">Admin Console</span>
+                <h1>System <span>Administration</span></h1>
+                <p>Manage team managers, invitations, and platform branding.</p>
+            </div>
+        </section>
 
         <!-- Navigation Tabs -->
-        <div class="admin-tabs">
-            <button type="button" class="admin-tab active" onclick="switchTab('managers')">Manager Accounts & Invitations</button>
-            <button type="button" class="admin-tab" onclick="switchTab('branding')">Platform Branding</button>
-            <button type="button" class="admin-tab" onclick="switchTab('tournaments')">Series & Tournaments Status</button>
+        <div class="tabs" role="tablist" aria-label="Administration sections">
+            <button class="tab" role="tab" id="tab-btn-managers" aria-selected="true" aria-controls="panel-managers" type="button" onclick="switchTab('managers')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="8" r="3.2"/>
+                    <path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M17 8v6M14 11h6"/>
+                </svg>
+                Manager Accounts &amp; Invitations
+            </button>
+            <button class="tab" role="tab" id="tab-btn-branding" aria-selected="false" aria-controls="panel-branding" type="button" tabindex="-1" onclick="switchTab('branding')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .8-1.7 1.8-1.7H16a5 5 0 0 0 5-5c0-3.9-4-7-9-7Z"/>
+                    <circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/>
+                </svg>
+                Platform Branding
+            </button>
         </div>
 
-        <!-- TAB 1: MANAGERS & INVITATIONS -->
-        <div id="tab-managers">
-            <!-- Invite Manager Card -->
-            <div class="admin-card">
-                <h2 style="font-size: 20px; font-weight: 700; margin-bottom: 8px;">Invite Team Manager</h2>
-                <p style="color: #98A49C; font-size: 14px; margin-bottom: 20px;">Generate a secure, single-use 7-day invitation link bound to a specific cricket team. Only one active manager or pending invite is allowed per team.</p>
+        <!-- ========================================== -->
+        <!-- TAB 1: MANAGERS & INVITATIONS              -->
+        <!-- ========================================== -->
+        <section id="panel-managers" role="tabpanel" aria-labelledby="tab-btn-managers" class="stack">
+            <!-- Summary Strip -->
+            <div class="strip" id="summaryStrip">
+                <div class="stat">
+                    <span class="ic">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                            <path d="M12 3 4.5 6v5.5c0 4.5 3.1 7.7 7.5 9.5 4.4-1.8 7.5-5 7.5-9.5V6L12 3Z"/>
+                        </svg>
+                    </span>
+                    <div style="flex:1; min-width:0;">
+                        <b class="tnum" id="statCoveredCount">0 / 0</b>
+                        <span>Teams with a manager</span>
+                        <div class="meter"><i id="statCoveredMeter" style="width: 0%;"></i></div>
+                    </div>
+                </div>
+                <div class="stat">
+                    <span class="ic">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="5" width="18" height="14" rx="3"/>
+                            <path d="m4 7 8 6 8-6"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <b class="tnum" id="statPendingCount">0</b>
+                        <span>Pending invitations</span>
+                    </div>
+                </div>
+                <div class="stat">
+                    <span class="ic">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="8" r="3.2"/>
+                            <path d="M3 20c0-3.3 2.7-5.5 6-5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14.2c2.4 0 4 1.7 4 4.2"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <b class="tnum" id="statFreeCount">0</b>
+                        <span>Teams without a manager</span>
+                    </div>
+                </div>
+            </div>
 
-                <form id="invite-form" style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 16px; align-items: flex-end;">
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <label style="display: block; font-size: 12px; font-weight: 700; color: #98A49C; margin-bottom: 6px; text-transform: uppercase;">Team</label>
-                        <select id="invite-team-select" required style="width: 100%; padding: 10px 14px; background: #0B0F0D; border: 1px solid #26332B; border-radius: 8px; color: #F4F7F2;">
-                            <option value="">Select Team...</option>
-                        </select>
+            <!-- Invite Team Manager Card -->
+            <div class="card">
+                <div class="chead">
+                    <div>
+                        <h2>Invite Team Manager</h2>
+                        <p class="lead">Create a secure, single-use invitation link tied to one team. The manager opens the link to set up their account.</p>
                     </div>
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <label style="display: block; font-size: 12px; font-weight: 700; color: #98A49C; margin-bottom: 6px; text-transform: uppercase;">Manager Email</label>
-                        <input type="email" id="invite-email-input" placeholder="manager@team.com" required style="width: 100%; padding: 10px 14px; background: #0B0F0D; border: 1px solid #26332B; border-radius: 8px; color: #F4F7F2;">
+                </div>
+
+                <form class="invite-form-grid" id="inviteForm" novalidate>
+                    <div class="fld" id="fTeam">
+                        <label for="invite-team-select">Team</label>
+                        <div class="ctl">
+                            <select class="input" id="invite-team-select" required>
+                                <option value="">Select team…</option>
+                            </select>
+                            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m6 9 6 6 6-6"/>
+                            </svg>
+                        </div>
+                        <p class="err" id="errTeam">Choose a team.</p>
                     </div>
-                    <button type="submit" class="btn btn-primary" style="height: 42px;">Send Invitation Link</button>
+
+                    <div class="fld" id="fEmail">
+                        <label for="invite-email-input">Manager Email</label>
+                        <input class="input" id="invite-email-input" type="email" inputmode="email" placeholder="manager@team.com" autocomplete="off" required>
+                        <p class="err" id="errEmail">Enter a valid email address.</p>
+                    </div>
+
+                    <button class="btn-action" type="submit" id="btnInviteSubmit">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 12 20 4l-4 16-4.5-6.5L4 12Z"/><path d="m11.5 13.5 4.5-6"/>
+                        </svg>
+                        Create Invitation
+                    </button>
                 </form>
 
-                <div id="invite-result-box" class="invite-box">
-                    <p style="color: #B7FF2A; font-weight: 700; margin-bottom: 4px;">✓ Invitation Created Successfully!</p>
-                    <p style="font-size: 13px; color: #98A49C;">Copy this one-time link and share it securely with the manager:</p>
-                    <div class="copy-input-group">
-                        <input type="text" id="invite-url-output" readonly>
-                        <button type="button" class="btn btn-secondary" onclick="copyInviteUrl()" style="white-space: nowrap;">Copy Link</button>
+                <ul class="rules">
+                    <li>One link works once</li>
+                    <li>Expires after 7 days</li>
+                    <li>One active manager or pending invite per team</li>
+                </ul>
+
+                <!-- Invitation Result Box -->
+                <div class="result-box" id="inviteResultBox" style="display: none;">
+                    <b id="resultTitle">Invitation created successfully!</b>
+                    <div class="row">
+                        <code id="inviteUrlCode"></code>
+                        <button class="btn-action ghost" type="button" id="copyInviteBtn" style="height: 44px;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/>
+                            </svg>
+                            Copy Link
+                        </button>
+                    </div>
+                    <small>Send this link to the manager directly. Copy and save it now, as single-use invitation tokens cannot be retrieved after leaving this page.</small>
+                </div>
+            </div>
+
+            <!-- Active Managers Table Card -->
+            <div class="card">
+                <div class="chead">
+                    <div>
+                        <h2>Active Team Managers</h2>
+                        <p class="lead">Each team can have one active manager. Revoking access blocks sign-in and frees the team for a new invitation.</p>
                     </div>
                 </div>
-            </div>
-
-            <!-- Active Managers Table -->
-            <div class="admin-card">
-                <h2 style="font-size: 20px; font-weight: 700; margin-bottom: 16px;">Active Team Managers</h2>
-                <div class="table-responsive">
-                    <table class="admin-table">
-                        <thead>
-                            <tr>
-                                <th>Name</th>
-                                <th>Assigned Team</th>
-                                <th>Email</th>
-                                <th>Status</th>
-                                <th>Last Login</th>
-                                <th style="text-align: right;">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="managers-tbody">
-                            <tr><td colspan="6" style="text-align: center; color: #98A49C;">Loading managers...</td></tr>
-                        </tbody>
-                    </table>
+                <div class="tw" id="mgrWrap">
+                    <div class="empty"><b>Loading managers…</b>Fetching manager accounts.</div>
                 </div>
             </div>
+        </section>
 
-            <!-- Open Invitations Table -->
-            <div class="admin-card">
-                <h2 style="font-size: 20px; font-weight: 700; margin-bottom: 16px;">Pending Invitations</h2>
-                <div class="table-responsive">
-                    <table class="admin-table">
-                        <thead>
-                            <tr>
-                                <th>Team</th>
-                                <th>Invited Email</th>
-                                <th>Created</th>
-                                <th>Expires</th>
-                                <th>Status</th>
-                                <th style="text-align: right;">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="invitations-tbody">
-                            <tr><td colspan="6" style="text-align: center; color: #98A49C;">Loading invitations...</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-
-        <!-- TAB 2: BRANDING SETTINGS -->
-        <div id="tab-branding" style="display: none;">
-            <div class="admin-card" style="max-width: 700px;">
-                <h2 style="font-size: 20px; font-weight: 700; margin-bottom: 8px;">Global Branding Settings</h2>
-                <p style="color: #98A49C; font-size: 14px; margin-bottom: 24px;">Configure the platform display name and official site logo across all navbar headers and documents.</p>
-
-                <form id="branding-form">
-                    <div class="form-group" style="margin-bottom: 20px;">
-                        <label style="display: block; font-size: 13px; font-weight: 700; color: #98A49C; margin-bottom: 8px; text-transform: uppercase;">Site Name</label>
-                        <input type="text" id="site-name-input" required style="width: 100%; padding: 12px 16px; background: #0B0F0D; border: 1px solid #26332B; border-radius: 8px; color: #F4F7F2; font-size: 15px;">
-                    </div>
-                    <button type="submit" class="btn btn-primary" style="margin-bottom: 24px;">Update Site Name</button>
-                    <span id="branding-status" style="margin-left: 12px; font-size: 14px;"></span>
-                </form>
-
-                <div style="border-top: 1px solid #26332B; padding-top: 24px; margin-top: 24px;">
-                    <label style="display: block; font-size: 13px; font-weight: 700; color: #98A49C; margin-bottom: 8px; text-transform: uppercase;">Site Logo</label>
-                    <div style="display: flex; align-items: center; gap: 20px;">
-                        <img id="branding-logo-preview" src="Neon Cricket Heroes Poster.png" style="width: 64px; height: 64px; border-radius: 12px; object-fit: cover; border: 1px solid #26332B;" alt="Logo">
+        <!-- ========================================== -->
+        <!-- TAB 2: PLATFORM BRANDING                   -->
+        <!-- ========================================== -->
+        <section id="panel-branding" role="tabpanel" aria-labelledby="tab-btn-branding" style="display: none;">
+            <div class="brand-grid">
+                <!-- Branding Controls -->
+                <div class="card">
+                    <div class="chead" style="margin-bottom: 20px;">
                         <div>
-                            <label class="btn btn-secondary" style="cursor: pointer; font-size: 13px;">
-                                Upload New Logo
-                                <input type="file" id="logo-file-input" accept="image/png, image/jpeg, image/webp" style="display: none;">
-                            </label>
+                            <h2>Global Branding Settings</h2>
+                            <p class="lead">Set the platform name and logo shown across every navbar, sign-in page, and document header.</p>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
 
-        <!-- TAB 3: TOURNAMENTS STATUS -->
-        <div id="tab-tournaments" style="display: none;">
-            <div class="admin-card">
-                <h2 style="font-size: 20px; font-weight: 700; margin-bottom: 16px;">Series & Tournaments Lifecycle Guard</h2>
-                <div class="table-responsive">
-                    <table class="admin-table">
-                        <thead>
-                            <tr>
-                                <th>Series Name</th>
-                                <th>Format</th>
-                                <th>Teams</th>
-                                <th>Squads Status</th>
-                                <th>Series Status</th>
-                                <th style="text-align: right;">Lifecycle Controls</th>
-                            </tr>
-                        </thead>
-                        <tbody id="series-tbody">
-                            <tr><td colspan="6" style="text-align: center; color: #98A49C;">Loading series...</td></tr>
-                        </tbody>
-                    </table>
+                    <div class="fld" id="fSite">
+                        <label for="siteNameInput">Site Name <span class="count tnum" id="siteNameCount">0 / 40</span></label>
+                        <input class="input" id="siteNameInput" type="text" maxlength="40" autocomplete="off">
+                        <p class="err" id="errSite">Enter a site name (1 to 40 characters).</p>
+                    </div>
+
+                    <div class="sep"></div>
+
+                    <div class="fld">
+                        <label>Site Logo</label>
+                        <div class="logo-row">
+                            <div class="logo-box def" id="brandingLogoBox">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path d="M5.5 18.5 18.5 5.5M9 21l12-12"/>
+                                </svg>
+                            </div>
+                            <label class="drop" id="logoDrop">
+                                <input type="file" id="logoFileInput" accept="image/png,image/jpeg,image/webp">
+                                <b>Upload new logo</b>
+                                <span>PNG, JPG or WebP, up to 2 MB. Square images look best. Click or drag &amp; drop a file here.</span>
+                            </label>
+                        </div>
+                        <p class="err" id="fileErr" style="display:none;"></p>
+                    </div>
+
+                    <div class="dirty" id="dirtyIndicator">You have unsaved changes.</div>
+
+                    <div class="btns-row">
+                        <button class="btn-action" type="button" id="btnSaveBranding">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 4h11l3 3v13H5V4Z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>
+                            </svg>
+                            Save Branding
+                        </button>
+                        <button class="btn-action ghost" type="button" id="btnDiscardBranding">Discard Changes</button>
+                        <button class="btn-action ghost" type="button" id="btnResetBranding">Reset to Default</button>
+                    </div>
                 </div>
+
+                <!-- Sticky Live Preview -->
+                <aside class="card pv" aria-label="Live preview">
+                    <h3>Live preview</h3>
+                    <p>This is how your changes will appear live. Nothing changes for other users until you click Save Branding.</p>
+                    
+                    <span class="tag">Navbar Capsule</span>
+                    <div class="mock">
+                        <span class="mock-brand">
+                            <span class="mock-mark" id="pvNavMark">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                                    <circle cx="12" cy="12" r="9"/><path d="M5.5 18.5 18.5 5.5M9 21l12-12"/>
+                                </svg>
+                            </span>
+                            <span id="pvNavName">CricketStats <b>Pro</b></span>
+                        </span>
+                        <span class="mock-dots"><i></i><i></i><i></i></span>
+                    </div>
+
+                    <div style="height: 18px;"></div>
+
+                    <span class="tag">Document Header</span>
+                    <div class="mock-doc">
+                        <span class="mock-mark" id="pvDocMark">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                                <circle cx="12" cy="12" r="9"/><path d="M5.5 18.5 18.5 5.5M9 21l12-12"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <b id="pvDocName">CricketStats Pro</b>
+                            <small>Official platform document</small>
+                        </div>
+                    </div>
+                </aside>
             </div>
-        </div>
+        </section>
+
     </div>
+
+    <!-- Centered Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script src="navbar.js"></script>
     <script>
+        // Authentication Guard
         const user = JSON.parse(localStorage.getItem('cricketUser') || '{}');
         const token = localStorage.getItem('cricketToken') || user.token;
 
@@ -265,94 +1116,488 @@
             window.location.href = 'index.html';
         }
 
-        window.switchTab = function(tabName) {
-            document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
-            document.querySelectorAll('[id^="tab-"]').forEach(d => d.style.display = 'none');
+        // Global State
+        let TEAMS = [];
+        let MANAGERS = [];
+        let INVITATIONS = [];
+                let activeTab = 'managers';
+        let invFilter = 'All';
+        let confirmActionKey = null;
+        let confirmTimer = null;
+        let toastTimer = null;
 
-            document.getElementById(`tab-${tabName}`).style.display = 'block';
-            event.target.classList.add('active');
+        const DEFAULT_NAME = "CricketStats Pro";
+        let savedBranding = { name: DEFAULT_NAME, logo: null, file: null };
+        let draftBranding = { name: DEFAULT_NAME, logo: null, file: null };
+
+        // Helper utilities
+        const $ = id => document.getElementById(id);
+        const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+
+        function showToast(msg) {
+            const t = $('toast');
+            if (!t) return;
+            t.textContent = msg;
+            t.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+        }
+
+        function copyText(txt, successMsg) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(txt).then(() => {
+                    showToast(successMsg || 'Copied to clipboard!');
+                }).catch(() => fallbackCopy(txt, successMsg));
+            } else {
+                fallbackCopy(txt, successMsg);
+            }
+        }
+
+        function fallbackCopy(txt, successMsg) {
+            const el = document.createElement('textarea');
+            el.value = txt;
+            el.style.position = 'fixed';
+            el.style.opacity = '0';
+            document.body.appendChild(el);
+            el.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg || 'Copied to clipboard!');
+            } catch (e) {
+                alert('Please select and copy manually: ' + txt);
+            }
+            document.body.removeChild(el);
+        }
+
+        const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        function formatDate(dStr) {
+            if (!dStr) return 'Never';
+            const d = new Date(dStr);
+            if (isNaN(d.getTime())) return dStr;
+            const pad = n => String(n).padStart(2, '0');
+            return `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}, ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        }
+
+        function effectiveStatus(i) {
+            if (i.usedAt) return 'Used';
+            if (i.revokedAt) return 'Revoked';
+            if (i.expiresAt && new Date(i.expiresAt).getTime() < Date.now()) return 'Expired';
+            return 'Pending';
+        }
+
+        function isTeamCovered(teamName) {
+            return MANAGERS.some(m => (m.teamName || '').toLowerCase() === teamName.toLowerCase() && m.status === 'active');
+        }
+
+        function hasPendingInvite(teamName) {
+            return INVITATIONS.some(i => (i.teamName || '').toLowerCase() === teamName.toLowerCase() && effectiveStatus(i) === 'Pending');
+        }
+
+        // Tab Switching & Navigation
+        window.switchTab = function(tabName) {
+            activeTab = tabName;
+            const tabButtons = {
+                managers: $('tab-btn-managers'),
+                branding: $('tab-btn-branding')
+            };
+            const tabPanels = {
+                managers: $('panel-managers'),
+                branding: $('panel-branding')
+            };
+
+            Object.keys(tabButtons).forEach(k => {
+                const btn = tabButtons[k];
+                const panel = tabPanels[k];
+                const isSelected = k === tabName;
+                if (btn) {
+                    btn.setAttribute('aria-selected', String(isSelected));
+                    btn.tabIndex = isSelected ? 0 : -1;
+                }
+                if (panel) {
+                    panel.style.display = isSelected ? (k === 'branding' ? 'block' : 'grid') : 'none';
+                }
+            });
 
             if (tabName === 'managers') loadManagersAndInvites();
             if (tabName === 'branding') loadBranding();
-            if (tabName === 'tournaments') loadSeriesLifecycle();
         };
 
+        // Keyboard arrow navigation on tabs
+        const tabList = ['managers', 'branding'];
+        tabList.forEach((tabKey, idx) => {
+            const btn = $(`tab-btn-${tabKey}`);
+            if (btn) {
+                btn.addEventListener('keydown', e => {
+                    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                        e.preventDefault();
+                        const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : -1) + tabList.length) % tabList.length;
+                        const nextTab = tabList[nextIdx];
+                        switchTab(nextTab);
+                        $(`tab-btn-${nextTab}`).focus();
+                    }
+                });
+            }
+        });
+
+        // -------------------------------------------------------------
+        // Summary Strip
+        // -------------------------------------------------------------
+        function renderSummaryStrip() {
+            const covered = TEAMS.filter(t => isTeamCovered(t.teamName)).length;
+            const total = TEAMS.length;
+            const pend = INVITATIONS.filter(i => effectiveStatus(i) === 'Pending').length;
+            const free = Math.max(0, total - covered);
+            const pct = total > 0 ? (covered / total) * 100 : 0;
+
+            $('statCoveredCount').textContent = `${covered} / ${total}`;
+            $('statCoveredMeter').style.width = `${pct}%`;
+            $('statPendingCount').textContent = pend;
+            $('statFreeCount').textContent = free;
+        }
+
+        // -------------------------------------------------------------
+        // Team Selector
+        // -------------------------------------------------------------
+        function renderTeamSelector() {
+            const sel = $('invite-team-select');
+            if (!sel) return;
+            const curVal = sel.value;
+
+            sel.innerHTML = '<option value="">Select team…</option>' + TEAMS.map(t => {
+                const covered = isTeamCovered(t.teamName);
+                const pending = hasPendingInvite(t.teamName);
+                let label = t.teamName;
+                let disabled = '';
+                if (covered) {
+                    label += ' (has manager)';
+                    disabled = ' disabled';
+                } else if (pending) {
+                    label += ' (invite pending)';
+                    disabled = ' disabled';
+                } else if (t.country) {
+                    label += ` (${t.country})`;
+                }
+                return `<option value="${esc(t.teamName)}"${disabled}>${esc(label)}</option>`;
+            }).join('');
+
+            if (curVal && !isTeamCovered(curVal) && !hasPendingInvite(curVal)) {
+                sel.value = curVal;
+            }
+        }
+
+        // -------------------------------------------------------------
+        // Data Loaders
+        // -------------------------------------------------------------
         function loadTeams() {
-            fetch('/api/teams')
+            return fetch('/api/teams', {
+                headers: { 'Authorization': 'Bearer ' + token }
+            })
             .then(r => r.json())
             .then(teams => {
-                const sel = document.getElementById('invite-team-select');
-                sel.innerHTML = '<option value="">Select Team...</option>' +
-                    teams.map(t => `<option value="${t.teamName}">${t.teamName} (${t.country})</option>`).join('');
-            });
+                if (Array.isArray(teams)) {
+                    TEAMS = teams;
+                }
+            })
+            .catch(err => console.error('Error fetching teams:', err));
         }
 
         function loadManagersAndInvites() {
-            // Managers
-            fetch('/api/admin/managers', { headers: { 'Authorization': 'Bearer ' + token } })
-            .then(r => r.json())
-            .then(managers => {
-                const tbody = document.getElementById('managers-tbody');
-                if (!managers || managers.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #98A49C;">No team managers registered.</td></tr>';
-                    return;
-                }
-                tbody.innerHTML = managers.map(m => `
-                    <tr>
-                        <td style="font-weight: 600;">${m.fullname}</td>
-                        <td style="color: #B7FF2A; font-weight: 600;">${m.teamName || '—'}</td>
-                        <td>${m.email}</td>
-                        <td><span class="badge-${m.status}">${m.status.toUpperCase()}</span></td>
-                        <td style="color: #98A49C; font-size: 13px;">${m.lastLogin || 'Never'}</td>
-                        <td style="text-align: right;">
-                            ${m.status === 'active' ?
-                                `<button class="btn btn-outline" style="font-size: 12px; padding: 4px 10px; border-color: #FF5252; color: #FF5252;" onclick="revokeManager(${m.id})">Revoke</button>` :
-                                `<button class="btn btn-outline" style="font-size: 12px; padding: 4px 10px; border-color: #B7FF2A; color: #B7FF2A;" onclick="reinstateManager(${m.id})">Reinstate</button>`
-                            }
-                            <button class="btn btn-outline" style="font-size: 12px; padding: 4px 10px; border-color: #36423B; color: #98A49C; margin-left: 6px;" onclick="deleteManager(${m.id})">Delete</button>
-                        </td>
-                    </tr>
-                `).join('');
-            });
+            Promise.all([
+                fetch('/api/teams', { headers: { 'Authorization': 'Bearer ' + token } }).then(r => r.json()),
+                fetch('/api/admin/managers', { headers: { 'Authorization': 'Bearer ' + token } }).then(r => r.json()),
+                fetch('/api/admin/invitations', { headers: { 'Authorization': 'Bearer ' + token } }).then(r => r.json())
+            ])
+            .then(([teams, managers, invites]) => {
+                if (Array.isArray(teams)) TEAMS = teams;
+                if (Array.isArray(managers)) MANAGERS = managers;
+                if (Array.isArray(invites)) INVITATIONS = invites;
 
-            // Invitations
-            fetch('/api/admin/invitations', { headers: { 'Authorization': 'Bearer ' + token } })
-            .then(r => r.json())
-            .then(invites => {
-                const tbody = document.getElementById('invitations-tbody');
-                if (!invites || invites.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #98A49C;">No invitations issued.</td></tr>';
-                    return;
-                }
-                tbody.innerHTML = invites.map(i => {
-                    let st = '<span style="color:#B7FF2A">PENDING</span>';
-                    if (i.usedAt) st = '<span style="color:#64746B">USED</span>';
-                    else if (i.revokedAt) st = '<span style="color:#FF5252">REVOKED</span>';
-
-                    return `
-                        <tr>
-                            <td style="font-weight: 600;">${i.teamName}</td>
-                            <td>${i.email}</td>
-                            <td style="color: #98A49C; font-size: 13px;">${i.createdAt}</td>
-                            <td style="color: #98A49C; font-size: 13px;">${i.expiresAt}</td>
-                            <td>${st}</td>
-                            <td style="text-align: right;">
-                                ${(!i.usedAt && !i.revokedAt) ?
-                                    `<button class="btn btn-outline" style="font-size: 12px; padding: 4px 10px; border-color: #FF5252; color: #FF5252;" onclick="revokeInvite(${i.id})">Cancel</button>` :
-                                    '—'
-                                }
-                            </td>
-                        </tr>
-                    `;
-                }).join('');
+                renderSummaryStrip();
+                renderTeamSelector();
+                renderManagersTable();
+                renderInvitationsTable();
+            })
+            .catch(err => {
+                console.error('Error loading data:', err);
             });
         }
 
-        // Invite form submit
-        document.getElementById('invite-form').addEventListener('submit', function(e) {
+        // -------------------------------------------------------------
+        // Active Managers Table
+        // -------------------------------------------------------------
+        function renderManagersTable() {
+            const wrap = $('mgrWrap');
+            if (!wrap) return;
+
+            if (!MANAGERS || MANAGERS.length === 0) {
+                wrap.innerHTML = '<div class="empty"><b>No team managers yet</b>Create an invitation above. Managers appear here after they accept it.</div>';
+                return;
+            }
+
+            wrap.innerHTML = `
+                <table class="adm-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Assigned Team</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th>Last Login</th>
+                            <th style="text-align: right;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${MANAGERS.map(m => {
+                            const isRevoking = confirmActionKey === `rev-${m.id}`;
+                            const isDeleting = confirmActionKey === `del-${m.id}`;
+                            const statusPill = `<span class="pill" data-s="${m.status}">${esc(m.status)}</span>`;
+
+                            return `
+                                <tr>
+                                    <td data-l="Name" class="nolabel">
+                                        <span class="t-bold">${esc(m.fullname)}</span>
+                                    </td>
+                                    <td data-l="Team">
+                                        <span class="t-team">${esc(m.teamName || '—')}</span>
+                                    </td>
+                                    <td data-l="Email" class="muted-text">${esc(m.email)}</td>
+                                    <td data-l="Status">${statusPill}</td>
+                                    <td data-l="Last Login" class="muted-text tnum">${formatDate(m.lastLogin)}</td>
+                                    <td data-l="Actions">
+                                        <span class="acts">
+                                            ${m.status === 'active' ?
+                                                `<button class="sm-btn ${isRevoking ? 'confirm' : 'warn'}" onclick="handleRevokeManager(${m.id})">
+                                                    ${isRevoking ? 'Click to confirm' : 'Revoke Access'}
+                                                </button>` :
+                                                `<button class="sm-btn primary" onclick="handleReinstateManager(${m.id})">Reinstate</button>`
+                                            }
+                                            <button class="sm-btn ${isDeleting ? 'confirm' : 'warn'}" onclick="handleDeleteManager(${m.id})">
+                                                ${isDeleting ? 'Click to confirm' : 'Delete'}
+                                            </button>
+                                        </span>
+                                    </td>
+                                </tr>
+                            `;
+                        }).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        function askConfirm(key, callback) {
+            if (confirmActionKey === key) {
+                clearTimeout(confirmTimer);
+                confirmActionKey = null;
+                callback();
+            } else {
+                confirmActionKey = key;
+                clearTimeout(confirmTimer);
+                confirmTimer = setTimeout(() => {
+                    confirmActionKey = null;
+                    renderManagersTable();
+                    renderInvitationsTable();
+                }, 3500);
+                renderManagersTable();
+                renderInvitationsTable();
+            }
+        }
+
+        window.handleRevokeManager = function(id) {
+            askConfirm(`rev-${id}`, () => {
+                fetch(`/api/admin/managers/${id}/revoke`, {
+                    method: 'POST',
+                    headers: { 'Authorization': 'Bearer ' + token }
+                })
+                .then(r => r.json())
+                .then(res => {
+                    if (res.success) {
+                        showToast('Manager access revoked.');
+                        loadManagersAndInvites();
+                    } else {
+                        alert(res.error || 'Failed to revoke manager');
+                    }
+                })
+                .catch(() => alert('Network error'));
+            });
+        };
+
+        window.handleReinstateManager = function(id) {
+            fetch(`/api/admin/managers/${id}/reinstate`, {
+                method: 'POST',
+                headers: { 'Authorization': 'Bearer ' + token }
+            })
+            .then(r => r.json().then(data => ({ status: r.status, data })))
+            .then(({ status, data }) => {
+                if (status === 200 && data.success) {
+                    showToast('Manager reinstated successfully.');
+                    loadManagersAndInvites();
+                } else {
+                    alert(data.error || 'Cannot reinstate manager.');
+                }
+            })
+            .catch(() => alert('Network error'));
+        };
+
+        window.handleDeleteManager = function(id) {
+            askConfirm(`del-${id}`, () => {
+                fetch(`/api/admin/managers/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': 'Bearer ' + token }
+                })
+                .then(r => r.json())
+                .then(res => {
+                    if (res.success) {
+                        showToast('Manager account deleted.');
+                        loadManagersAndInvites();
+                    } else {
+                        alert(res.error || 'Failed to delete manager');
+                    }
+                })
+                .catch(() => alert('Network error'));
+            });
+        };
+
+        // -------------------------------------------------------------
+        // Pending Invitations Table
+        // -------------------------------------------------------------
+        function renderInvitationsTable() {
+            const filterWrap = $('invFilters');
+            const wrap = $('invWrap');
+            if (!wrap) return;
+
+            const allInv = INVITATIONS.slice().sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+            const filterDefs = ["All", "Pending", "Used", "Revoked", "Expired"];
+
+            if (filterWrap) {
+                filterWrap.innerHTML = filterDefs.map(d => {
+                    const cnt = d === "All" ? allInv.length : allInv.filter(i => effectiveStatus(i) === d).length;
+                    return `
+                        <button type="button" class="fchip" data-f="${d}" aria-pressed="${invFilter === d}" onclick="setInviteFilter('${d}')">
+                            ${d} <span class="tnum">${cnt}</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            const rows = allInv.filter(i => invFilter === "All" || effectiveStatus(i) === invFilter);
+
+            if (!rows.length) {
+                wrap.innerHTML = '<div class="empty"><b>No invitations found</b>Try selecting another filter above.</div>';
+                return;
+            }
+
+            wrap.innerHTML = `
+                <table class="adm-table">
+                    <thead>
+                        <tr>
+                            <th>Team</th>
+                            <th>Invited Email</th>
+                            <th>Created</th>
+                            <th>Expires</th>
+                            <th>Status</th>
+                            <th style="text-align: right;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${rows.map(i => {
+                            const st = effectiveStatus(i);
+                            const isRevoking = confirmActionKey === `revinv-${i.id}`;
+                            let acts = '<span style="color:#586A5F">—</span>';
+
+                            if (st === 'Pending') {
+                                acts = `
+                                    <span class="acts">
+                                        <button type="button" class="sm-btn" onclick="copyPendingInvite(${i.id}, '${esc(i.teamName)}')">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                <rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/>
+                                            </svg>
+                                            Copy Link
+                                        </button>
+                                        <button type="button" class="sm-btn ${isRevoking ? 'confirm' : 'warn'}" onclick="handleRevokeInvite(${i.id})">
+                                            ${isRevoking ? 'Click to confirm' : 'Revoke'}
+                                        </button>
+                                    </span>
+                                `;
+                            }
+
+                            return `
+                                <tr>
+                                    <td data-l="Team" class="nolabel">
+                                        <span class="t-bold">${esc(i.teamName)}</span>
+                                    </td>
+                                    <td data-l="Email" class="muted-text">${esc(i.email)}</td>
+                                    <td data-l="Created" class="muted-text tnum">${formatDate(i.createdAt)}</td>
+                                    <td data-l="Expires" class="muted-text tnum">${formatDate(i.expiresAt)}</td>
+                                    <td data-l="Status"><span class="pill" data-s="${st}">${st}</span></td>
+                                    <td data-l="Actions">${acts}</td>
+                                </tr>
+                            `;
+                        }).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        window.setInviteFilter = function(f) {
+            invFilter = f;
+            renderInvitationsTable();
+        };
+
+        const sessionInviteTokens = {};
+
+        window.copyPendingInvite = function(id, teamName) {
+            const cached = sessionInviteTokens[id];
+            if (cached) {
+                copyText(cached, 'Invitation link copied.');
+            } else {
+                // If token was generated in a previous session, copy the registration route
+                const regLink = `${window.location.origin}/register-manager.html?team=${encodeURIComponent(teamName)}`;
+                copyText(regLink, `Registration link copied for ${teamName}.`);
+            }
+        };
+
+        window.handleRevokeInvite = function(id) {
+            askConfirm(`revinv-${id}`, () => {
+                fetch(`/api/admin/invitations/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': 'Bearer ' + token }
+                })
+                .then(r => r.json())
+                .then(res => {
+                    if (res.success) {
+                        showToast('Invitation revoked.');
+                        loadManagersAndInvites();
+                    } else {
+                        alert(res.error || 'Failed to revoke invitation');
+                    }
+                })
+                .catch(() => alert('Network error'));
+            });
+        };
+
+        // -------------------------------------------------------------
+        // Invite Form Submission
+        // -------------------------------------------------------------
+        const okEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+
+        $('inviteForm').addEventListener('submit', function(e) {
             e.preventDefault();
-            const team = document.getElementById('invite-team-select').value;
-            const email = document.getElementById('invite-email-input').value.trim();
+            const team = $('invite-team-select').value;
+            const email = $('invite-email-input').value.trim();
+
+            const badTeam = !team;
+            const badEmail = !okEmail(email);
+
+            $('fTeam').classList.toggle('bad', badTeam);
+            $('fEmail').classList.toggle('bad', badEmail);
+
+            if (badTeam) { $('invite-team-select').focus(); return; }
+            if (badEmail) { $('invite-email-input').focus(); return; }
+
+            const submitBtn = $('btnInviteSubmit');
+            submitBtn.disabled = true;
 
             fetch('/api/admin/managers/invite', {
                 method: 'POST',
@@ -364,187 +1609,229 @@
             })
             .then(r => r.json().then(data => ({ status: r.status, data })))
             .then(({ status, data }) => {
-                if (status === 200 && data.success) {
-                    const fullUrl = window.location.origin + data.inviteUrl;
-                    document.getElementById('invite-url-output').value = fullUrl;
-                    document.getElementById('invite-result-box').style.display = 'block';
+                submitBtn.disabled = false;
+                if ((status === 200 || status === 201) && data.success) {
+                    const invitePath = data.inviteLink || data.inviteUrl || ('/register-manager.html?token=' + data.token);
+                    const fullUrl = window.location.origin + invitePath;
+
+                    if (data.id) sessionInviteTokens[data.id] = fullUrl;
+
+                    $('resultTitle').textContent = `Invitation created for ${email} (${team})`;
+                    $('inviteUrlCode').textContent = fullUrl;
+                    $('inviteResultBox').style.display = 'grid';
+
+                    // Wire up copy button
+                    $('copyInviteBtn').onclick = () => copyText(fullUrl, 'Invitation link copied!');
+
+                    $('invite-email-input').value = '';
+                    $('invite-team-select').value = '';
+                    showToast('Invitation created successfully.');
                     loadManagersAndInvites();
                 } else {
                     alert(data.error || 'Failed to issue invitation');
                 }
             })
-            .catch(() => alert('Network error'));
+            .catch(() => {
+                submitBtn.disabled = false;
+                alert('Network error while issuing invitation');
+            });
         });
 
-        window.copyInviteUrl = function() {
-            const el = document.getElementById('invite-url-output');
-            el.select();
-            navigator.clipboard.writeText(el.value).then(() => {
-                alert('Copied invitation link to clipboard!');
-            });
-        };
+        $('invite-team-select').addEventListener('change', () => $('fTeam').classList.remove('bad'));
+        $('invite-email-input').addEventListener('input', () => {
+            if ($('fEmail').classList.contains('bad')) {
+                $('fEmail').classList.toggle('bad', !okEmail($('invite-email-input').value));
+            }
+        });
 
-        window.revokeManager = function(id) {
-            if (!confirm('Are you sure you want to revoke this manager? Their active sessions will be terminated immediately.')) return;
-            fetch(`/api/admin/managers/${id}/revoke`, {
-                method: 'POST',
-                headers: { 'Authorization': 'Bearer ' + token }
-            }).then(() => loadManagersAndInvites());
-        };
+        // -------------------------------------------------------------
+        // TAB 2: Branding Management
+        // -------------------------------------------------------------
+        const defIcon = `
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M5.5 18.5 18.5 5.5M9 21l12-12"/>
+            </svg>
+        `;
 
-        window.reinstateManager = function(id) {
-            fetch(`/api/admin/managers/${id}/reinstate`, {
-                method: 'POST',
-                headers: { 'Authorization': 'Bearer ' + token }
-            })
-            .then(r => r.json())
-            .then(data => {
-                if (data.error) alert(data.error);
-                loadManagersAndInvites();
-            });
-        };
+        function nameHTML(n) {
+            const w = n.trim().split(/\s+/);
+            if (w.length < 2) return esc(n.trim());
+            const last = w.pop();
+            return esc(w.join(' ')) + ' <b>' + esc(last) + '</b>';
+        }
 
-        window.deleteManager = function(id) {
-            if (!confirm('Permanently delete this manager account?')) return;
-            fetch(`/api/admin/managers/${id}`, {
-                method: 'DELETE',
-                headers: { 'Authorization': 'Bearer ' + token }
-            }).then(() => loadManagersAndInvites());
-        };
+        function markHTML(l) {
+            return l ? `<img alt="Logo" src="${esc(l)}">` : defIcon;
+        }
 
-        window.revokeInvite = function(id) {
-            fetch(`/api/admin/invitations/${id}`, {
-                method: 'DELETE',
-                headers: { 'Authorization': 'Bearer ' + token }
-            }).then(() => loadManagersAndInvites());
-        };
+        function updateBrandingPreview() {
+            const n = draftBranding.name.trim() || 'Site Name';
+            $('pvNavName').innerHTML = nameHTML(n);
+            $('pvNavMark').innerHTML = markHTML(draftBranding.logo);
+            $('pvDocName').textContent = n;
+            $('pvDocMark').innerHTML = markHTML(draftBranding.logo);
 
-        // Branding
+            const lb = $('brandingLogoBox');
+            lb.innerHTML = markHTML(draftBranding.logo);
+            lb.classList.toggle('def', !draftBranding.logo);
+
+            $('siteNameCount').textContent = `${draftBranding.name.length} / 40`;
+
+            const isDirty = (draftBranding.name !== savedBranding.name) || (draftBranding.logo !== savedBranding.logo) || Boolean(draftBranding.file);
+            $('dirtyIndicator').classList.toggle('show', isDirty);
+        }
+
         function loadBranding() {
             fetch('/api/settings')
             .then(r => r.json())
             .then(data => {
                 if (data) {
-                    document.getElementById('site-name-input').value = data.siteName || '';
-                    if (data.logoPath) {
-                        document.getElementById('branding-logo-preview').src = data.logoPath;
-                    }
+                    savedBranding = {
+                        name: data.siteName || DEFAULT_NAME,
+                        logo: data.logoPath || null,
+                        file: null
+                    };
+                    draftBranding = { ...savedBranding };
+                    $('siteNameInput').value = draftBranding.name;
+                    updateBrandingPreview();
                 }
-            });
+            })
+            .catch(err => console.error('Failed to load branding:', err));
         }
 
-        document.getElementById('branding-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const name = document.getElementById('site-name-input').value.trim();
-            const status = document.getElementById('branding-status');
-            status.textContent = 'Saving...';
-            status.style.color = '#B7FF2A';
+        $('siteNameInput').addEventListener('input', function() {
+            draftBranding.name = this.value;
+            if ($('fSite').classList.contains('bad')) {
+                $('fSite').classList.toggle('bad', !this.value.trim());
+            }
+            updateBrandingPreview();
+        });
 
-            fetch('/api/admin/settings', {
+        function handleLogoFile(f) {
+            const er = $('fileErr');
+            er.style.display = 'none';
+            if (!f) return;
+
+            if (!['image/png', 'image/jpeg', 'image/webp'].includes(f.type)) {
+                er.textContent = 'Use a PNG, JPG or WebP image.';
+                er.style.display = 'block';
+                return;
+            }
+            if (f.size > 2 * 1024 * 1024) {
+                er.textContent = 'That file is over 2 MB. Choose a smaller image.';
+                er.style.display = 'block';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function() {
+                draftBranding.logo = reader.result;
+                draftBranding.file = f;
+                updateBrandingPreview();
+            };
+            reader.readAsDataURL(f);
+        }
+
+        $('logoFileInput').addEventListener('change', function() {
+            handleLogoFile(this.files[0]);
+            this.value = '';
+        });
+
+        const dropZone = $('logoDrop');
+        ['dragenter', 'dragover'].forEach(ev => {
+            dropZone.addEventListener(ev, e => {
+                e.preventDefault();
+                dropZone.classList.add('over');
+            });
+        });
+        ['dragleave', 'drop'].forEach(ev => {
+            dropZone.addEventListener(ev, e => {
+                e.preventDefault();
+                dropZone.classList.remove('over');
+            });
+        });
+        dropZone.addEventListener('drop', e => {
+            if (e.dataTransfer && e.dataTransfer.files) {
+                handleLogoFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        $('btnSaveBranding').addEventListener('click', function() {
+            const name = draftBranding.name.trim();
+            if (!name) {
+                $('fSite').classList.add('bad');
+                $('siteNameInput').focus();
+                return;
+            }
+
+            const saveBtn = $('btnSaveBranding');
+            saveBtn.disabled = true;
+
+            const saveName = () => fetch('/api/admin/settings', {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
                     'Authorization': 'Bearer ' + token
                 },
                 body: JSON.stringify({ siteName: name })
-            })
-            .then(r => r.json())
-            .then(data => {
-                if (data.success) {
-                    status.textContent = 'Settings updated!';
-                    status.style.color = '#B7FF2A';
-                    const brand = document.getElementById('cr-brand-text');
-                    if (brand) brand.textContent = name;
+            }).then(r => r.json());
+
+            const saveLogo = () => {
+                if (!draftBranding.file) return Promise.resolve({ success: true });
+                const fd = new FormData();
+                fd.append('file', draftBranding.file);
+                return fetch('/api/admin/settings/logo', {
+                    method: 'POST',
+                    headers: { 'Authorization': 'Bearer ' + token },
+                    body: fd
+                }).then(r => r.json());
+            };
+
+            Promise.all([saveName(), saveLogo()])
+            .then(([resName, resLogo]) => {
+                saveBtn.disabled = false;
+                if (resName.success && (resLogo.success !== false)) {
+                    savedBranding = {
+                        name: name,
+                        logo: resLogo.logoPath || draftBranding.logo,
+                        file: null
+                    };
+                    draftBranding = { ...savedBranding };
+                    $('siteNameInput').value = savedBranding.name;
+                    updateBrandingPreview();
+
+                    const brandWordmark = $('cr-brand-text');
+                    if (brandWordmark) brandWordmark.textContent = name;
+
+                    showToast('Branding settings updated across the platform.');
                 } else {
-                    status.textContent = data.error || 'Failed';
-                    status.style.color = '#FF5252';
+                    alert((resName.error || resLogo.error) || 'Failed to save branding settings.');
                 }
+            })
+            .catch(() => {
+                saveBtn.disabled = false;
+                alert('Network error while updating branding.');
             });
         });
 
-        document.getElementById('logo-file-input').addEventListener('change', function(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-
-            const fd = new FormData();
-            fd.append('file', file);
-
-            fetch('/api/admin/settings/logo', {
-                method: 'POST',
-                headers: { 'Authorization': 'Bearer ' + token },
-                body: fd
-            })
-            .then(r => r.json())
-            .then(data => {
-                if (data.success) {
-                    document.getElementById('branding-logo-preview').src = data.logoPath;
-                } else {
-                    alert(data.error || 'Logo upload failed');
-                }
-            });
+        $('btnDiscardBranding').addEventListener('click', function() {
+            draftBranding = { ...savedBranding, file: null };
+            $('siteNameInput').value = draftBranding.name;
+            $('fSite').classList.remove('bad');
+            $('fileErr').style.display = 'none';
+            updateBrandingPreview();
+            showToast('Changes discarded.');
         });
 
-        // Series Lifecycle
-        function loadSeriesLifecycle() {
-            fetch('/api/series')
-            .then(r => r.json())
-            .then(seriesList => {
-                const tbody = document.getElementById('series-tbody');
-                if (!seriesList || seriesList.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #98A49C;">No series registered.</td></tr>';
-                    return;
-                }
+        $('btnResetBranding').addEventListener('click', function() {
+            draftBranding = { name: DEFAULT_NAME, logo: null, file: null };
+            $('siteNameInput').value = DEFAULT_NAME;
+            updateBrandingPreview();
+            showToast('Defaults loaded. Click Save Branding to apply.');
+        });
 
-                tbody.innerHTML = seriesList.map(s => {
-                    const teams = s.teams || [];
-                    const finalCount = teams.filter(t => t.squadStatus === 'final').length;
-                    const allFinal = teams.length > 0 && finalCount === teams.length;
-
-                    return `
-                        <tr>
-                            <td style="font-weight: 700;">${s.seriesName}</td>
-                            <td>${s.format}</td>
-                            <td>${teams.length} Teams</td>
-                            <td>
-                                <span style="color: ${allFinal ? '#B7FF2A' : '#FFA726'}; font-weight: 600;">
-                                    ${finalCount} / ${teams.length} Finalized
-                                </span>
-                            </td>
-                            <td><span class="badge-${s.status === 'running' ? 'active' : 'revoked'}">${s.status.toUpperCase()}</span></td>
-                            <td style="text-align: right;">
-                                ${s.status === 'upcoming' ?
-                                    `<button class="btn btn-primary" style="font-size: 12px; padding: 4px 12px;" onclick="updateSeriesStatus(${s.seriesID}, 'running')">Start Series</button>` :
-                                    (s.status === 'running' ?
-                                        `<button class="btn btn-outline" style="font-size: 12px; padding: 4px 12px; border-color: #B7FF2A; color: #B7FF2A;" onclick="updateSeriesStatus(${s.seriesID}, 'finished')">Mark Finished</button>` :
-                                        '<span style="color:#64746B; font-size:12px;">Completed</span>'
-                                    )
-                                }
-                            </td>
-                        </tr>
-                    `;
-                }).join('');
-            });
-        }
-
-        window.updateSeriesStatus = function(id, status) {
-            fetch(`/api/series/${id}/status`, {
-                method: 'PUT',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': 'Bearer ' + token
-                },
-                body: JSON.stringify({ status: status })
-            })
-            .then(r => r.json().then(data => ({ status: r.status, data })))
-            .then(({ status: httpStatus, data }) => {
-                if (httpStatus === 200 && data.success) {
-                    loadSeriesLifecycle();
-                } else {
-                    alert(data.error || 'Transition denied');
-                }
-            });
-        };
-
+        // Initial Load
         loadTeams();
         loadManagersAndInvites();
     </script>

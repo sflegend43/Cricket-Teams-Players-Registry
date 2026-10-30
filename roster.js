@@ -120,11 +120,6 @@ document.addEventListener('DOMContentLoaded', () => {
         renderRosterTable();
     });
 
-    document.getElementById('roster-sort')?.addEventListener('change', (e) => {
-        currentSort = e.target.value;
-        renderRosterTable();
-    });
-
     // Role filter tabs
     document.querySelectorAll('.roster-role-pills .role-pill').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -137,14 +132,6 @@ document.addEventListener('DOMContentLoaded', () => {
             activeRoleFilter = btn.dataset.role;
             renderRosterTable();
         });
-    });
-
-    // Export CSV
-    document.getElementById('btn-export-csv')?.addEventListener('click', exportRosterCSV);
-
-    // Featured player modal view button
-    document.getElementById('feat-btn-modal')?.addEventListener('click', () => {
-        if (selectedPlayer) openPlayerModal(selectedPlayer);
     });
 
     // Modal close
@@ -176,6 +163,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (m) m.classList.remove('active');
         }
     });
+
+    window.addEventListener('resize', syncRosterHeight);
 
     loadRosterPage();
 });
@@ -318,15 +307,10 @@ function renderFeaturedPlayer(p) {
         document.getElementById('feat-bat-style').textContent = '—';
         document.getElementById('feat-bowl-style').textContent = '—';
         document.getElementById('feat-bat-pos').textContent = '—';
-        document.getElementById('feat-matches').textContent = '0';
-        document.getElementById('feat-runs').textContent = '0';
-        document.getElementById('feat-wickets').textContent = '0';
-        document.getElementById('feat-btn-modal').disabled = true;
         return;
     }
 
     selectedPlayer = p;
-    document.getElementById('feat-btn-modal').disabled = false;
 
     // Portrait
     const portraitImg = document.getElementById('feat-portrait');
@@ -350,9 +334,31 @@ function renderFeaturedPlayer(p) {
     const posCode = p.battingPosition || p.battingOrder;
     document.getElementById('feat-bat-pos').textContent = BATTING_POS_MAP[posCode] || posCode || 'Middle Order';
 
-    document.getElementById('feat-matches').textContent = p.matchesPlayed || '0';
-    document.getElementById('feat-runs').textContent = p.runsScored || '0';
-    document.getElementById('feat-wickets').textContent = p.wicketsTaken || '0';
+    syncRosterHeight();
+}
+
+/* ── Sync Table Wrap Height with Featured Card ── */
+function syncRosterHeight() {
+    if (window.innerWidth <= 860) {
+        const tableWrap = document.querySelector('.roster-table-wrap');
+        if (tableWrap) tableWrap.style.maxHeight = '';
+        return;
+    }
+    const card = document.getElementById('featured-card');
+    const tableWrap = document.querySelector('.roster-table-wrap');
+    const controls = document.querySelector('.roster-controls-bar');
+    const pills = document.querySelector('.roster-role-pills');
+    if (!card || !tableWrap) return;
+
+    const cardHeight = card.offsetHeight;
+    if (!cardHeight) return;
+
+    const controlsHeight = controls ? controls.offsetHeight + 12 : 0;
+    const pillsHeight = pills ? pills.offsetHeight + 14 : 0;
+    const targetHeight = cardHeight - controlsHeight - pillsHeight;
+    if (targetHeight > 200) {
+        tableWrap.style.maxHeight = targetHeight + 'px';
+    }
 }
 
 /* ── Render Roster Table ── */
@@ -431,47 +437,7 @@ function renderRosterTable() {
     });
 }
 
-/* ── Export CSV ── */
-function exportRosterCSV() {
-    if (!squadPlayers.length) {
-        toast('No roster data to export.', 'error');
-        return;
-    }
 
-    const headers = ['Player ID', 'Name', 'Role', 'Date of Birth', 'Nationality', 'Batting Style', 'Bowling Style', 'Batting Position', 'Matches', 'Runs', 'Wickets', 'Team'];
-    const rows = squadPlayers.map(p => [
-        p.playerID || '',
-        p.playerName || '',
-        p.playerRole || '',
-        p.playerDOB || '',
-        p.playerNationality || '',
-        p.battingStyle || '',
-        p.bowlingStyle || '',
-        BATTING_POS_MAP[p.battingPosition] || p.battingPosition || '',
-        p.matchesPlayed || '0',
-        p.runsScored || '0',
-        p.wicketsTaken || '0',
-        p.teamName || currentTeam?.teamName || ''
-    ]);
-
-    const csvContent = [
-        headers.join(','),
-        ...rows.map(r => r.map(val => '"' + String(val).replace(/"/g, '""') + '"').join(','))
-    ].join('\r\n');
-
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    const safeName = (currentTeam?.teamName || 'Team').toLowerCase().replace(/[^a-z0-9]/g, '_');
-    link.href = url;
-    link.download = safeName + '_roster.csv';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-
-    toast('Roster exported successfully as CSV.');
-}
 
 /* ── Modal Helpers ── */
 function openModal(id) {
@@ -496,9 +462,6 @@ function detailedPlayerCard(p) {
     const bowl = p.bowlingStyle || '—';
 
     let statsMeta = '';
-    if (p.matchesPlayed || p.runsScored || p.wicketsTaken) {
-        statsMeta = '<span class="who-stat">' + (p.matchesPlayed || 0) + 'M · ' + (p.runsScored || 0) + 'R · ' + (p.wicketsTaken || 0) + 'W</span>';
-    }
 
     const crestUri = (currentTeam?.teamLogo || '').trim() || teamCrestUrl(currentTeam?.teamName || p.teamName);
     const flagUri = flagUrl(p.playerNationality || currentTeam?.country);
@@ -540,7 +503,7 @@ function detailedPlayerCard(p) {
             (crestUri ? '<div class="who-crest"><img src="' + esc(crestUri) + '" alt="" width="38" height="38" loading="lazy" onerror="this.onerror=null;this.parentElement.style.display=\'none\'"></div>' : '') +
             '<div class="who">' +
                 '<div class="who-team">' + esc(p.teamName || currentTeam?.teamName || '') + '</div>' +
-                '<div class="who-type"><span class="kind-dot"></span>' + esc((currentTeam?.teamType || 'National') + ' Team') + (statsMeta ? ' &bull; ' + statsMeta : '') + '</div>' +
+                '<div class="who-type"><span class="kind-dot"></span>' + esc((currentTeam?.teamType || 'National') + ' Team') + '</div>' +
             '</div>' +
         '</div>' +
     '</article>';

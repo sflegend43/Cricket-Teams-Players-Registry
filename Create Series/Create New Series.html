@@ -1,0 +1,420 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Create New Series</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Layout: a large dialog over a dimmed page. Header (trophy tile, title, close), two panels (series details on the left, scrollable team picker on the right), footer note with Cancel and Save. Dark only, lime accent, same tokens as the other Cricket Registry pages. */
+  :root{
+    --bg:#050806;
+    --panel:#0a100c;
+    --panel-2:#0f1712;
+    --field:#0d1510;
+    --line:#1e2b22;
+    --line-2:#2a3b30;
+    --fg:#f3f7f1;
+    --muted:#98a89d;
+    --lime:#b4ff2c;
+    --lime-soft:rgba(180,255,44,.12);
+    --lime-line:rgba(180,255,44,.42);
+    --amber:#ffb84d;
+    --grey:#8a9a90;
+    --danger:#ff7b7b;
+    --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;min-height:100vh;background:
+      radial-gradient(900px 480px at 50% -10%,rgba(180,255,44,.08),transparent 70%),
+      linear-gradient(180deg,#070b08,#040604);
+    color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;
+    display:grid;place-items:center;
+    padding-left:max(16px,env(safe-area-inset-left,0px));
+    padding-right:max(16px,env(safe-area-inset-right,0px));
+    padding-block:24px;
+  }
+  svg{display:block}
+  button,input,select{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:10px}
+
+  .dialog{
+    width:100%;max-width:1240px;border-radius:26px;position:relative;
+    background:linear-gradient(180deg,rgba(11,17,13,.97),rgba(7,11,8,.98));
+    border:1px solid var(--line-2);
+    box-shadow:0 0 0 1px rgba(180,255,44,.05),0 0 70px rgba(180,255,44,.08),0 50px 90px -40px #000;
+    padding:28px 28px 22px;display:grid;gap:22px;
+  }
+  .dialog[hidden]{display:none}
+
+  /* header */
+  .hd{display:flex;align-items:flex-start;gap:20px}
+  .trophy{width:80px;height:80px;border-radius:22px;border:1.5px solid var(--lime-line);background:linear-gradient(180deg,rgba(180,255,44,.12),rgba(180,255,44,.03));color:var(--lime);display:grid;place-items:center;flex:none;box-shadow:0 0 28px rgba(180,255,44,.18)}
+  .trophy svg{width:40px;height:40px}
+  .hd .eyebrow{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--lime)}
+  .hd h1{margin:4px 0 6px;font-size:clamp(28px,3.6vw,38px);line-height:1.1;letter-spacing:-.03em;font-weight:800}
+  .hd h1 span{color:var(--lime)}
+  .hd p{margin:0;color:var(--muted);font-size:16px}
+  .x{margin-left:auto;width:42px;height:42px;border-radius:12px;border:1px solid transparent;background:transparent;color:#dfe7e1;display:grid;place-items:center;cursor:pointer;transition:.2s;flex:none}
+  .x:hover{border-color:var(--line-2);background:var(--panel-2);color:var(--lime)}
+  .x svg{width:22px;height:22px}
+
+  /* panels */
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:22px;align-items:stretch}
+  .box{border:1px solid var(--line);border-radius:20px;background:rgba(8,13,10,.7);padding:22px;min-width:0}
+
+  /* form */
+  .form{display:grid;gap:20px;align-content:start}
+  .fld{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:14px;row-gap:10px;align-items:center}
+  .fld .ic{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line-2);background:var(--panel-2);color:var(--lime);display:grid;place-items:center}
+  .fld .ic svg{width:22px;height:22px}
+  .fld label.l{font-size:16px;font-weight:600}
+  .fld label.l i{font-style:normal;color:var(--lime)}
+  .ctl{grid-column:1/-1;position:relative}
+  .input{width:100%;height:54px;padding:0 48px 0 20px;border-radius:14px;border:1px solid var(--line-2);background:var(--field);font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s;appearance:none;-webkit-appearance:none}
+  .input::placeholder{color:#6a7a70}
+  .input:hover{border-color:#3a4c40}
+  .input:focus{border-color:var(--lime);box-shadow:0 0 0 4px var(--lime-soft)}
+  select.input{cursor:pointer}
+  select.input option{background:#0e1611;color:var(--fg)}
+  .ctl .chev,.ctl .cal{position:absolute;right:18px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:#d6dfd9;pointer-events:none}
+  .dot{position:absolute;left:20px;top:50%;transform:translateY(-50%);width:11px;height:11px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px currentColor;color:var(--lime);pointer-events:none}
+  .has-dot .input{padding-left:44px}
+  .fld.bad .input{border-color:var(--danger);box-shadow:0 0 0 4px rgba(255,123,123,.12)}
+  .err{grid-column:2;margin:-4px 0 0;font-size:13px;color:var(--danger);display:none}
+  .fld.bad .err{display:block}
+
+  /* teams */
+  .teams{display:flex;flex-direction:column;gap:16px}
+  .th{display:flex;align-items:flex-start;gap:14px}
+  .th .people{width:34px;height:34px;color:var(--lime);flex:none;margin-top:3px}
+  .th h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em}
+  .th p{margin:2px 0 0;color:var(--muted);font-size:15px}
+  .count{margin-left:auto;font-size:15px;font-weight:600;color:var(--lime);white-space:nowrap;padding-top:3px}
+  .count.bad{color:var(--danger)}
+  .search{display:flex;align-items:center;gap:12px;height:52px;padding:0 18px;border-radius:14px;border:1px solid var(--line-2);background:var(--field);transition:.2s}
+  .search:focus-within{border-color:var(--lime);box-shadow:0 0 0 4px var(--lime-soft)}
+  .search svg{width:22px;height:22px;color:#d0dad3;flex:none}
+  .search input{flex:1;min-width:0;height:50px;background:transparent;border:0;outline:0;font-size:16px}
+  .search input::placeholder{color:#6f7f75}
+  .hint{margin:-4px 0 0;font-size:13.5px;color:var(--muted)}
+  .hint.bad{color:var(--danger)}
+  .list{display:grid;gap:10px;overflow-y:auto;max-height:470px;padding-right:6px;margin-right:-6px;align-content:start;scrollbar-width:thin;scrollbar-color:#2c4033 transparent}
+  .row{display:flex;align-items:center;gap:16px;padding:10px 20px 10px 10px;border-radius:14px;border:1px solid var(--line);background:rgba(11,17,13,.9);cursor:pointer;text-align:left;width:100%;transition:border-color .2s,background .2s}
+  .row:hover{border-color:#3a4c40}
+  .row[aria-checked="true"]{border-color:var(--lime-line);background:rgba(180,255,44,.06)}
+  .medal{width:56px;height:56px;border-radius:50%;overflow:hidden;flex:none;border:2px solid #1c2820;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+  .row[aria-checked="true"] .medal{border-color:var(--lime-line)}
+  .medal svg{width:100%;height:100%}
+  .nm{min-width:0}
+  .nm b{display:block;font-size:17px;font-weight:600;overflow-wrap:anywhere}
+  .nm span{display:block;font-size:14px;color:var(--muted)}
+  .cb{margin-left:auto;width:24px;height:24px;border-radius:7px;border:1.5px solid #3d5044;background:transparent;display:grid;place-items:center;flex:none;transition:.2s}
+  .cb svg{width:14px;height:14px;color:#0a100c;opacity:0;transform:scale(.6);transition:.2s}
+  .row[aria-checked="true"] .cb{background:var(--lime);border-color:var(--lime)}
+  .row[aria-checked="true"] .cb svg{opacity:1;transform:none}
+  .none{padding:40px 12px;text-align:center;color:var(--muted);border:1px dashed var(--line-2);border-radius:14px}
+
+  /* footer */
+  .ft{display:flex;align-items:center;gap:14px}
+  .note{flex:1;min-width:0;display:flex;align-items:center;gap:14px;padding:0 20px;min-height:56px;border-radius:14px;border:1px solid var(--line);background:rgba(11,17,13,.7);color:#c3cec7;font-size:14.5px}
+  .note svg{width:22px;height:22px;flex:none;color:#c3cec7}
+  .btn{height:56px;padding:0 34px;border-radius:14px;font-size:17px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:12px;transition:.2s;white-space:nowrap}
+  .btn svg{width:22px;height:22px}
+  .cancel{border:1px solid var(--line-2);background:transparent}
+  .cancel:hover{border-color:var(--lime-line);color:var(--lime)}
+  .save{border:0;background:var(--lime);color:#0a100c;box-shadow:0 0 26px rgba(180,255,44,.22)}
+  .save:hover{transform:translateY(-1px);box-shadow:0 0 38px rgba(180,255,44,.45)}
+
+  /* success + closed states */
+  .done{display:grid;gap:22px;justify-items:start}
+  .done .ok{width:64px;height:64px;border-radius:50%;background:var(--lime);color:#0a100c;display:grid;place-items:center;box-shadow:0 0 36px rgba(180,255,44,.4)}
+  .done .ok svg{width:32px;height:32px}
+  .done h2{margin:0;font-size:30px;font-weight:800;letter-spacing:-.03em}
+  .sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;width:100%}
+  .sum div{padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(11,17,13,.8)}
+  .sum small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .sum b{font-size:17px;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;border:1px solid var(--line-2);background:var(--panel-2);font-size:14px}
+  .chip .medal{width:28px;height:28px;border-width:1px}
+  .closed{display:grid;justify-items:center;gap:14px;text-align:center}
+  .closed[hidden]{display:none}
+  .closed p{margin:0;color:var(--muted)}
+
+  .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);padding:12px 22px;border-radius:999px;background:#101a13;border:1px solid var(--lime-line);font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100vw - 32px);text-align:center;z-index:5}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:980px){
+    body{align-items:start}
+    .cols{grid-template-columns:minmax(0,1fr)}
+    .list{max-height:420px}
+  }
+  @media (max-width:640px){
+    .dialog{padding:18px 16px 16px;border-radius:20px}
+    .trophy{width:56px;height:56px;border-radius:16px}
+    .trophy svg{width:28px;height:28px}
+    .hd{gap:14px}
+    .hd p{font-size:14px}
+    .box{padding:16px}
+    .th{flex-wrap:wrap}
+    .count{margin-left:48px;padding-top:0}
+    .ft{flex-wrap:wrap}
+    .note{flex:1 1 100%}
+    .btn{flex:1;padding:0 20px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<!-- flag sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="uj" viewBox="0 0 60 40"><rect width="60" height="40" fill="#0b2a7a"/><path d="M0 0 60 40M60 0 0 40" stroke="#fff" stroke-width="8"/><path d="M0 0 60 40M60 0 0 40" stroke="#d6262e" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#d6262e" stroke-width="8"/></symbol>
+    <symbol id="star" viewBox="-5 -5 10 10"><path d="M0-4.6 1.1-1.5 4.4-1.4 1.8.6 2.7 3.7 0 1.9-2.7 3.7-1.8.6-4.4-1.4-1.1-1.5Z"/></symbol>
+    <symbol id="f-india" viewBox="0 0 60 40"><rect width="60" height="13.4" fill="#ff9933"/><rect y="13.3" width="60" height="13.4" fill="#fff"/><rect y="26.6" width="60" height="13.4" fill="#138808"/><circle cx="30" cy="20" r="5.2" fill="none" stroke="#1a2a8c" stroke-width="1.2"/><circle cx="30" cy="20" r="1.1" fill="#1a2a8c"/><path d="M30 14.8v10.4M24.8 20h10.4M26.3 16.3l7.4 7.4M33.7 16.3l-7.4 7.4" stroke="#1a2a8c" stroke-width=".6"/></symbol>
+    <symbol id="f-australia" viewBox="0 0 60 40"><rect width="60" height="40" fill="#0b2a7a"/><svg x="0" y="0" width="30" height="20" viewBox="0 0 60 40"><use href="#uj"/></svg><g fill="#fff"><use href="#star" x="15" y="30" width="9" height="9" transform="translate(-4.5 -4.5)"/><use href="#star" x="45" y="8" width="4.4" height="4.4" transform="translate(-2.2 -2.2)"/><use href="#star" x="52" y="17" width="4.4" height="4.4" transform="translate(-2.2 -2.2)"/><use href="#star" x="45" y="31" width="4.4" height="4.4" transform="translate(-2.2 -2.2)"/><use href="#star" x="38" y="19" width="4.4" height="4.4" transform="translate(-2.2 -2.2)"/></g></symbol>
+    <symbol id="f-pakistan" viewBox="0 0 60 40"><rect width="60" height="40" fill="#01411c"/><rect width="15" height="40" fill="#fff"/><circle cx="38" cy="20" r="10" fill="#fff"/><circle cx="41" cy="18.4" r="8.4" fill="#01411c"/><use href="#star" x="45.5" y="14.5" width="7" height="7" transform="translate(-3.5 -3.5) rotate(18 45.5 14.5)" fill="#fff"/></symbol>
+    <symbol id="f-southafrica" viewBox="0 0 60 40"><rect width="60" height="20" fill="#de3831"/><rect y="20" width="60" height="20" fill="#002395"/><path d="M0 3 22 20 0 37M22 20H60" stroke="#fff" stroke-width="11" fill="none"/><path d="M0 3 22 20 0 37M22 20H60" stroke="#007a4d" stroke-width="7" fill="none"/><path d="M0 2.5V37.5L20.5 20Z" fill="#ffb612"/><path d="M0 7V33L14.5 20Z" fill="#000"/></symbol>
+    <symbol id="f-newzealand" viewBox="0 0 60 40"><rect width="60" height="40" fill="#00247d"/><svg x="0" y="0" width="30" height="20" viewBox="0 0 60 40"><use href="#uj"/></svg><g fill="#cc142b" stroke="#fff" stroke-width=".7"><use href="#star" x="45" y="8" width="5.4" height="5.4" transform="translate(-2.7 -2.7)"/><use href="#star" x="52" y="19" width="5.4" height="5.4" transform="translate(-2.7 -2.7)"/><use href="#star" x="40" y="21" width="5" height="5" transform="translate(-2.5 -2.5)"/><use href="#star" x="46" y="32" width="5.8" height="5.8" transform="translate(-2.9 -2.9)"/></g></symbol>
+    <symbol id="f-england" viewBox="0 0 60 40"><rect width="60" height="40" fill="#fff"/><path d="M30 0v40M0 20h60" stroke="#cf142b" stroke-width="8"/></symbol>
+    <symbol id="f-westindies" viewBox="0 0 60 40"><rect width="60" height="40" fill="#7b1d3a"/><circle cx="30" cy="20" r="11" fill="#f2c230"/><circle cx="30" cy="20" r="11" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M30 29V16" stroke="#6b3b12" stroke-width="1.8"/><path d="M30 16c-5-1-8 1-9 4M30 16c5-1 8 1 9 4M30 16c-3-4-7-4-9-2M30 16c3-4 7-4 9-2" stroke="#157a3b" stroke-width="1.8" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="f-srilanka" viewBox="0 0 60 40"><rect width="60" height="40" fill="#f5b800"/><rect x="4" y="4" width="6" height="32" fill="#00534e"/><rect x="11" y="4" width="6" height="32" fill="#eb7400"/><rect x="19" y="4" width="37" height="32" fill="#8d153a"/><path d="M26 28V14h5l3 2 3-2h5v14M30 22h10" stroke="#f5b800" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="f-bangladesh" viewBox="0 0 60 40"><rect width="60" height="40" fill="#006a4e"/><circle cx="27" cy="20" r="11" fill="#f42a41"/></symbol>
+    <symbol id="f-afghanistan" viewBox="0 0 60 40"><rect width="20" height="40" fill="#000"/><rect x="20" width="20" height="40" fill="#d32011"/><rect x="40" width="20" height="40" fill="#007a36"/><circle cx="30" cy="20" r="7" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="30" cy="20" r="2.4" fill="#fff"/></symbol>
+  </defs>
+</svg>
+
+<main>
+  <section class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="title">
+    <div id="formView" style="display:grid;gap:22px">
+      <header class="hd">
+        <span class="trophy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v6a4 4 0 0 1-8 0V4ZM8 6H4.5c0 3 1.2 4.5 3.5 4.8M16 6h3.5c0 3-1.2 4.5-3.5 4.8M12 14v3.5M8.5 20h7M10 17.5h4"/></svg></span>
+        <div>
+          <div class="eyebrow">Tournament setup</div>
+          <h1 id="title">Create New <span>Series</span></h1>
+          <p>Configure tournament details, status tag, and participating cricket teams.</p>
+        </div>
+        <button class="x" type="button" id="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </header>
+
+      <div class="cols">
+        <form class="box form" id="form" novalidate>
+          <div class="fld" id="fName">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v6a4 4 0 0 1-8 0V4ZM8 6H4.5c0 3 1.2 4.5 3.5 4.8M16 6h3.5c0 3-1.2 4.5-3.5 4.8M12 14v3.5M8.5 20h7M10 17.5h4"/></svg></span>
+            <label class="l" for="name">Series / Tournament Name <i>*</i></label>
+            <div class="ctl"><input class="input" id="name" type="text" maxlength="80" placeholder="e.g. ICC Champions Trophy, Asia Cup 2026, Bilateral Series" autocomplete="off" style="padding-right:20px"></div>
+            <p class="err" id="nameErr">Enter a name for the series.</p>
+          </div>
+
+          <div class="fld">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg></span>
+            <label class="l" for="type">Series Type <i>*</i></label>
+            <div class="ctl">
+              <select class="input" id="type">
+                <option value="round-robin">Multi-Team Tournament</option>
+                <option value="series">Bilateral Series</option>
+                <option value="knockout">Knockout Tournament</option>
+              </select>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+          </div>
+
+          <div class="fld">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 18.4 18.4 5.6M8.5 20.2 20.2 8.5"/></svg></span>
+            <label class="l" for="format">Match Format <i>*</i></label>
+            <div class="ctl">
+              <select class="input" id="format">
+                <option value="T20">T20 (20 Overs)</option>
+                <option value="T10">T10 (10 Overs)</option>
+                <option value="ODI">ODI (50 Overs)</option>
+                <option value="TEST">Test (5 Days)</option>
+              </select>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+          </div>
+
+          <div class="fld">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7a1 1 0 0 1 .7.3l7.3 7.3a1 1 0 0 1 0 1.4l-7.6 7.6a1 1 0 0 1-1.4 0l-7.3-7.3a1 1 0 0 1-.4-.6Z"/><circle cx="8" cy="8" r="1.4"/></svg></span>
+            <label class="l" for="status">Status Tag <i>*</i></label>
+            <div class="ctl has-dot">
+              <span class="dot" id="dot"></span>
+              <select class="input" id="status">
+                <option value="upcoming">Upcoming (Not Started)</option>
+                <option value="running">Running (In Progress)</option>
+                <option value="finished">Finished (Completed)</option>
+              </select>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+          </div>
+
+          <div class="fld" id="fSeason">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M8 13.5h.01M12 13.5h.01M16 13.5h.01M8 16.5h.01M12 16.5h.01" stroke-width="2.4"/></svg></span>
+            <label class="l" for="season">Season / Year <i>*</i></label>
+            <div class="ctl">
+              <input class="input" id="season" type="text" value="2026/27" maxlength="9" inputmode="numeric" autocomplete="off">
+              <svg class="cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>
+            </div>
+            <p class="err">Use a year like 2026 or a season like 2026/27.</p>
+          </div>
+        </form>
+
+        <section class="box teams" aria-labelledby="tt">
+          <div class="th">
+            <svg class="people" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 19.5c0-3.4 2.9-5.5 6.5-5.5s6.5 2.1 6.5 5.5V20h-13v-.5Z"/><circle cx="17.2" cy="9" r="2.6"/><path d="M16.6 14.2c3 0 4.9 1.7 4.9 4.6V20h-4.4v-1.2c0-1.7-.6-3.2-1.8-4.4.4-.1.8-.2 1.3-.2Z"/></svg>
+            <div><h2 id="tt">Select Participating Teams</h2><p>Choose teams for this series</p></div>
+            <span class="count tnum" id="count" aria-live="polite">0 teams selected</span>
+          </div>
+          <label class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+            <input id="q" type="search" placeholder="Search teams…" autocomplete="off" aria-label="Search teams">
+          </label>
+          <p class="hint" id="hint"></p>
+          <div class="list" id="list" role="group" aria-label="Teams"></div>
+        </section>
+      </div>
+
+      <footer class="ft">
+        <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.01" stroke-width="2"/></svg>You can add more teams later or edit the series details from the series dashboard.</div>
+        <button class="btn cancel" type="button" id="cancel">Cancel</button>
+        <button class="btn save" type="button" id="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5V4Z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>Save Series</button>
+      </footer>
+    </div>
+
+    <div class="done" id="doneView" hidden>
+      <span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>
+      <div><div class="eyebrow" style="font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--lime)">Series saved</div><h2 id="doneTitle"></h2></div>
+      <div class="sum" id="sum"></div>
+      <div class="chips" id="chips"></div>
+      <p style="margin:0;color:var(--muted)" id="doneNote"></p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap"><button class="btn save" type="button" id="another">Create another series</button></div>
+    </div>
+  </section>
+
+  <div class="closed" id="closed" hidden>
+    <p>Series setup closed.</p>
+    <button class="btn save" type="button" id="reopen">Create New Series</button>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var TEAMS=[
+    {n:"Pakistan Cricket Team",c:"Pakistan",f:"pakistan"},
+    {n:"Indian Cricket Team",c:"India",f:"india"},
+    {n:"Australian Cricket Team",c:"Australia",f:"australia"},
+    {n:"England Cricket Team",c:"England",f:"england"},
+    {n:"New Zealand Cricket Team",c:"New Zealand",f:"newzealand"},
+    {n:"South Africa Cricket Team",c:"South Africa",f:"southafrica"},
+    {n:"West Indies Cricket Team",c:"West Indies",f:"westindies"},
+    {n:"Sri Lanka Cricket Team",c:"Sri Lanka",f:"srilanka"},
+    {n:"Bangladesh Cricket Team",c:"Bangladesh",f:"bangladesh"},
+    {n:"Afghanistan Cricket Team",c:"Afghanistan",f:"afghanistan"}
+  ];
+  /* min / max teams per series type */
+  var RULES={
+    "round-robin":{min:3,max:null,hint:"Select at least 3 teams for a multi-team tournament."},
+    "series":{min:2,max:2,hint:"A bilateral series needs exactly 2 teams."},
+    "knockout":{min:4,max:null,hint:"Select at least 4 teams for a knockout tournament."}
+  };
+  var $=function(i){return document.getElementById(i)};
+  var sel={},submitted=false,timer;
+  var esc=function(s){return s.replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})};
+  var fl=function(k){return '<svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#f-'+k+'"/></svg>'};
+  var tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
+
+  function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){t.classList.remove('show')},2600)}
+  function chosen(){return TEAMS.filter(function(t){return sel[t.n]})}
+
+  function status(){
+    var v=$('status').value,d=$('dot');
+    var col=v==='upcoming'?'var(--lime)':v==='running'?'var(--amber)':'var(--grey)';
+    d.style.background=col;d.style.color=col;
+  }
+
+  function teamCheck(){
+    var r=RULES[$('type').value],n=chosen().length;
+    var bad=n<r.min||(r.max!==null&&n>r.max);
+    $('hint').textContent=r.hint;
+    $('hint').classList.toggle('bad',submitted&&bad);
+    $('count').textContent=n+(n===1?' team selected':' teams selected');
+    $('count').classList.toggle('bad',submitted&&bad);
+    return !bad;
+  }
+
+  function renderList(){
+    var t=$('q').value.trim().toLowerCase(),r=RULES[$('type').value];
+    var rows=TEAMS.filter(function(x){return !t||(x.n+' '+x.c).toLowerCase().indexOf(t)>-1});
+    $('list').innerHTML=rows.length?rows.map(function(x){
+      return '<button type="button" class="row" role="checkbox" aria-checked="'+(!!sel[x.n])+'" data-n="'+esc(x.n)+'">'+
+        '<span class="medal">'+fl(x.f)+'</span>'+
+        '<span class="nm"><b>'+esc(x.n)+'</b><span>'+esc(x.c)+'</span></span>'+
+        '<span class="cb">'+tick+'</span></button>';
+    }).join(''):'<div class="none">No teams match your search.</div>';
+    teamCheck();
+  }
+
+  $('list').addEventListener('click',function(e){
+    var b=e.target.closest('.row');if(!b)return;
+    var n=b.dataset.n,r=RULES[$('type').value];
+    if(!sel[n]&&r.max!==null&&chosen().length>=r.max){toast('This series type allows only '+r.max+' teams. Deselect one first.');return}
+    sel[n]=!sel[n];
+    b.setAttribute('aria-checked',String(!!sel[n]));
+    teamCheck();
+  });
+  $('q').addEventListener('input',renderList);
+  $('type').addEventListener('change',function(){
+    var r=RULES[this.value];
+    /* trim extra picks when switching to a type with a team cap */
+    if(r.max!==null){chosen().slice(r.max).forEach(function(x){sel[x.n]=false})}
+    renderList();
+  });
+  $('status').addEventListener('change',status);
+
+  function validName(){var ok=$('name').value.trim().length>0;$('fName').classList.toggle('bad',!ok);return ok}
+  var seasonOk=function(v){return /^(19|20)\d{2}(\/\d{2})?$/.test(v.trim())};
+  function validSeason(){var ok=seasonOk($('season').value);$('fSeason').classList.toggle('bad',!ok);return ok}
+  $('name').addEventListener('input',function(){if($('fName').classList.contains('bad'))validName()});
+  $('season').addEventListener('input',function(){if($('fSeason').classList.contains('bad'))validSeason()});
+
+  $('save').addEventListener('click',function(){
+    submitted=true;
+    var a=validName(),b=validSeason(),c=teamCheck();
+    if(!a){$('name').focus();return}
+    if(!b){$('season').focus();return}
+    if(!c){toast(RULES[$('type').value].hint);return}
+    var typeTxt=$('type').options[$('type').selectedIndex].text,
+        fmtTxt=$('format').options[$('format').selectedIndex].text,
+        stTxt=$('status').options[$('status').selectedIndex].text,
+        picks=chosen();
+    $('doneTitle').textContent=$('name').value.trim();
+    $('sum').innerHTML=[['Type',typeTxt],['Format',fmtTxt],['Status',stTxt],['Season',$('season').value.trim()],['Teams',String(picks.length)]]
+      .map(function(p){return '<div><small>'+p[0]+'</small><b>'+esc(p[1])+'</b></div>'}).join('');
+    $('chips').innerHTML=picks.map(function(x){return '<span class="chip"><span class="medal">'+fl(x.f)+'</span>'+esc(x.n)+'</span>'}).join('');
+    $('doneNote').textContent='The managers of these '+picks.length+' teams are asked to submit their squads. Preview only: nothing is stored until this form is connected to your backend.';
+    $('formView').hidden=true;$('formView').style.display='none';$('doneView').hidden=false;
+    window.scrollTo({top:0});
+  });
+
+  function resetForm(){
+    $('name').value='';$('type').value='round-robin';$('format').value='T20';$('status').value='upcoming';$('season').value='2026/27';
+    $('q').value='';sel={};submitted=false;
+    $('fName').classList.remove('bad');$('fSeason').classList.remove('bad');
+    status();renderList();
+  }
+  $('another').addEventListener('click',function(){
+    resetForm();$('doneView').hidden=true;$('formView').hidden=false;$('formView').style.display='grid';$('name').focus();
+  });
+  function close(){$('dialog').hidden=true;$('closed').hidden=false;$('reopen').focus()}
+  $('close').addEventListener('click',close);
+  $('cancel').addEventListener('click',close);
+  $('reopen').addEventListener('click',function(){$('closed').hidden=true;$('dialog').hidden=false;$('name').focus()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('dialog').hidden)close()});
+
+  status();renderList();
+})();
+</script>
+
+</body></html>
