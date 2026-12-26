@@ -3,7 +3,7 @@
 (function () {
     'use strict';
 
-    const API = (window.API || 'http://localhost:5001');
+    const API = (window.API || '');
 
     function getUser() {
         try { return JSON.parse(localStorage.getItem('cricketUser')); }

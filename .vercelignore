@@ -1,0 +1,48 @@
+node_modules/
+__pycache__/
+.git/
+.agents/
+.cloud-attachments/
+.freebuff/
+.impeccable/
+.pytest_cache/
+backups/
+car show room diagrams/
+components/
+console/
+Create Series/
+Dash Board/
+Data Seed/
+dossier_work/
+lib/
+login update/
+New folder/
+new page/
+Player Card/
+Player Page/
+Player select/
+report_output/
+scratch/
+series page/
+series squad/
+Team Directory/
+tests/
+verification/
+_verify/
+*.db-shm
+*.db-wal
+*.backup*
+cricket.db
+cricket_registry.db
+*.md
+*.ps1
+*.bat
+*.drawio
+*.xml
+Main.dc.html
+tmp-final.png
+build_full_document.py
+generate_template.py
+patch_all.py
+phase12.py
+undo.py

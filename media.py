@@ -1,11 +1,14 @@
 import os
 import re
 import uuid
+import tempfile
 from PIL import Image
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-UPLOAD_BASE = os.path.join(BASE_DIR, 'images', 'uploads')
-PLAYER_PIC_DIR = os.path.join(BASE_DIR, 'Players Pics')
+IS_VERCEL = bool(os.environ.get('VERCEL'))
+RUNTIME_UPLOAD_ROOT = os.path.join(tempfile.gettempdir(), 'cricket_uploads') if IS_VERCEL else BASE_DIR
+UPLOAD_BASE = os.path.join(RUNTIME_UPLOAD_ROOT, 'images', 'uploads')
+PLAYER_PIC_DIR = os.path.join(RUNTIME_UPLOAD_ROOT, 'Players Pics')
 
 ALLOWED_EXTENSIONS = {'.png', '.jpg', '.jpeg', '.webp'}
 MAX_UPLOAD_SIZE = 3 * 1024 * 1024  # 3 MB
@@ -42,9 +45,6 @@ KIND_CONFIG = {
         'web_prefix': 'images/uploads/branding'
     }
 }
-
-for cfg in KIND_CONFIG.values():
-    os.makedirs(cfg['folder'], exist_ok=True)
 
 def player_pic_filename(player_name, ext):
     """Builds 'Players Pics/<Player Name>.<ext>', keeping the file name the app already uses."""
@@ -102,6 +102,7 @@ def process_and_save_image(file_storage, kind='avatar', filename_stem=None):
         filename = player_pic_filename(filename_stem, out_ext)
     else:
         filename = f"{uuid.uuid4().hex}{out_ext}"
+    os.makedirs(cfg['folder'], exist_ok=True)
     dest_path = os.path.join(cfg['folder'], filename)
 
     if out_format == 'JPEG':

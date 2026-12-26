@@ -17,7 +17,7 @@ from rbac import (
     ApiError, json_body, str_field, email_field, password_field,
     assert_rbac_policies, PUBLIC_WRITE_ALLOWLIST
 )
-from media import process_and_save_image
+from media import process_and_save_image, RUNTIME_UPLOAD_ROOT
 
 # No Flask static route: every asset goes through serve_file() and its extension allowlist.
 app = Flask(__name__, static_folder=None, static_url_path='')
@@ -1592,7 +1592,17 @@ def serve_file(path):
         abort(404)
     if os.path.splitext(path)[1].lower() not in PUBLIC_ASSET_EXTENSIONS:
         abort(404)
-    return send_from_directory(BASE_DIR, path)
+    base_candidate = os.path.join(BASE_DIR, path)
+    if os.path.isfile(base_candidate):
+        return send_from_directory(BASE_DIR, path)
+    if RUNTIME_UPLOAD_ROOT != BASE_DIR:
+        tmp_candidate = os.path.join(RUNTIME_UPLOAD_ROOT, path)
+        if os.path.isfile(tmp_candidate):
+            return send_from_directory(RUNTIME_UPLOAD_ROOT, path)
+    abort(404)
 
 if __name__ == '__main__':
-    app.run(port=5001, debug=True)
+    host = os.environ.get('HOST', '0.0.0.0')
+    port = int(os.environ.get('PORT', 5001))
+    debug = os.environ.get('FLASK_DEBUG') == '1' or os.environ.get('APP_ENV') == 'dev'
+    app.run(host=host, port=port, debug=debug)

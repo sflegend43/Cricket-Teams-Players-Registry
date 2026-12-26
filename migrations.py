@@ -1,10 +1,28 @@
 import sqlite3
 import os
+import shutil
+import tempfile
 import hashlib
 import datetime
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.path.join(BASE_DIR, 'cricket_stats.db')
+
+def resolve_db_path():
+    override = os.environ.get('DB_PATH')
+    if override:
+        return override
+    src_db = os.path.join(BASE_DIR, 'cricket_stats.db')
+    if os.environ.get('VERCEL'):
+        tmp_db = os.path.join(tempfile.gettempdir(), 'cricket_stats.db')
+        if not os.path.exists(tmp_db) and os.path.exists(src_db):
+            tmp_part = f"{tmp_db}.{os.getpid()}.tmp"
+            shutil.copy2(src_db, tmp_part)
+            os.chmod(tmp_part, 0o644)
+            os.replace(tmp_part, tmp_db)
+        return tmp_db
+    return src_db
+
+DB_PATH = resolve_db_path()
 
 def get_db(db_path=DB_PATH):
     conn = sqlite3.connect(db_path)
