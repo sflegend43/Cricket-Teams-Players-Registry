@@ -394,6 +394,10 @@ async function loadPlayers() {
 
         const res = await fetch('/api/players', { headers: authHeaders() });
 
+        if (res.status === 401) {
+            window.CricketShell.handleUnauthorized();
+            return;
+        }
         if (!res.ok) throw new Error('HTTP ' + res.status);
 
         allPlayers = await res.json();
@@ -430,9 +434,15 @@ async function loadPlayers() {
 
         if (countLbl) countLbl.textContent = 'Players could not be loaded.';
 
+        const detail = err && err.message && err.message.startsWith('HTTP ')
+
+            ? 'The server responded with ' + esc(err.message) + '. Please try again.'
+
+            : 'Could not reach the server. Please check your connection and try again.';
+
         grid.innerHTML = '<div class="state"><h3>Could not load players</h3>' +
 
-            '<p>Check that the server is running (python app.py), then try again.</p>' +
+            '<p>' + detail + '</p>' +
 
             '<button type="button" class="btn btn-p btn-sm" id="retry-load">Try again</button></div>';
 

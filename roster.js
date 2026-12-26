@@ -183,6 +183,10 @@ async function loadRosterPage() {
             fetch('/api/players', { headers: authHeaders() })
         ]);
 
+        if (teamsRes.status === 401 || playersRes.status === 401) {
+            window.CricketShell.handleUnauthorized();
+            return;
+        }
         if (!teamsRes.ok || !playersRes.ok) throw new Error('API response failed');
 
         const allTeams = await teamsRes.json();

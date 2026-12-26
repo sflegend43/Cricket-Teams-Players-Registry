@@ -8,9 +8,21 @@
         catch { return null; }
     }
 
-    function logout() {
+    function clearAuth() {
         localStorage.removeItem('cricketUser');
+        localStorage.removeItem('cricketToken');
+    }
+
+    function logout() {
+        clearAuth();
         window.location.href = 'login.html';
+    }
+
+    function handleUnauthorized() {
+        clearAuth();
+        if (!window.location.pathname.endsWith('login.html')) {
+            window.location.href = 'login.html';
+        }
     }
 
     function esc(value) {
@@ -38,7 +50,7 @@
         setTimeout(() => el.remove(), 3500);
     }
 
-    window.CricketShell = { getUser, logout, esc, toast };
+    window.CricketShell = { getUser, logout, handleUnauthorized, esc, toast };
 
     if (!getUser()) window.location.href = 'landing.html';
 })();

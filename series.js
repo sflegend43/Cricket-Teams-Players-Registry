@@ -2045,6 +2045,10 @@ const FLAG_SYMBOLS = {
 
 
 
+            if (res.status === 401) {
+                window.CricketShell.handleUnauthorized();
+                return;
+            }
             if (!res.ok) throw new Error('Failed to fetch series');
 
 

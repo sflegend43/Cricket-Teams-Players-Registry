@@ -31,12 +31,20 @@ function loadUser() {
 async function loadDashboardStats() {
     const userStr = localStorage.getItem('cricketUser');
     if (!userStr) return;
-    const token = JSON.parse(userStr).token;
+    let parsed = null;
+    try { parsed = JSON.parse(userStr); } catch { parsed = null; }
+    const token = localStorage.getItem('cricketToken') || (parsed && parsed.token) || '';
 
     try {
         const res = await fetch('/api/stats/overview', {
             headers: token ? { 'Authorization': 'Bearer ' + token } : {}
         });
+        if (res.status === 401) {
+            localStorage.removeItem('cricketUser');
+            localStorage.removeItem('cricketToken');
+            window.location.href = 'login.html';
+            return;
+        }
         if (res.ok) {
             const data = await res.json();
             const players = data.players != null ? Number(data.players) : 251;

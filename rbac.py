@@ -8,6 +8,7 @@ import datetime
 from functools import wraps
 from contextlib import contextmanager
 from flask import request, jsonify, g
+from itsdangerous import URLSafeTimedSerializer, BadSignature, SignatureExpired
 from werkzeug.security import generate_password_hash
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -133,8 +134,18 @@ def public_user(user_dict):
 def hash_token(raw_token):
     return hashlib.sha256(raw_token.strip().encode('utf-8')).hexdigest()
 
+def _get_session_serializer():
+    secret = os.environ.get('SECRET_KEY')
+    if os.environ.get('VERCEL') and secret:
+        return URLSafeTimedSerializer(secret, salt='cricket-session-v1')
+    return None
+
 def create_session(conn, user_id, user_agent=None):
-    raw_token = secrets.token_urlsafe(32)
+    serializer = _get_session_serializer()
+    if serializer:
+        raw_token = 'v1.' + serializer.dumps({'uid': user_id, 'jti': secrets.token_urlsafe(16)})
+    else:
+        raw_token = secrets.token_urlsafe(32)
     thash = hash_token(raw_token)
     expires_at = (datetime.datetime.now() + datetime.timedelta(days=7)).strftime('%Y-%m-%d %H:%M:%S')
     conn.execute('''
@@ -157,6 +168,26 @@ def resolve_session(conn, raw_token):
     ''', (thash,)).fetchone()
 
     if not row:
+        serializer = _get_session_serializer()
+        if serializer and raw_token.startswith('v1.'):
+            try:
+                payload = serializer.loads(raw_token[3:], max_age=7 * 24 * 3600)
+                uid = payload.get('uid')
+            except (BadSignature, SignatureExpired):
+                return None
+            if not uid:
+                return None
+            user_row = conn.execute('''
+                SELECT id, fullname, email, role, teamName, status, avatarPath,
+                       preferredTeam, created
+                FROM users
+                WHERE id = ?
+            ''', (uid,)).fetchone()
+            if not user_row or user_row['status'] != 'active':
+                return None
+            data = dict(user_row)
+            data['tokenHash'] = thash
+            return data
         return None
 
     # Check status

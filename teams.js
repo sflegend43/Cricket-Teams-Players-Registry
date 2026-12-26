@@ -266,6 +266,10 @@ async function loadTeams() {
             fetch('/api/teams', { headers: authHeaders() }),
             fetch('/api/players', { headers: authHeaders() })
         ]);
+        if (tRes.status === 401 || pRes.status === 401) {
+            window.CricketShell.handleUnauthorized();
+            return;
+        }
         if (!tRes.ok || !pRes.ok) throw new Error('HTTP ' + tRes.status + '/' + pRes.status);
         allTeams = await tRes.json();
         allPlayers = await pRes.json();
@@ -274,8 +278,11 @@ async function loadTeams() {
         console.error(err);
         const countLbl = document.getElementById('team-count-label');
         if (countLbl) countLbl.textContent = 'Teams could not be loaded.';
+        const detail = err && err.message && err.message.startsWith('HTTP ')
+            ? 'The server responded with ' + esc(err.message) + '. Please try again.'
+            : 'Could not reach the server. Please check your connection and try again.';
         grid.innerHTML = '<div class="state"><h3>Could not load teams</h3>' +
-            '<p>Check that the server is running (python app.py), then try again.</p>' +
+            '<p>' + detail + '</p>' +
             '<button type="button" class="btn btn-p btn-sm" id="retry-load">Try again</button></div>';
     }
 }
