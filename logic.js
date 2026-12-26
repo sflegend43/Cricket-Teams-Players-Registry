@@ -226,16 +226,16 @@ async function loadSeriesList() {
         }
 
         listEl.innerHTML = series.map(s => {
-            const statusClass = (s.status || '').toLowerCase();
+            const statusClass = (s.seriesType || '').toLowerCase();
             return `
                 <div class="modal-card-item">
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;">
                         <h4>${esc(s.seriesName)}</h4>
-                        <span class="pill-status ${esc(statusClass)}">${esc(s.status)}</span>
+                        <span class="pill-status ${esc(statusClass)}">${esc(s.seriesType || 'Series')}</span>
                     </div>
-                    <p style="margin-top: 4px;">${esc(s.seriesType)} &bull; ${esc(s.format)} Format</p>
+                    <p style="margin-top: 4px;">${esc(s.seriesType || 'Series')} &bull; ${s.teamsCount || 0} teams</p>
                     <div class="modal-meta-row">
-                        <span>${s.teamsCount} Teams &bull; Season ${esc(s.season || '2026/27')}</span>
+                        <span>${s.teamsCount || 0} Teams &bull; ${s.isFavorite ? 'Your series' : 'Series #' + s.seriesID}</span>
                         <span style="color: var(--accent); font-weight: 600;">Enrolled</span>
                     </div>
                 </div>

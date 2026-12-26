@@ -42,7 +42,7 @@
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
     border: 1px solid rgba(182, 255, 46, 0.38);
-    box-shadow: 0 0 28px rgba(182, 255, 46, 0.1), 0 10px 24px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
     pointer-events: auto;
 }
 
@@ -133,7 +133,7 @@
 .cr-btn-o:hover { 
     border-color: var(--cr-accent); 
     color: var(--cr-text); 
-    box-shadow: 0 0 16px rgba(182, 255, 46, 0.45), inset 0 0 6px rgba(182, 255, 46, 0.15);
+    box-shadow: none;
 }
 .cr-btn-o[aria-current="page"] { 
     border-color: var(--cr-accent); 
@@ -158,7 +158,7 @@
     background: var(--cr-accent-hover); 
     border-color: var(--cr-accent-hover); 
     color: var(--cr-ink) !important; 
-    box-shadow: 0 0 24px rgba(182, 255, 46, 0.55);
+    box-shadow: none;
 }
 .cr-btn-p[aria-current="page"] {
     background: var(--cr-accent);

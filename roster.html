@@ -8,7 +8,7 @@
     <meta name="description" content="View official cricket team squad roster, player profiles and statistics.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Archivo:wght@700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="app.css">
     <link rel="stylesheet" href="navbar.css">
     <script>if (!localStorage.getItem('cricketUser')) window.location.href = 'landing.html';</script>
@@ -36,7 +36,9 @@
         <header class="roster-team-header" id="team-header-card">
             <div class="team-header-main">
                 <div class="team-crest-badge" id="roster-team-crest">
-                    <span class="team-crest-placeholder">🏏</span>
+                    <span class="team-crest-placeholder" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 20 5.5-5.5"/><rect x="8.6" y="1.6" width="5.4" height="10.4" rx="2.7" transform="rotate(45 11.3 6.8)"/><circle cx="19.4" cy="19.4" r="2.6"/></svg>
+                    </span>
                 </div>
                 <div class="team-header-details">
                     <div class="team-header-tags">
@@ -49,15 +51,15 @@
                     <h1 class="team-header-name" id="roster-team-title">Loading Team...</h1>
                     <div class="team-header-meta">
                         <div class="meta-pill">
-                            <span class="lbl">HEAD COACH</span>
+                            <span class="lbl">Head coach</span>
                             <b id="roster-head-coach">...</b>
                         </div>
                         <div class="meta-pill" id="roster-manager-pill">
-                            <span class="lbl">MANAGER</span>
+                            <span class="lbl">Manager</span>
                             <b id="roster-manager-name">...</b>
                         </div>
                         <div class="meta-pill count-pill">
-                            <span class="lbl">SQUAD SIZE</span>
+                            <span class="lbl">Squad size</span>
                             <b id="roster-squad-size">0 Players</b>
                         </div>
                     </div>
@@ -69,7 +71,7 @@
         <section class="roster-panel" aria-label="Team Roster Panel">
             <div class="roster-panel-head">
                 <div>
-                    <h2 class="roster-panel-title">Team <span class="text-lime">Roster</span></h2>
+                    <h2 class="roster-panel-title">Team roster</h2>
                     <p class="roster-panel-sub">Select any squad player from the table to view their full details.</p>
                 </div>
                 <div class="roster-count-indicator">

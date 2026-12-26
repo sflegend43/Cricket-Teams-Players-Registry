@@ -55,6 +55,7 @@
 
 
         search: '',
+        focus: '',
 
 
 
@@ -852,7 +853,7 @@ const FLAG_SYMBOLS = {
 
 
 
-                ? 'Browse tournaments, statuses and finalized squads.'
+                ? 'Browse tournaments, follow the teams you pick and open their final squads.'
 
 
 
@@ -880,7 +881,11 @@ const FLAG_SYMBOLS = {
 
 
 
+        state.focus = focusTeamValue();
+
         await Promise.all([loadTeams(), loadSeries()]);
+
+        setupFocusControl();
 
 
 
@@ -2092,6 +2097,98 @@ const FLAG_SYMBOLS = {
 
 
 
+    // ── Focus team: manager's own team, fan's saved preference ──
+
+    function focusTeamValue() {
+        const user = getUser() || {};
+        const role = (user.role || '').toLowerCase();
+        if (role === 'manager') return user.teamName || '';
+        if (role === 'fan') return user.preferredTeam || '';
+        return state.focus || '';
+    }
+
+    function showFocusHint(text) {
+        const hint = document.getElementById('focus-hint');
+        if (!hint) return;
+        hint.textContent = text || '';
+        hint.hidden = !text;
+    }
+
+    function applyFocus(team) {
+        state.focus = team || '';
+        const key = state.focus.trim().toLowerCase();
+        allSeries.forEach(s => {
+            s.isFavorite = Boolean(key) && (s.teams || []).some(
+                t => (t.teamName || '').trim().toLowerCase() === key
+            );
+        });
+    }
+
+    function setupFocusControl() {
+        const sel = document.getElementById('focus-team');
+        if (!sel) return;
+
+        const user = getUser() || {};
+        const role = (user.role || '').toLowerCase();
+        const current = state.focus;
+
+        const options = ['<option value="">Newest series first</option>'];
+        allTeams.forEach(t => {
+            options.push(`<option value="${esc(t.teamName)}">${esc(t.teamName)}</option>`);
+        });
+        sel.innerHTML = options.join('');
+        if (current && !allTeams.some(t => t.teamName === current)) {
+            sel.insertAdjacentHTML('beforeend', `<option value="${esc(current)}">${esc(current)}</option>`);
+        }
+        sel.value = current;
+
+        if (role === 'manager') {
+            sel.disabled = true;
+            const lbl = document.getElementById('focus-label');
+            if (lbl) lbl.textContent = 'Your team';
+            showFocusHint('');
+            return;
+        }
+
+        if (role === 'admin') {
+            sel.disabled = true;
+            showFocusHint('Newest series show first.');
+            return;
+        }
+
+        showFocusHint(current ? '' : 'Pick a team to keep its series at the top.');
+
+        sel.addEventListener('change', async () => {
+            const team = sel.value;
+            sel.disabled = true;
+            try {
+                const res = await fetch('/api/me', {
+                    method: 'PUT',
+                    headers: authHeaders(),
+                    body: JSON.stringify({
+                        fullname: (user.fullname || 'Fan').trim() || 'Fan',
+                        preferredTeam: team
+                    })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) throw new Error(data.error || 'Could not save your preference');
+
+                const stored = { ...(getUser() || {}), preferredTeam: data.user ? data.user.preferredTeam : (team || null) };
+                localStorage.setItem('cricketUser', JSON.stringify(stored));
+
+                applyFocus(team);
+                renderSeriesGrid();
+                showFocusHint(team ? '' : 'Newest series show first.');
+                toast(team ? `${team} series are pinned to the top.` : 'Team preference cleared.');
+            } catch (err) {
+                toast(err.message || 'Could not save your preference', 'error');
+                sel.value = state.focus;
+            } finally {
+                sel.disabled = false;
+            }
+        });
+    }
+
     function getFilteredSeries() {
 
 
@@ -2140,11 +2237,15 @@ const FLAG_SYMBOLS = {
 
 
 
-        // Default newest first
+        // Own-team series first, then newest first
+
+        applyFocus(state.focus)
 
 
 
-        list.sort((a, b) => ((b.seriesID || 0) - (a.seriesID || 0)));
+        list.sort((a, b) =>
+            (Number(b.isFavorite) - Number(a.isFavorite)) ||
+            ((b.seriesID || 0) - (a.seriesID || 0)));
 
 
 
@@ -2328,7 +2429,7 @@ const FLAG_SYMBOLS = {
 
 
 
-            <article class="card" data-id="${x.seriesID}">
+            <article class="card${x.isFavorite ? ' card-fav' : ''}" data-id="${x.seriesID}">
 
 
 
@@ -2368,7 +2469,7 @@ const FLAG_SYMBOLS = {
 
 
 
-                            <span>${ICON.users}${teamsList.length} participating teams</span>
+                            <span>${ICON.users}${teamsList.length} ${teamsList.length === 1 ? 'team' : 'teams'} competing</span>
 
 
 
@@ -2584,7 +2685,7 @@ const FLAG_SYMBOLS = {
 
 
 
-                    ${allSeries.length ? 'Try another status, format or search query.' : (isAdmin ? 'Create the first series to get started.' : 'No series have been created yet.')}
+                    ${allSeries.length ? 'Try another search, or clear the team filter.' : (isAdmin ? 'Create the first series to get started.' : 'No series have been created yet.')}
 
 
 
@@ -2600,7 +2701,24 @@ const FLAG_SYMBOLS = {
 
 
 
-            grid.innerHTML = list.map(x => card(x, role, managedTeam)).join('');
+            const favList = list.filter(x => x.isFavorite);
+            const restList = list.filter(x => !x.isFavorite);
+            const groupHead = (title, count) => `
+                <div class="group-hd">
+                    <h2>${esc(title)}</h2>
+                    <span class="group-count tnum">${count}</span>
+                </div>
+            `;
+
+            if (favList.length && restList.length) {
+                grid.innerHTML =
+                    groupHead(state.focus, favList.length) +
+                    favList.map(x => card(x, role, managedTeam)).join('') +
+                    groupHead('Other series', restList.length) +
+                    restList.map(x => card(x, role, managedTeam)).join('');
+            } else {
+                grid.innerHTML = list.map(x => card(x, role, managedTeam)).join('');
+            }
 
 
 
@@ -2834,11 +2952,11 @@ function clearFormErrors() {
 
 
 
-        document.getElementById('seriesModalTitle').innerHTML = 'Create New <span class="text-lime">Series</span>';
+        document.getElementById('seriesModalTitle').textContent = 'Create series';
 
 
 
-        document.getElementById('seriesFormTag').textContent = 'TOURNAMENT SETUP';
+        document.getElementById('seriesFormTag').textContent = 'Series setup';
 
 
 
@@ -2858,7 +2976,7 @@ function clearFormErrors() {
 
 
 
-        if (submitTxt) submitTxt.textContent = 'Save Series';
+        if (submitTxt) submitTxt.textContent = 'Save series';
 
 
 
@@ -2922,11 +3040,11 @@ function clearFormErrors() {
 
 
 
-        document.getElementById('seriesModalTitle').innerHTML = 'Edit Series &amp; <span class="text-lime">Tournament</span>';
+        document.getElementById('seriesModalTitle').textContent = 'Edit series';
 
 
 
-        document.getElementById('seriesFormTag').textContent = 'UPDATE CONFIGURATION';
+        document.getElementById('seriesFormTag').textContent = 'Series setup';
 
 
 
@@ -2946,7 +3064,7 @@ function clearFormErrors() {
 
 
 
-        if (submitTxt) submitTxt.textContent = 'Save Changes';
+        if (submitTxt) submitTxt.textContent = 'Save changes';
 
 
 
@@ -4612,19 +4730,11 @@ function clearFormErrors() {
 
             if (selected >= 11) {
 
-
-
                 statusEl.textContent = 'Minimum squad size reached.';
-
-
 
             } else {
 
-
-
                 statusEl.textContent = 'Pick at least 11 players to submit.';
-
-
 
             }
 
@@ -6290,7 +6400,8 @@ function clearFormErrors() {
 
 
 
-                    const pos = p.battingPosition || 'Middle order';
+                    const pos = (p.battingPositionLabel || p.battingPosition || 'Middle order')
+                        .toString().replace(/_/g, ' ').toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
 
 
 

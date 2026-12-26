@@ -1638,19 +1638,19 @@ select.form-input { appearance: none; background-image: url("data:image/svg+xml,
 
 
 
-    background: transparent;
+    background: rgba(255, 255, 255, 0.06);
 
 
 
-    border: none;
+    border: 1px solid var(--border-strong);
 
 
 
-    color: var(--muted);
+    color: var(--text);
 
 
 
-    font-size: 26px;
+    font-size: 24px;
 
 
 
@@ -1658,7 +1658,19 @@ select.form-input { appearance: none; background-image: url("data:image/svg+xml,
 
 
 
+    display: grid;
+
+
+
+    place-items: center;
+
+
+
     cursor: pointer;
+
+
+
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 
 
 
@@ -1666,7 +1678,23 @@ select.form-input { appearance: none; background-image: url("data:image/svg+xml,
 
 
 
-.modal-close:hover { color: var(--text); }
+.modal-close:hover {
+
+
+
+    border-color: var(--accent);
+
+
+
+    background: rgba(182, 255, 46, 0.12);
+
+
+
+    color: var(--accent);
+
+
+
+}
 
 
 
@@ -5883,6 +5911,42 @@ select.form-input { appearance: none; background-image: url("data:image/svg+xml,
 
 
 
+
+
+
+.sr-only {
+
+    position: absolute;
+
+    width: 1px;
+
+    height: 1px;
+
+    padding: 0;
+
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip: rect(0 0 0 0);
+
+    white-space: nowrap;
+
+    border: 0;
+
+}
+
+
+
+.file-thumb-lg {
+
+    width: 56px;
+
+    height: 56px;
+
+    border-radius: 8px;
+
+}
 
 
 
@@ -24386,4 +24450,122 @@ select.form-input { appearance: none; background-image: url("data:image/svg+xml,
     height: 100%;
     border-radius: 2px;
     transition: width 0.3s ease;
+}
+
+
+/* ==========================================================================
+   Deslop pass. Presentation only: no route, hook, id or data binding changes.
+   One place for the system rules, so pages inherit the fixes instead of each
+   rule being patched where it is used.
+   ========================================================================== */
+
+/* Type. Headings take Archivo, body and UI stay on Inter. Two clearly
+   different families, one job each. */
+h1, h2, h3, h4,
+.greet h1, .page-title, .page-hero-title, .teams-page-title,
+.roster-panel-title, .team-header-name, .feat-name, .modal-box h3 {
+    font-family: 'Archivo', 'Inter', system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+/* Labels read as sentences. Caps plus wide tracking is a template tell, and it
+   names nothing the reader cannot see. */
+label, th, .hero-tag, .teams-hero-head .tag, .eyebrow, .lbl, .stat-name,
+.stat .top span, .spec-label, .tag, .tag-pill, .muted-chip,
+.series-dialog-eyebrow, .form-group label, .field-label,
+.role-badge, .role-badge-mini, .pc-role, .kind, small,
+.meta-pill .lbl, table th, .roster-table th, .prog .lab,
+.team-card .kind, .team-card .facts small, .stat-mini small,
+.detail-player-card .row small {
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+/* A dot beside a label marks a state or it is ornament. This one marks none. */
+.team-card .kind::before {
+    display: none;
+}
+
+/* Hover lifts a button by colour, not by glow. */
+.btn-add-player,
+.btn-add-team,
+.btn-add-player:hover,
+.btn-add-team:hover,
+.legend li i,
+.team-crest-badge {
+    box-shadow: none;
+}
+
+/* Glow is an attention signal. Keep it off static surfaces so the one
+   interactive accent still means something. */
+.hero-tag, .teams-hero-head .tag, .page-hero-title .text-lime,
+.teams-page-title .text-lime, .roster-panel-title .text-lime, .dash-pill,
+.glow-box {
+    box-shadow: none;
+}
+
+/* A second colour inside a heading is decoration. The heading keeps one
+   colour; size and weight carry the emphasis. */
+h1 .text-lime, h2 .text-lime, h3 .text-lime,
+.page-hero-title .text-lime, .teams-page-title .text-lime,
+.roster-panel-title .text-lime, .greet h1 .text-lime {
+    color: inherit;
+    text-shadow: none;
+}
+
+/* The stat footer holds one fact per card, left aligned, now that the
+   decorative trend arrows are gone. */
+.stat .foot {
+    justify-content: flex-start;
+}
+
+/* Button aliases used by profile.html, mapped onto the shared system so the
+   native browser control style never shows through. */
+.btn-primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border: 1px solid var(--accent);
+}
+.btn-primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: var(--accent-ink);
+}
+.btn-secondary {
+    background: var(--surface-input);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+}
+.btn-secondary:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--text);
+}
+.btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+}
+.btn-outline:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--text);
+}
+label.btn {
+    cursor: pointer;
+}
+
+/* Keyboard focus stays visible on every interactive element. */
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Loop nothing on its own. Respect the system motion setting. */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

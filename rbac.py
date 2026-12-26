@@ -124,6 +124,7 @@ def public_user(user_dict):
         'role': user_dict['role'].lower(),
         'teamName': user_dict.get('teamName'),
         'status': user_dict.get('status', 'active'),
+        'preferredTeam': user_dict.get('preferredTeam'),
         'avatarPath': user_dict.get('avatarPath'),
         'created': user_dict.get('created'),
         'lastLogin': user_dict.get('lastLogin')
@@ -148,7 +149,8 @@ def resolve_session(conn, raw_token):
     thash = hash_token(raw_token)
     row = conn.execute('''
         SELECT s.tokenHash, s.expiresAt, s.lastSeen,
-               u.id, u.fullname, u.email, u.role, u.teamName, u.status, u.avatarPath, u.created
+               u.id, u.fullname, u.email, u.role, u.teamName, u.status, u.avatarPath,
+               u.preferredTeam, u.created
         FROM sessions s
         JOIN users u ON s.userID = u.id
         WHERE s.tokenHash = ?

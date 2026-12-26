@@ -383,6 +383,16 @@ def apply_migrations(db_path=DB_PATH):
             conn.execute("INSERT INTO schema_version (version) VALUES (14)")
         print("Migration 14 complete.")
 
+    # Migration 15: Persisted team preference for fans (series ordering)
+    if current_version < 15:
+        print("Running migration 15: adding users.preferredTeam...")
+        with conn:
+            cols = [r['name'] for r in conn.execute('PRAGMA table_info(users)').fetchall()]
+            if 'preferredTeam' not in cols:
+                conn.execute('ALTER TABLE users ADD COLUMN preferredTeam TEXT')
+            conn.execute("INSERT INTO schema_version (version) VALUES (15)")
+        print("Migration 15 complete.")
+
     conn.close()
     print("All migrations executed successfully.")
 

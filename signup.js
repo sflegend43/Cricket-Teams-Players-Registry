@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
         password() {
             const v = fields.password.input.value;
             if (!v) return 'Enter a password.';
-            return v.length >= 6 ? '' : 'Password must be at least 6 characters.';
+            return v.length >= 8 ? '' : 'Password must be at least 8 characters.';
         },
         confirm() {
             const v = fields.confirm.input.value;

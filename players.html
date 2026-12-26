@@ -7,7 +7,7 @@
     <meta name="description" content="Browse, search and manage cricket players by country.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Archivo:wght@700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="app.css">
     <link rel="stylesheet" href="navbar.css">
     <script>if (!localStorage.getItem('cricketUser')) window.location.href = 'landing.html';</script>
@@ -21,8 +21,7 @@
         <section class="player-hero">
             <div class="player-hero-content">
                 <div class="hero-text-group">
-                    <span class="hero-tag">PLAYERS</span>
-                    <h1 class="hero-title">Player <span class="text-lime">Registry</span></h1>
+                    <h1 class="hero-title">Player registry</h1>
                     <p class="hero-sub">Explore and manage cricket players, their profiles, roles and national squads.</p>
                 </div>
                 <div class="hero-row">
@@ -137,6 +136,18 @@
                             <option value="LOWER_ORDER">Lower Order</option>
                             <option value="TAIL">Tail</option>
                         </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="add-pic">Player Photo</label>
+                    <div class="file-picker-row">
+                        <input type="file" id="add-pic" accept="image/png,image/jpeg,image/webp" class="sr-only">
+                        <label for="add-pic" class="btn-browse-file">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                            <span>Pick Image</span>
+                        </label>
+                        <span class="file-status" id="add-pic-status">No image picked</span>
+                        <div class="file-thumb file-thumb-lg" id="add-pic-preview" hidden></div>
                     </div>
                 </div>
                 <div class="form-error" id="add-error" role="alert"></div>

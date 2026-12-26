@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>User Profile — CricketStats Pro</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cabinet+Grotesk:wght@700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Archivo:wght@700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="navbar.css">
     <link rel="stylesheet" href="app.css">
     <style>
@@ -14,8 +14,8 @@
             padding: 0 20px;
         }
         .profile-card {
-            background: #141B17;
-            border: 1px solid #26332B;
+            background: var(--surface, #161c18);
+            border: 1px solid var(--border, #232b26);
             border-radius: 16px;
             padding: 32px;
             margin-bottom: 24px;
@@ -26,21 +26,21 @@
             gap: 24px;
             margin-bottom: 32px;
             padding-bottom: 24px;
-            border-bottom: 1px solid #26332B;
+            border-bottom: 1px solid var(--border, #232b26);
         }
         .avatar-box {
             position: relative;
             width: 96px;
             height: 96px;
             border-radius: 50%;
-            background: #19221D;
-            border: 2px solid #B7FF2A;
+            background: var(--bg-alt, #121614);
+            border: 2px solid var(--accent, #b6ff2e);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 36px;
             font-weight: 700;
-            color: #B7FF2A;
+            color: var(--accent, #b6ff2e);
             overflow: hidden;
             flex-shrink: 0;
         }
@@ -65,24 +65,22 @@
             display: block;
             font-size: 13px;
             font-weight: 600;
-            color: #98A49C;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            color: var(--muted, #a1a1a8);
             margin-bottom: 8px;
         }
         .form-group input {
             width: 100%;
             padding: 12px 16px;
-            background: #0B0F0D;
-            border: 1px solid #26332B;
+            background: var(--surface-input, #141a17);
+            border: 1px solid var(--border, #232b26);
             border-radius: 8px;
-            color: #F4F7F2;
+            color: var(--text, #f4f5f2);
             font-size: 15px;
             font-family: inherit;
         }
         .form-group input:focus {
             outline: none;
-            border-color: #B7FF2A;
+            border-color: var(--accent, #b6ff2e);
         }
         .form-group input[disabled] {
             opacity: 0.6;
@@ -99,8 +97,8 @@
     <div id="app-header" data-variant="app" data-current="profile.html"></div>
 
     <div class="profile-container">
-        <h1 style="font-family: 'Cabinet Grotesk', sans-serif; font-size: 32px; font-weight: 900; margin-bottom: 8px;">My Profile</h1>
-        <p style="color: #98A49C; margin-bottom: 32px;">Manage your account details, profile avatar, and security settings.</p>
+        <h1 style="font-family: 'Archivo', sans-serif; font-size: 32px; font-weight: 800; margin-bottom: 8px;">My profile</h1>
+        <p style="color: var(--muted, #a1a1a8); margin-bottom: 32px;">Manage your account details, profile picture and password.</p>
 
         <!-- Profile Details & Avatar Card -->
         <div class="profile-card">
@@ -110,13 +108,13 @@
                 </div>
                 <div>
                     <h2 id="display-name" style="font-size: 22px; font-weight: 700; margin-bottom: 4px;">Loading...</h2>
-                    <p id="display-role" style="color: #B7FF2A; font-size: 14px; font-weight: 600; text-transform: uppercase;">Fan</p>
+                    <p id="display-role" style="color: var(--accent, #b6ff2e); font-size: 14px; font-weight: 600;">Fan</p>
                     <div style="display: flex; gap: 8px; margin-top: 12px;">
                         <label class="btn btn-secondary" style="font-size: 12px; padding: 6px 12px; cursor: pointer;">
                             Upload New Avatar
                             <input type="file" id="avatar-input" accept="image/png, image/jpeg, image/webp" style="display: none;">
                         </label>
-                        <button type="button" class="btn btn-outline" id="remove-avatar-btn" style="font-size: 12px; padding: 6px 12px; border-color: #36423B; color: #98A49C;">Remove</button>
+                        <button type="button" class="btn btn-outline" id="remove-avatar-btn" style="font-size: 12px; padding: 6px 12px; border-color: var(--border-strong, #36423b); color: var(--muted, #a1a1a8);">Remove</button>
                     </div>
                 </div>
             </div>
@@ -142,7 +140,7 @@
                 </div>
                 <div class="btn-row">
                     <button type="submit" class="btn btn-primary" id="save-profile-btn">Save Changes</button>
-                    <a href="admin.html" id="admin-console-link" class="btn btn-outline" style="display: none; border-color: #B7FF2A; color: #B7FF2A; text-decoration: none;">Open Admin Console →</a>
+                    <a href="admin.html" id="admin-console-link" class="btn btn-outline" style="display: none; border-color: var(--accent, #b6ff2e); color: var(--accent, #b6ff2e); text-decoration: none;">Open admin console</a>
                     <span id="profile-status" style="align-self: center; font-size: 14px;"></span>
                 </div>
             </form>
@@ -151,7 +149,7 @@
         <!-- Security & Password Change Card -->
         <div class="profile-card">
             <h2 style="font-size: 20px; font-weight: 700; margin-bottom: 16px;">Change Password</h2>
-            <p style="color: #98A49C; font-size: 14px; margin-bottom: 24px;">Updating your password will automatically terminate sessions on other devices.</p>
+            <p style="color: var(--muted, #a1a1a8); font-size: 14px; margin-bottom: 24px;">Updating your password will automatically terminate sessions on other devices.</p>
 
             <form id="password-form">
                 <div class="form-grid">

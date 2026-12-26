@@ -1,9 +1,11 @@
 import os
+import re
 import uuid
 from PIL import Image
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 UPLOAD_BASE = os.path.join(BASE_DIR, 'images', 'uploads')
+PLAYER_PIC_DIR = os.path.join(BASE_DIR, 'Players Pics')
 
 ALLOWED_EXTENSIONS = {'.png', '.jpg', '.jpeg', '.webp'}
 MAX_UPLOAD_SIZE = 3 * 1024 * 1024  # 3 MB
@@ -18,6 +20,16 @@ KIND_CONFIG = {
         'folder': os.path.join(UPLOAD_BASE, 'players'),
         'max_dim': (600, 800),
         'web_prefix': 'images/uploads/players'
+    },
+    'team': {
+        'folder': os.path.join(UPLOAD_BASE, 'teams'),
+        'max_dim': (512, 512),
+        'web_prefix': 'images/uploads/teams'
+    },
+    'player_pic': {
+        'folder': PLAYER_PIC_DIR,
+        'max_dim': (600, 800),
+        'web_prefix': 'Players Pics'
     },
     'flag': {
         'folder': os.path.join(UPLOAD_BASE, 'flags'),
@@ -34,7 +46,14 @@ KIND_CONFIG = {
 for cfg in KIND_CONFIG.values():
     os.makedirs(cfg['folder'], exist_ok=True)
 
-def process_and_save_image(file_storage, kind='avatar'):
+def player_pic_filename(player_name, ext):
+    """Builds 'Players Pics/<Player Name>.<ext>', keeping the file name the app already uses."""
+    clean = re.sub(r'[<>:"/\\|?*]', '', player_name or '')
+    clean = re.sub(r'\s+', ' ', clean).strip().rstrip('.')
+    clean = clean[:80].strip() or 'player'
+    return clean + ext
+
+def process_and_save_image(file_storage, kind='avatar', filename_stem=None):
     """
     Validates, strips EXIF, resizes, re-encodes and saves an uploaded image.
     Returns relative web path or raises ValueError.
@@ -78,8 +97,11 @@ def process_and_save_image(file_storage, kind='avatar'):
     # Resize preserving aspect ratio within max_dim
     converted.thumbnail(cfg['max_dim'], Image.Resampling.LANCZOS)
 
-    # Generate cryptographically random filename
-    filename = f"{uuid.uuid4().hex}{out_ext}"
+    # Name the file after the player when a stem is given, otherwise use a random name
+    if filename_stem is not None:
+        filename = player_pic_filename(filename_stem, out_ext)
+    else:
+        filename = f"{uuid.uuid4().hex}{out_ext}"
     dest_path = os.path.join(cfg['folder'], filename)
 
     if out_format == 'JPEG':

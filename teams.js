@@ -171,6 +171,7 @@ function setupLocalFilePicker(fileInputId, textInputId, statusId, previewId) {
             if (statusEl) statusEl.textContent = 'Uploading ' + file.name + '...';
             const formData = new FormData();
             formData.append('file', file);
+            formData.append('kind', 'team');
             const user = getUser();
             const res = await fetch('/api/upload', {
                 method: 'POST',

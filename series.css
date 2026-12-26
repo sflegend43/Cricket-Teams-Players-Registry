@@ -1,0 +1,1294 @@
+/* series.css: page styles for the series workspace.
+   Loaded after app.css. Covers the series list, the create series dialog
+   and the squad viewer dialog.
+
+   Rules of this file:
+   - Neutral surfaces carry the layout. Lime marks only the focused team,
+     the current selection and one number. Nothing glows.
+   - One radius scale: 16px dialogs, 12px panels, 9px controls, 6px chips.
+   - The squad picker keeps its own styles in app.css.
+   - Text is sentence case. Numbers use tabular figures. */
+
+:root {
+    --sr-panel: #141a16;
+    --sr-panel-2: #10150f;
+    --sr-line: #232b26;
+    --sr-line-strong: #36423b;
+    --sr-ink: #f4f5f2;
+    --sr-muted: #9aa39d;
+    --sr-accent: #b6ff2e;
+    --sr-accent-soft: rgba(182, 255, 46, 0.08);
+    --sr-accent-line: rgba(182, 255, 46, 0.38);
+    --sr-radius: 16px;
+    --sr-radius-sm: 10px;
+}
+
+/* ── Page header ───────────────────────────────────────────── */
+
+.page .head {
+    align-items: flex-end;
+    gap: 20px;
+    padding: 0 0 20px;
+    border: 0;
+    border-bottom: 1px solid var(--sr-line);
+    border-radius: 0;
+    background: none;
+    margin-bottom: 4px;
+}
+
+.page .head::before {
+    content: none;
+}
+
+.page .head h1 {
+    font-size: clamp(28px, 3.6vw, 38px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.page .head h1 span {
+    color: inherit;
+}
+
+.page #sub {
+    color: var(--sr-muted);
+    max-width: 58ch;
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.55;
+}
+
+.page .create {
+    height: 44px;
+    padding: 0 16px;
+    gap: 8px;
+    border-radius: 10px;
+    background: var(--sr-accent);
+    color: #0b0f0d;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: none;
+}
+
+.page .create svg {
+    width: 16px;
+    height: 16px;
+}
+
+.page .create:hover {
+    transform: none;
+    background: #c6ff55;
+    box-shadow: none;
+}
+
+.page .create:focus-visible {
+    outline: 2px solid var(--sr-accent);
+    outline-offset: 2px;
+}
+
+/* ── Toolbar ───────────────────────────────────────────────── */
+
+.series-controls {
+    display: grid;
+    gap: 8px;
+}
+
+.series-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.st-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 300px;
+    height: 46px;
+    padding: 0 14px;
+    background: var(--sr-panel-2);
+    border: 1px solid var(--sr-line);
+    border-radius: 12px;
+    transition: border-color 0.15s ease;
+}
+
+.st-search:focus-within {
+    border-color: var(--sr-accent-line);
+}
+
+.st-search svg {
+    width: 17px;
+    height: 17px;
+    flex: none;
+    color: var(--sr-muted);
+}
+
+.st-search input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--sr-ink);
+    font: inherit;
+    font-size: 14.5px;
+    outline: none;
+}
+
+.st-focus {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--sr-muted);
+}
+
+.st-focus > label {
+    white-space: nowrap;
+}
+
+.st-select {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.st-select select {
+    appearance: none;
+    -webkit-appearance: none;
+    height: 46px;
+    min-width: 210px;
+    padding: 0 38px 0 14px;
+    border: 1px solid var(--sr-line);
+    border-radius: 12px;
+    background: var(--sr-panel);
+    color: var(--sr-ink);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.st-select select:hover:not(:disabled) {
+    border-color: var(--sr-line-strong);
+}
+
+.st-select select:focus-visible {
+    outline: 2px solid var(--sr-accent);
+    outline-offset: 2px;
+}
+
+.st-select select:disabled {
+    color: var(--sr-muted);
+    cursor: default;
+}
+
+.st-select svg {
+    position: absolute;
+    right: 13px;
+    width: 15px;
+    height: 15px;
+    color: var(--sr-muted);
+    pointer-events: none;
+}
+
+.st-hint {
+    margin: 0;
+    color: var(--sr-muted);
+    font-size: 12.5px;
+}
+
+/* ── Group headers inside the grid ─────────────────────────── */
+
+.group-hd {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 10px 2px 8px;
+    border-bottom: 1px solid var(--sr-line);
+}
+
+.group-hd h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--sr-ink);
+}
+
+.group-count {
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--sr-muted);
+}
+
+/* ── Series cards ──────────────────────────────────────────── */
+
+.page .grid {
+    gap: 18px;
+}
+
+.page .card {
+    padding: 18px;
+    gap: 14px;
+    border-radius: var(--sr-radius);
+    border: 1px solid var(--sr-line);
+    background: var(--sr-panel);
+    box-shadow: none;
+    transform: none;
+}
+
+.page .card:hover {
+    border-color: var(--sr-line-strong);
+    box-shadow: none;
+    transform: none;
+}
+
+.page .card.card-fav {
+    border-color: var(--sr-accent-line);
+}
+
+.page .card .top .tag {
+    border-radius: 6px;
+    font-size: 12px;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.page .card .tools .ib {
+    border-radius: 8px;
+}
+
+.page .card .ttl {
+    gap: 14px;
+}
+
+.page .card .trophy {
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--sr-line-strong);
+    background: var(--sr-panel-2);
+    color: var(--sr-accent);
+    box-shadow: none;
+}
+
+.page .card .trophy svg {
+    width: 22px;
+    height: 22px;
+}
+
+.page .card .ttl h3 {
+    font-size: 18.5px;
+    letter-spacing: -0.01em;
+    font-weight: 650;
+}
+
+.page .card .ttl .meta {
+    color: var(--sr-muted);
+}
+
+.page .card .tr {
+    border-radius: var(--sr-radius-sm);
+    padding: 8px 10px;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.page .card .tr:hover {
+    border-color: var(--sr-line);
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.page .card .tr.mine {
+    border-color: var(--sr-accent-line);
+    background: var(--sr-accent-soft);
+}
+
+.page .card .medal {
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.page .card .foot {
+    gap: 10px;
+}
+
+.page .card .foot .fb {
+    height: 42px;
+    padding: 0 14px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: none;
+}
+
+.page .card .foot .fb svg {
+    width: 15px;
+    height: 15px;
+}
+
+.page .card .foot .fb.pri {
+    border: 1px solid var(--sr-line-strong);
+    background: transparent;
+    color: var(--sr-ink);
+}
+
+.page .card .foot .fb.sec {
+    border: 1px solid var(--sr-line);
+    color: var(--sr-muted);
+}
+
+.page .card .foot .fb.pri:hover,
+.page .card .foot .fb.sec:hover {
+    border-color: var(--sr-accent-line);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--sr-ink);
+    transform: none;
+    box-shadow: none;
+}
+
+.page .card .more {
+    color: var(--sr-muted);
+    font-size: 13px;
+    border-radius: 8px;
+}
+
+.page .card .segs i {
+    border-radius: 2px;
+    box-shadow: none;
+}
+
+.page .card .segs i[data-s="finalized"],
+.page .card .segs i[data-s="submitted"] {
+    background: #93c247;
+}
+
+.page .card .segs i[data-s="draft"] {
+    background: #5d6b58;
+}
+
+.page .card .segs i[data-s="none"] {
+    background: #2b342d;
+}
+
+.page .card .sq {
+    border-radius: 6px;
+    font-size: 12px;
+    letter-spacing: 0;
+}
+
+.page .empty {
+    grid-column: 1 / -1;
+    color: var(--sr-muted);
+    font-size: 14px;
+}
+
+/* ── Dialog overlay ────────────────────────────────────────── */
+
+.modal-overlay {
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    background: rgba(5, 8, 6, 0.82);
+}
+
+/* ── Create / edit series dialog ───────────────────────────── */
+
+.series-form-dialog {
+    height: min(86vh, 800px);
+    max-height: min(86vh, 800px);
+    border-radius: var(--sr-radius);
+    border: 1px solid var(--sr-line-strong);
+    background: var(--sr-panel);
+    box-shadow: 0 24px 64px -28px #000;
+}
+
+.series-dialog-hd {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--sr-line);
+    background: var(--sr-panel);
+}
+
+.series-trophy-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--sr-radius-sm);
+    border: 1px solid var(--sr-line);
+    background: var(--sr-panel-2);
+    color: var(--sr-accent);
+    box-shadow: none;
+}
+
+.series-trophy-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.series-dialog-eyebrow {
+    display: none;
+}
+
+.series-dialog-title {
+    margin: 0 0 4px;
+    font-size: 22px;
+    letter-spacing: -0.015em;
+    font-weight: 650;
+    color: var(--sr-ink);
+}
+
+.series-dialog-title .text-lime {
+    color: inherit;
+}
+
+.series-dialog-desc {
+    color: var(--sr-muted);
+    font-size: 13.5px;
+}
+
+.series-dialog-close {
+    border-radius: 9px;
+    border: 1px solid var(--sr-line-strong);
+    background: var(--sr-panel-2);
+    color: var(--sr-ink);
+}
+
+.series-dialog-close:hover {
+    border-color: var(--sr-accent-line);
+    background: var(--sr-accent-soft);
+    color: var(--sr-accent);
+}
+
+/* The body never scrolls on desktop: the team list is the one scroll area,
+   so the two columns stay the same height and nothing scrolls twice. */
+
+.series-dialog-body {
+    overflow: hidden;
+    padding: 18px 24px;
+}
+
+/* Fields sit in one row above the team panel, so both columns start at the
+   top and the team list is the only area that scrolls. */
+
+.series-dialog-cols {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    flex: 1;
+    min-height: 0;
+    gap: 16px;
+}
+
+.series-form-box {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+    padding: 16px 18px;
+}
+
+.series-dialog-box {
+    border-radius: 12px;
+    border: 1px solid var(--sr-line);
+    background: var(--sr-panel-2);
+    padding: 18px;
+}
+
+.series-teams-box {
+    flex: 1;
+    min-height: 0;
+}
+
+.series-teams-th-text h3 {
+    font-size: 16px;
+    font-weight: 650;
+}
+
+.series-teams-th-text p {
+    color: var(--sr-muted);
+    font-size: 12.5px;
+}
+
+.series-teams-count {
+    color: var(--sr-ink);
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.series-quick-act,
+.btn-quick-act {
+    border-radius: 8px;
+}
+
+.series-search-wrap {
+    border-radius: 9px;
+    height: 40px;
+    border-color: var(--sr-line);
+    background: var(--sr-panel);
+}
+
+.series-teams-list {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+    overflow-y: auto;
+    padding-right: 0;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: var(--sr-line-strong) transparent;
+}
+
+.series-teams-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.series-teams-list::-webkit-scrollbar-thumb {
+    background: var(--sr-line-strong);
+    border-radius: 4px;
+}
+
+.series-teams-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.team-row-card {
+    border-radius: var(--sr-radius-sm);
+    border-color: var(--sr-line);
+    background: var(--sr-panel);
+}
+
+.series-dialog-ft {
+    padding: 14px 24px 16px;
+    border-top: 1px solid var(--sr-line);
+    background: var(--sr-panel);
+}
+
+.series-ft-note {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--sr-muted);
+    font-size: 12.5px;
+    align-items: flex-start;
+}
+
+.series-ft-note svg {
+    width: 16px;
+    height: 16px;
+    margin-top: 1px;
+}
+
+.btn-dialog-cancel,
+.btn-dialog-save {
+    border-radius: 9px;
+    height: 40px;
+}
+
+/* ── Squad viewer dialog ───────────────────────────────────── */
+
+.squad-view-dialog {
+    width: min(1080px, 100%);
+    max-width: 1080px;
+    height: min(720px, 88vh);
+    min-height: 420px;
+    grid-template-columns: 300px minmax(0, 1fr);
+    border-radius: var(--sr-radius);
+    border: 1px solid var(--sr-line-strong);
+    background: var(--sr-panel);
+    box-shadow: 0 24px 64px -28px #000;
+}
+
+.squad-view-dialog .side {
+    padding: 20px;
+    gap: 14px;
+    border-right: 1px solid var(--sr-line);
+    background: var(--sr-panel-2);
+    overflow-y: auto;
+}
+
+.squad-view-dialog h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+}
+
+.squad-view-dialog h1 span.squad-sub {
+    display: block;
+    margin-top: 2px;
+    color: var(--sr-muted);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.squad-view-dialog .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.squad-view-dialog .meta .tag {
+    border-radius: 6px;
+    border: 1px solid var(--sr-line);
+    background: transparent;
+    color: var(--sr-muted);
+    font-size: 11.5px;
+    letter-spacing: 0;
+    text-transform: none;
+    padding: 3px 8px;
+}
+
+.squad-view-dialog .lbl {
+    color: var(--sr-muted);
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.squad-view-dialog .sv-squad-summary-card,
+.squad-view-dialog .sv-role-card {
+    border-radius: var(--sr-radius-sm);
+    border: 1px solid var(--sr-line);
+    background: rgba(255, 255, 255, 0.02);
+    box-shadow: none;
+}
+
+.squad-view-dialog .x {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    border: 1px solid var(--sr-line-strong);
+    background: var(--sr-panel-2);
+    color: var(--sr-ink);
+}
+
+.squad-view-dialog .x:hover {
+    color: var(--sr-accent);
+    border-color: var(--sr-accent-line);
+    background: var(--sr-accent-soft);
+}
+
+.squad-view-dialog .main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background: var(--sr-panel);
+}
+
+/* The team strip can still scroll sideways, but its scrollbar stays hidden:
+   the squad list below is the one scroll area the dialog shows. */
+
+.squad-view-dialog .main .mh {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--sr-line);
+    overflow: hidden;
+}
+
+.squad-view-dialog .main .mh .teams {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.squad-view-dialog .main .mh .teams::-webkit-scrollbar,
+.squad-view-dialog .main .mh::-webkit-scrollbar {
+    display: none;
+}
+
+.squad-view-dialog .main .teams .team {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    text-align: left;
+    border-radius: var(--sr-radius-sm);
+    border: 1px solid var(--sr-line);
+    background: transparent;
+    padding: 8px 10px;
+    color: var(--sr-muted);
+    box-shadow: none;
+}
+
+.squad-view-dialog .main .teams .team:hover {
+    border-color: var(--sr-line-strong);
+    color: var(--sr-ink);
+}
+
+.squad-view-dialog .main .teams .team.active {
+    border-color: var(--sr-accent-line);
+    background: var(--sr-accent-soft);
+    color: var(--sr-ink);
+    box-shadow: none;
+}
+
+.squad-view-dialog .main .teams .team b {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.squad-view-dialog .main .teams .team .sub {
+    font-size: 11.5px;
+    color: var(--sr-muted);
+}
+
+.squad-view-dialog .scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 16px;
+}
+
+.squad-view-dialog .scroll .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 10px;
+}
+
+.squad-view-dialog .scroll .grid .c {
+    border-radius: 12px;
+    border: 1px solid var(--sr-line);
+    background: var(--sr-panel-2);
+    padding: 12px;
+    box-shadow: none;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.squad-view-dialog .scroll .grid .c:hover {
+    border-color: var(--sr-line-strong);
+    transform: none;
+    box-shadow: none;
+}
+
+.squad-view-dialog .scroll .grid .c * {
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.squad-view-dialog .scroll .grid .c .av {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.squad-view-dialog .scroll .grid .c .av img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.squad-view-dialog .sv-role-bar-track {
+    height: 4px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.squad-view-dialog .sv-role-bar-fill {
+    border-radius: 3px;
+}
+
+.squad-view-dialog .sv-seg-meter {
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+/* ── Small screens ─────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+    .series-toolbar {
+        align-items: stretch;
+    }
+
+    .st-focus {
+        width: 100%;
+    }
+
+    .st-select,
+    .st-select select {
+        width: 100%;
+    }
+
+    .modal-overlay {
+        align-items: flex-start;
+        padding: 12px;
+    }
+
+    /* On small screens the dialog body is the only scroll area, so the
+       team list stops scrolling on its own and the columns stack. */
+
+    .series-form-dialog {
+        height: auto;
+        max-height: calc(100dvh - 24px);
+        border-radius: 12px;
+    }
+
+    .series-dialog-body {
+        overflow-y: auto;
+        padding: 14px;
+    }
+
+    .series-dialog-cols {
+        flex: none;
+        height: auto;
+        gap: 14px;
+    }
+
+    .series-form-box {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        padding: 14px;
+    }
+
+    .series-teams-list {
+        flex: none;
+        overflow: visible;
+        scrollbar-gutter: auto;
+    }
+
+    .series-dialog-ft {
+        padding: 12px 14px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .series-ft-btns {
+        display: flex;
+        gap: 8px;
+    }
+
+    .series-ft-btns .btn-dialog-cancel,
+    .series-ft-btns .btn-dialog-save {
+        flex: 1;
+        justify-content: center;
+    }
+
+    .squad-view-dialog {
+        max-height: calc(100dvh - 24px);
+        border-radius: 12px;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+        height: 94vh;
+    }
+
+    .squad-view-dialog .side {
+        border-right: 0;
+        border-bottom: 1px solid var(--sr-line);
+        overflow: visible;
+    }
+
+    .squad-view-dialog .sv-role-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+    }
+
+    .squad-view-dialog .main .mh {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: var(--sr-panel);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page .card,
+    .st-search {
+        transition: none;
+    }
+}
+
+/* ── Create series dialog ─────────────────────────────────────
+   Follows the new design comp: one flat surface, no boxes inside boxes,
+   fields in one row, team picker as a two-column grid under a rule line. */
+
+.series-form-dialog {
+    width: min(760px, 100%);
+    max-width: 760px;
+    height: auto;
+    max-height: min(88vh, 820px);
+    border-radius: 18px;
+    border-color: #223022;
+    background: #0b100b;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+
+.series-dialog-hd {
+    align-items: center;
+    gap: 14px;
+    padding: 18px 24px;
+    border-bottom-color: #1a251a;
+    background: none;
+}
+
+.series-trophy-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border-color: #2c4118;
+    background: #142010;
+    color: var(--sr-accent);
+}
+
+.series-trophy-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.series-dialog-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.series-dialog-desc {
+    margin-top: 2px;
+    font-size: 13px;
+}
+
+.series-dialog-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border-color: #243224;
+    background: #0e130e;
+    color: #d5e0d2;
+}
+
+.series-dialog-close svg {
+    width: 16px;
+    height: 16px;
+}
+
+.series-dialog-body {
+    padding: 20px 24px 4px;
+}
+
+.series-dialog-cols {
+    gap: 18px;
+}
+
+.series-form-box {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 16px;
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
+.series-dialog-box {
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
+.series-fld {
+    gap: 8px;
+}
+
+.series-fld-head {
+    margin: 0;
+}
+
+.series-fld-lbl {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #c9d6c5;
+}
+
+.series-input {
+    height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border-color: #243224;
+    background: #0e130e;
+    font-size: 13.5px;
+}
+
+.series-input:hover {
+    border-color: #2f3d2f;
+}
+
+.series-input:focus {
+    border-color: var(--sr-accent);
+    box-shadow: 0 0 0 3px rgba(182, 255, 46, 0.1);
+}
+
+.series-fld.bad .series-input,
+.series-fld.bad .series-input:focus {
+    border-color: #ff8a8a;
+    box-shadow: none;
+}
+
+/* Team picker */
+
+.series-teams-box {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
+.series-teams-th {
+    align-items: center;
+    gap: 10px;
+}
+
+.series-teams-th-text {
+    flex: none;
+}
+
+.series-teams-th-text h3 {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.series-teams-count {
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(182, 255, 46, 0.28);
+    background: rgba(182, 255, 46, 0.07);
+    color: #b6ff2e;
+    font-size: 12px;
+    font-weight: 600;
+    padding-top: 3px;
+}
+
+.series-teams-count.bad {
+    border-color: rgba(255, 120, 120, 0.35);
+    background: rgba(255, 90, 90, 0.08);
+    color: #ff8a8a;
+}
+
+.series-teams-hint {
+    margin: 0 0 0 auto;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--sr-accent);
+}
+
+.series-teams-hint.bad {
+    color: #ff8a8a;
+}
+
+.series-teams-toolbar {
+    gap: 8px;
+}
+
+.series-search-wrap {
+    height: 40px;
+    border-radius: 10px;
+    border-color: #243224;
+    background: #0e130e;
+}
+
+.series-search-wrap:focus-within {
+    box-shadow: none;
+}
+
+.series-search-wrap svg {
+    width: 16px;
+    height: 16px;
+}
+
+.series-search-input {
+    font-size: 13px;
+}
+
+.btn-quick-act {
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border-color: #243224;
+    background: #0e130e;
+    color: #d5e0d2;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.btn-quick-act:hover {
+    border-color: #2c4118;
+    background: #142010;
+    color: var(--sr-accent);
+}
+
+/* Two-column team grid, one scroll area. */
+
+.series-teams-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+    align-content: start;
+    max-height: 266px;
+    padding-right: 4px;
+}
+
+.team-row-card {
+    height: 52px;
+    gap: 10px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border-color: #1e2a1e;
+    background: #0e130e;
+}
+
+.team-row-card:hover {
+    border-color: #2f3d2f;
+    background: #111a12;
+}
+
+.team-row-card[aria-checked="true"],
+.team-row-card.selected {
+    border-color: var(--sr-accent);
+    background: #121b0b;
+}
+
+.team-crest-medal {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    background: #1a241a;
+    box-shadow: none;
+}
+
+.team-crest-medal img {
+    width: 22px;
+    height: 22px;
+}
+
+.team-row-meta b {
+    font-size: 13px;
+}
+
+.team-row-meta span {
+    margin-top: 0;
+    font-size: 12px;
+}
+
+.team-flag-mini {
+    width: 14px;
+    height: 10px;
+}
+
+.team-cb-indicator {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border-color: #364a3d;
+}
+
+.team-cb-indicator svg {
+    width: 11px;
+    height: 11px;
+}
+
+.series-teams-none {
+    grid-column: 1 / -1;
+    padding: 32px 16px;
+    border-style: solid;
+    border-color: #243224;
+    font-size: 13px;
+}
+
+/* Footer */
+
+.series-dialog-ft {
+    padding: 16px 24px;
+    border-top-color: #1a251a;
+    background: #0a0f0a;
+}
+
+.series-ft-note {
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    align-items: center;
+    font-size: 12.5px;
+}
+
+.series-ft-btns {
+    gap: 10px;
+}
+
+.btn-dialog-cancel,
+.btn-dialog-save {
+    height: 40px;
+    padding: 0 18px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.btn-dialog-cancel {
+    border-color: #243224;
+    background: #0e130e;
+    color: #d5e0d2;
+}
+
+.btn-dialog-save {
+    font-weight: 600;
+    box-shadow: none;
+}
+
+.btn-dialog-save:hover {
+    transform: none;
+    background: #c6ff55;
+    box-shadow: none;
+}
+
+@media (max-width: 720px) {
+    .series-dialog-hd {
+        padding: 14px 16px;
+    }
+
+    .series-dialog-body {
+        padding: 16px 16px 4px;
+    }
+
+    .series-form-box {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .series-teams-th {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .series-teams-hint {
+        flex-basis: 100%;
+        margin-left: 0;
+        order: 3;
+    }
+
+    .series-teams-list {
+        grid-template-columns: minmax(0, 1fr);
+        max-height: none;
+        flex: none;
+    }
+
+    .series-teams-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .series-dialog-ft {
+        padding: 12px 16px;
+    }
+
+    .series-ft-btns {
+        flex-wrap: wrap;
+    }
+}

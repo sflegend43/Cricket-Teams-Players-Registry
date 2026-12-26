@@ -5,7 +5,7 @@ import json
 import secrets
 import sqlite3
 import datetime
-from flask import Flask, request, jsonify, send_from_directory, Response, stream_with_context, g
+from flask import Flask, request, jsonify, send_from_directory, Response, stream_with_context, g, abort
 from werkzeug.security import check_password_hash
 
 from migrations import apply_migrations, DB_PATH, BASE_DIR
@@ -19,7 +19,8 @@ from rbac import (
 )
 from media import process_and_save_image
 
-app = Flask(__name__, static_folder=BASE_DIR, static_url_path='')
+# No Flask static route: every asset goes through serve_file() and its extension allowlist.
+app = Flask(__name__, static_folder=None, static_url_path='')
 
 def get_current_db_path():
     return app.config.get('DB_PATH') or DB_PATH
@@ -187,6 +188,19 @@ def update_me_profile():
     fullname = str_field(data, 'fullname')
     email = email_field(data) if data.get('email') else g.user['email']
     with write_txn() as conn:
+        if 'preferredTeam' in data:
+            raw_pref = data.get('preferredTeam')
+            if raw_pref in (None, ''):
+                pref = None
+            elif not isinstance(raw_pref, str):
+                raise ApiError('preferredTeam must be text', 400)
+            else:
+                team_row = conn.execute("SELECT teamName FROM Team WHERE teamName = ? COLLATE NOCASE", (raw_pref.strip(),)).fetchone()
+                if not team_row:
+                    raise ApiError('Team not found', 404)
+                pref = team_row['teamName']
+            conn.execute("UPDATE users SET preferredTeam = ? WHERE id = ?", (pref, g.user['id']))
+            g.user['preferredTeam'] = pref
         try:
             conn.execute("UPDATE users SET fullname = ?, email = ? WHERE id = ?", (fullname, email, g.user['id']))
         except sqlite3.IntegrityError:
@@ -524,6 +538,29 @@ def register_manager():
         return jsonify({'success': True, 'token': raw_session, 'user': public_user(dict(user_row))}), 201
 
 # -------------------------------------------------------------
+# Generic Asset Upload (admin only)
+# -------------------------------------------------------------
+UPLOAD_KINDS = {'team', 'flag', 'branding'}
+
+@app.route('/api/upload', methods=['POST'])
+@access('admin')
+def upload_asset():
+    kind = (request.form.get('kind') or 'team').strip().lower()
+    if kind not in UPLOAD_KINDS:
+        raise ApiError('Unsupported upload kind', 400)
+    if 'file' not in request.files:
+        raise ApiError('No file uploaded', 400)
+    file = request.files['file']
+    if not file or file.filename == '':
+        raise ApiError('No file selected', 400)
+
+    try:
+        path = process_and_save_image(file, kind=kind)
+    except ValueError as e:
+        raise ApiError(str(e), 400)
+    return jsonify({'success': True, 'url': path})
+
+# -------------------------------------------------------------
 # Teams & Flags (Phase 3 & 4.8: Admin mutations, Fans & Managers read)
 # -------------------------------------------------------------
 @app.route('/api/teams', methods=['GET'])
@@ -858,7 +895,7 @@ def upload_player_portrait(pid):
             raise ApiError('Unauthorized: you can only update portraits for your own team', 403)
 
     try:
-        path = process_and_save_image(file, kind='player')
+        path = process_and_save_image(file, kind='player_pic', filename_stem=player['playerName'])
         with write_txn() as conn:
             conn.execute("UPDATE Players SET portraitPath = ?, playerPic = ? WHERE playerID = ?", (path, path, pid))
             record_audit(conn, g.user['id'], 'PLAYER_PORTRAIT', pid, path, request.remote_addr)
@@ -1025,6 +1062,24 @@ def list_series():
             s_dict['teams'] = teams_list
             s_dict['teamsCount'] = len(teams_list)
             result.append(s_dict)
+
+        # Own team first: managers follow their team, fans follow their saved preference.
+        role = str(g.user.get('role') or '').lower()
+        focus_team = ''
+        if role == 'manager':
+            focus_team = g.user.get('teamName') or ''
+        elif role == 'fan':
+            focus_team = g.user.get('preferredTeam') or ''
+        focus_key = focus_team.strip().lower()
+
+        for s_dict in result:
+            s_dict['focusTeam'] = focus_team or None
+            s_dict['isFavorite'] = bool(focus_key) and any(
+                (t.get('teamName') or '').strip().lower() == focus_key
+                for t in s_dict['teams']
+            )
+
+        result.sort(key=lambda s: (0 if s['isFavorite'] else 1, -(s['seriesID'] or 0)))
         return jsonify(result)
 
 @app.route('/api/series', methods=['POST'])
@@ -1523,9 +1578,20 @@ def dev_reset():
         raise ApiError('Reset disabled in non-dev environment', 403)
     return jsonify({'success': True, 'message': 'Reset executed'})
 
-# Catch-all file server for frontend assets
+# Catch-all file server for frontend assets.
+# Only real web assets are served: the database, python sources and backups stay private.
+PUBLIC_ASSET_EXTENSIONS = {
+    '.html', '.css', '.js', '.json', '.png', '.jpg', '.jpeg', '.webp', '.svg',
+    '.ico', '.gif', '.woff', '.woff2', '.ttf'
+}
+
 @app.route('/<path:path>')
 def serve_file(path):
+    parts = path.split('/')
+    if '..' in path or any(p.startswith('.') for p in parts if p):
+        abort(404)
+    if os.path.splitext(path)[1].lower() not in PUBLIC_ASSET_EXTENSIONS:
+        abort(404)
     return send_from_directory(BASE_DIR, path)
 
 if __name__ == '__main__':

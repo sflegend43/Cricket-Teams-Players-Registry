@@ -7,7 +7,7 @@
     <link rel="icon" href="data:,">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cabinet+Grotesk:wght@700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Archivo:wght@700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="navbar.css">
     <link rel="stylesheet" href="app.css">
     <style>
@@ -89,23 +89,15 @@
             text-transform: uppercase;
             color: var(--adm-lime);
         }
-        .eyebrow::before {
-            content: "";
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--adm-lime);
-            box-shadow: 0 0 10px var(--adm-lime);
-        }
         .head h1 {
             margin: 8px 0 6px;
-            font-family: 'Cabinet Grotesk', var(--adm-font);
+            font-family: 'Archivo', var(--adm-font);
             font-size: clamp(30px, 4.2vw, 44px);
             line-height: 1.05;
             letter-spacing: -0.03em;
             font-weight: 900;
         }
-        .head h1 span { color: var(--adm-lime); }
+        .head h1 span { color: inherit; }
         .head p {
             margin: 0;
             color: var(--adm-muted);
@@ -859,6 +851,11 @@
         @media (prefers-reduced-motion: reduce) {
             * { transition: none !important; }
         }
+
+        /* Deslop pass: labels and status read as sentences, headings keep one colour. */
+        label, th, .pill, .eyebrow { text-transform: none; letter-spacing: normal; }
+        .head h1 span { color: inherit; }
+        .eyebrow::before { display: none; }
     </style>
 </head>
 <body>
@@ -869,8 +866,7 @@
         <!-- Page Title & Eyebrow -->
         <section class="head">
             <div>
-                <span class="eyebrow">Admin Console</span>
-                <h1>System <span>Administration</span></h1>
+                <h1>System administration</h1>
                 <p>Manage team managers, invitations, and platform branding.</p>
             </div>
         </section>

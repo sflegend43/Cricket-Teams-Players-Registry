@@ -193,14 +193,15 @@
     letter-spacing: 0.14em;
 }
 .lg-copy h1 {
+    font-family: 'Archivo', 'Inter', system-ui, sans-serif;
     font-size: clamp(38px, 4.6vw, 56px);
     line-height: 1.08;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
     font-weight: 800;
     color: var(--lg-text);
     text-wrap: balance;
 }
-.lg-copy h1 span { color: var(--lg-lime); }
+.lg-copy h1 span { color: inherit; }
 .lg-lead {
     margin-top: 24px;
     max-width: 46ch;

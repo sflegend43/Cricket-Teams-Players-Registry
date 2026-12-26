@@ -320,6 +320,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('add-player-form').addEventListener('submit', (e) => { e.preventDefault(); submitAdd(); });
 
+    setupAddPic();
+
     document.getElementById('edit-player-form').addEventListener('submit', (e) => { e.preventDefault(); submitEdit(); });
 
     document.getElementById('delete-confirm').addEventListener('click', confirmDelete);
@@ -792,9 +794,117 @@ function renderPlayers(grouped) {
 
 /* ── Add ── */
 
+function resetAddPic() {
+
+    const input = document.getElementById('add-pic');
+
+    if (input) input.value = '';
+
+    const preview = document.getElementById('add-pic-preview');
+
+    if (preview) { preview.hidden = true; preview.innerHTML = ''; }
+
+    const status = document.getElementById('add-pic-status');
+
+    if (status) status.textContent = 'No image picked';
+
+}
+
+
+
+function setupAddPic() {
+
+    const input = document.getElementById('add-pic');
+
+    if (!input) return;
+
+    input.addEventListener('change', () => {
+
+        const file = input.files?.[0];
+
+        const preview = document.getElementById('add-pic-preview');
+
+        const status = document.getElementById('add-pic-status');
+
+
+
+        if (!file) { resetAddPic(); return; }
+
+        if (status) status.textContent = 'Selected: ' + file.name;
+
+
+
+        const reader = new FileReader();
+
+        reader.onload = (e) => {
+
+            if (!preview) return;
+
+            preview.hidden = false;
+
+            preview.innerHTML = '<img src="' + e.target.result + '" alt="Selected player photo" width="56" height="56">';
+
+        };
+
+        reader.readAsDataURL(file);
+
+    });
+
+}
+
+
+
+async function uploadAddPic(playerID) {
+
+    const file = document.getElementById('add-pic')?.files?.[0];
+
+    if (!file || !playerID) return;
+
+
+
+    const status = document.getElementById('add-pic-status');
+
+    if (status) status.textContent = 'Uploading ' + file.name + '...';
+
+
+
+    const user = getUser();
+
+    const formData = new FormData();
+
+    formData.append('file', file);
+
+    try {
+
+        const res = await fetch('/api/players/' + encodeURIComponent(playerID) + '/portrait', {
+
+            method: 'POST',
+
+            headers: user?.token ? { Authorization: 'Bearer ' + user.token } : {},
+
+            body: formData
+
+        });
+
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok) { toast(data.error || 'Picture upload failed.', 'error'); return; }
+
+        if (status) status.textContent = 'Uploaded: ' + file.name;
+
+    } catch {
+
+        toast('Picture upload failed.', 'error');
+
+    }
+
+}
+
 async function openAddModal() {
 
     document.getElementById('add-player-form').reset();
+
+    resetAddPic();
 
     showError('add-error', '');
 
@@ -863,6 +973,10 @@ async function submitAdd() {
         const data = await res.json().catch(() => ({}));
 
         if (!res.ok) { showError('add-error', data.error || 'Could not add the player.'); return; }
+
+
+
+        await uploadAddPic(data.playerID);
 
         toast(name + ' added.');
 
