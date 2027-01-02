@@ -992,6 +992,20 @@
                 </div>
             </div>
 
+            <!-- Pending Invitations Card -->
+            <div class="card">
+                <div class="chead">
+                    <div>
+                        <h2>Pending Invitations</h2>
+                        <p class="lead">Review open invitations, copy a fresh link, or revoke access.</p>
+                    </div>
+                </div>
+                <div class="filters" id="invFilters" role="group" aria-label="Filter invitations" style="margin-bottom: 14px;"></div>
+                <div class="tw" id="invWrap">
+                    <div class="empty"><b>Loading invitations…</b>Fetching invitation records.</div>
+                </div>
+            </div>
+
             <!-- Active Managers Table Card -->
             <div class="card">
                 <div class="chead">
@@ -1021,9 +1035,9 @@
                     </div>
 
                     <div class="fld" id="fSite">
-                        <label for="siteNameInput">Site Name <span class="count tnum" id="siteNameCount">0 / 40</span></label>
-                        <input class="input" id="siteNameInput" type="text" maxlength="40" autocomplete="off">
-                        <p class="err" id="errSite">Enter a site name (1 to 40 characters).</p>
+                        <label for="siteNameInput">Site Name <span class="count tnum" id="siteNameCount">0 / 60</span></label>
+                        <input class="input" id="siteNameInput" type="text" maxlength="60" autocomplete="off">
+                        <p class="err" id="errSite">Enter a site name (1 to 60 characters).</p>
                     </div>
 
                     <div class="sep"></div>
@@ -1101,6 +1115,7 @@
     <!-- Centered Toast Notification -->
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+    <script src="shell.js"></script>
     <script src="navbar.js"></script>
     <script>
         // Authentication Guard
@@ -1168,9 +1183,16 @@
         }
 
         const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        function parseUtc(dStr) {
+            if (typeof dStr === 'string' && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(dStr)) {
+                return new Date(dStr.replace(' ', 'T') + 'Z');
+            }
+            return new Date(dStr);
+        }
+
         function formatDate(dStr) {
             if (!dStr) return 'Never';
-            const d = new Date(dStr);
+            const d = parseUtc(dStr);
             if (isNaN(d.getTime())) return dStr;
             const pad = n => String(n).padStart(2, '0');
             return `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}, ${pad(d.getHours())}:${pad(d.getMinutes())}`;
@@ -1179,7 +1201,7 @@
         function effectiveStatus(i) {
             if (i.usedAt) return 'Used';
             if (i.revokedAt) return 'Revoked';
-            if (i.expiresAt && new Date(i.expiresAt).getTime() < Date.now()) return 'Expired';
+            if (i.expiresAt && parseUtc(i.expiresAt).getTime() < Date.now()) return 'Expired';
             return 'Pending';
         }
 
@@ -1548,9 +1570,22 @@
             if (cached) {
                 copyText(cached, 'Invitation link copied.');
             } else {
-                // If token was generated in a previous session, copy the registration route
-                const regLink = `${window.location.origin}/register-manager.html?team=${encodeURIComponent(teamName)}`;
-                copyText(regLink, `Registration link copied for ${teamName}.`);
+                // Token is only shown once. Issue a fresh link for this pending invitation.
+                fetch(`/api/admin/invitations/${id}/regenerate`, {
+                    method: 'POST',
+                    headers: { 'Authorization': 'Bearer ' + token }
+                })
+                .then(r => r.json().then(d => ({ status: r.status, data: d })))
+                .then(({ status, data }) => {
+                    if (status === 200 && data.success) {
+                        const link = window.location.origin + data.inviteLink;
+                        sessionInviteTokens[id] = link;
+                        copyText(link, `New invitation link copied for ${teamName}. Old links no longer work.`);
+                    } else {
+                        alert(data.error || 'Could not create a new invitation link.');
+                    }
+                })
+                .catch(() => alert('Network error'));
             }
         };
 
@@ -1672,9 +1707,9 @@
             lb.innerHTML = markHTML(draftBranding.logo);
             lb.classList.toggle('def', !draftBranding.logo);
 
-            $('siteNameCount').textContent = `${draftBranding.name.length} / 40`;
+            $('siteNameCount').textContent = `${draftBranding.name.length} / 60`;
 
-            const isDirty = (draftBranding.name !== savedBranding.name) || (draftBranding.logo !== savedBranding.logo) || Boolean(draftBranding.file);
+            const isDirty = (draftBranding.name !== savedBranding.name) || (draftBranding.logo !== savedBranding.logo) || Boolean(draftBranding.file) || Boolean(draftBranding.resetLogo);
             $('dirtyIndicator').classList.toggle('show', isDirty);
         }
 
@@ -1686,7 +1721,8 @@
                     savedBranding = {
                         name: data.siteName || DEFAULT_NAME,
                         logo: data.logoPath || null,
-                        file: null
+                        file: null,
+                        resetLogo: false
                     };
                     draftBranding = { ...savedBranding };
                     $('siteNameInput').value = draftBranding.name;
@@ -1724,6 +1760,7 @@
             reader.onload = function() {
                 draftBranding.logo = reader.result;
                 draftBranding.file = f;
+                draftBranding.resetLogo = false;
                 updateBrandingPreview();
             };
             reader.readAsDataURL(f);
@@ -1755,7 +1792,7 @@
 
         $('btnSaveBranding').addEventListener('click', function() {
             const name = draftBranding.name.trim();
-            if (!name) {
+            if (!name || name.length > 60) {
                 $('fSite').classList.add('bad');
                 $('siteNameInput').focus();
                 return;
@@ -1763,6 +1800,7 @@
 
             const saveBtn = $('btnSaveBranding');
             saveBtn.disabled = true;
+            const resettingLogo = Boolean(draftBranding.resetLogo);
 
             const saveName = () => fetch('/api/admin/settings', {
                 method: 'PUT',
@@ -1770,7 +1808,7 @@
                     'Content-Type': 'application/json',
                     'Authorization': 'Bearer ' + token
                 },
-                body: JSON.stringify({ siteName: name })
+                body: JSON.stringify(resettingLogo ? { siteName: name, resetLogo: true } : { siteName: name })
             }).then(r => r.json());
 
             const saveLogo = () => {
@@ -1790,8 +1828,9 @@
                 if (resName.success && (resLogo.success !== false)) {
                     savedBranding = {
                         name: name,
-                        logo: resLogo.logoPath || draftBranding.logo,
-                        file: null
+                        logo: resName.logoPath != null ? resName.logoPath : (resettingLogo ? null : (resLogo.logoPath || draftBranding.logo)),
+                        file: null,
+                        resetLogo: false
                     };
                     draftBranding = { ...savedBranding };
                     $('siteNameInput').value = savedBranding.name;
@@ -1821,15 +1860,24 @@
         });
 
         $('btnResetBranding').addEventListener('click', function() {
-            draftBranding = { name: DEFAULT_NAME, logo: null, file: null };
+            draftBranding = { name: DEFAULT_NAME, logo: null, file: null, resetLogo: true };
             $('siteNameInput').value = DEFAULT_NAME;
             updateBrandingPreview();
             showToast('Defaults loaded. Click Save Branding to apply.');
         });
 
-        // Initial Load
-        loadTeams();
-        loadManagersAndInvites();
+        // Live data refresh hook for change polling (shell.js)
+        window.CricketRefresh = function() {
+            loadTeams();
+            loadManagersAndInvites();
+            if (activeTab === 'branding') loadBranding();
+        };
+
+        // Initial Load (skip admin API calls for non-admin visitors; the guard above redirects them)
+        if (token && (user.role || '').toLowerCase() === 'admin') {
+            loadTeams();
+            loadManagersAndInvites();
+        }
     </script>
 </body>
 </html>

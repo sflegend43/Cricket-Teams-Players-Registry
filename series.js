@@ -6392,7 +6392,7 @@ function clearFormErrors() {
 
 
 
-                ${sorted.map(p => {
+                ${sorted.map((p, idx) => {
 
 
 
@@ -6429,7 +6429,7 @@ function clearFormErrors() {
 
 
 
-                        <article class="c" data-r="${normR}">
+                        <article class="c" data-r="${normR}" style="--i:${idx}">
 
 
 
@@ -6450,6 +6450,10 @@ function clearFormErrors() {
 
 
                             <div class="ci">
+
+
+
+                                <span class="pc-no tnum" aria-hidden="true">${String(idx + 1).padStart(2, '0')}</span>
 
 
 
@@ -6698,6 +6702,10 @@ function clearFormErrors() {
 
 
 
+
+
+
+    window.CricketRefresh = () => { loadSeries(); };
 
 
 

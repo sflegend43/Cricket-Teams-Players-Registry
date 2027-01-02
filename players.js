@@ -202,6 +202,8 @@ function flagImg(nat, cls) {
 
 function isAdmin() { const r = (getUser()?.role || '').toLowerCase(); return r === 'admin'; }
 
+window.CricketRefresh = () => { loadPlayers(); };
+
 function isManager() { const r = (getUser()?.role || '').toLowerCase(); return r === 'manager' || r === 'teammanager'; }
 
 function canEdit(p) {
@@ -249,6 +251,16 @@ document.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => {
 
     if (e.key === 'Escape') document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
+
+    const hero = e.target.closest ? e.target.closest('.pc-hero') : null;
+
+    if (hero && (e.key === 'Enter' || e.key === ' ')) {
+
+        e.preventDefault();
+
+        hero.click();
+
+    }
 
 });
 
@@ -890,7 +902,7 @@ async function uploadAddPic(playerID) {
 
             method: 'POST',
 
-            headers: user?.token ? { Authorization: 'Bearer ' + user.token } : {},
+            headers: (user?.token || localStorage.getItem('cricketToken')) ? { Authorization: 'Bearer ' + (user?.token || localStorage.getItem('cricketToken')) } : {},
 
             body: formData
 

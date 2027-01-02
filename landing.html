@@ -6,7 +6,7 @@
     <title>Cricket Team &amp; Player Registry | Home</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Archivo:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="navbar.css">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -69,141 +69,75 @@
             max-width: 1200px;
             margin: 0 auto;
         }
-        h1, h2, h3, .h2 {
-            font-family: 'Archivo', 'Inter', system-ui, sans-serif;
-            letter-spacing: -0.02em;
+        .eyebrow {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 999px;
+            background: rgba(182, 255, 46, 0.14);
+            color: #b6ff2e;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
         }
         .h2 {
-            margin: 0;
+            margin: 16px 0 0;
             font-size: 40px;
-            font-weight: 800;
-            line-height: 1.15;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.4px;
             color: #f4f5f2;
         }
+        .card {
+            background: #161c18;
+            border: 1px solid #232b26;
+            border-radius: 20px;
+            padding: 40px 32px;
+            box-shadow: rgba(0, 0, 0, 0.12) 0 4px 6px -1px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .card:hover {
+            border-color: rgba(182, 255, 46, 0.35);
+            transform: translateY(-4px);
+        }
         .ico {
-            width: 44px;
-            height: 44px;
-            flex: none;
-            border-radius: 10px;
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
             background: rgba(182, 255, 46, 0.14);
             display: flex;
             align-items: center;
             justify-content: center;
+            margin-bottom: 24px;
         }
-
-        /* Sections share one vertical rhythm but not one composition. */
-        .sec { padding: 96px 24px; }
-        .sec.alt { background: #121614; }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 0.8fr 1.2fr;
-            gap: 48px;
-            align-items: start;
-        }
-        .about-grid p {
-            margin: 0;
-            font-size: 18px;
-            color: #a1a1a8;
-            max-width: 60ch;
-        }
-
-        .inside-grid {
-            display: grid;
-            grid-template-columns: 0.85fr 1.15fr;
-            gap: 64px;
-            align-items: start;
-        }
-        .inside-lead p {
-            margin: 16px 0 0;
-            font-size: 16px;
-            color: #a1a1a8;
-            max-width: 34ch;
-        }
-        .inside-list {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            border-top: 1px solid #232b26;
-        }
-        .inside-list li {
-            display: flex;
-            gap: 20px;
-            align-items: flex-start;
-            padding: 26px 0;
-            border-bottom: 1px solid #232b26;
-        }
-        .inside-list h3 {
-            margin: 0 0 6px;
-            font-size: 19px;
-            font-weight: 700;
+        .card h3 {
+            margin: 0 0 12px;
+            font-size: 20px;
+            font-weight: 600;
             color: #f4f5f2;
         }
-        .inside-list p {
+        .card p {
             margin: 0;
             font-size: 15px;
             color: #a1a1a8;
-            max-width: 58ch;
         }
-
-        .how-head {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 24px;
-            flex-wrap: wrap;
-            margin-bottom: 40px;
-        }
-        .how-head p {
-            margin: 0;
-            font-size: 16px;
-            color: #a1a1a8;
-        }
-        .steps {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            border-top: 1px solid #232b26;
-        }
-        .steps li {
-            padding: 32px 32px 8px 0;
-            border-right: 1px solid #232b26;
-        }
-        .steps li:last-child {
-            border-right: 0;
-            padding-right: 0;
-        }
-        .step-n {
-            display: block;
-            font-family: 'Archivo', 'Inter', sans-serif;
-            font-size: 48px;
-            font-weight: 800;
-            line-height: 1;
+        .num {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #141a17;
+            border: 2px solid #b6ff2e;
             color: #b6ff2e;
-            letter-spacing: -0.04em;
-            margin-bottom: 16px;
-        }
-        .steps h3 {
-            margin: 0 0 8px;
-            font-size: 19px;
             font-weight: 700;
-            color: #f4f5f2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
         }
-        .steps p {
-            margin: 0;
-            font-size: 15px;
-            color: #a1a1a8;
-            max-width: 34ch;
-        }
-
-        @media (max-width: 900px) {
-            .about-grid, .inside-grid { grid-template-columns: 1fr; gap: 32px; }
-            .steps { grid-template-columns: 1fr; }
-            .steps li { border-right: 0; border-bottom: 1px solid #232b26; padding: 28px 0; }
-            .steps li:last-child { border-bottom: 0; }
-            .sec { padding: 64px 20px; }
+        .grid3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
         }
 
         /* Hero Layout & Silhouette Visual */
@@ -241,7 +175,33 @@
             margin-top: -16px;
             min-height: 460px;
         }
-        .hero-glow { display: none; }
+        .hero-glow {
+            position: absolute;
+            top: 18%;
+            left: 28%;
+            width: 44%;
+            height: 48%;
+            background: radial-gradient(
+                ellipse at 50% 40%,
+                rgba(182, 255, 46, 0.16) 0%,
+                rgba(182, 255, 46, 0.05) 45%,
+                transparent 72%
+            );
+            filter: blur(40px);
+            z-index: 0;
+            pointer-events: none;
+            animation: heroGlowPulse 8s ease-in-out infinite alternate;
+        }
+        @keyframes heroGlowPulse {
+            0% {
+                opacity: 0.7;
+                transform: scale(0.96);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1.04);
+            }
+        }
         .hero-image-wrap {
             position: relative;
             z-index: 1;
@@ -300,6 +260,9 @@
             }
         }
         @media (prefers-reduced-motion: reduce) {
+            .hero-glow {
+                animation: none;
+            }
             .hero-image {
                 animation: none;
                 opacity: 1;
@@ -429,7 +392,37 @@
         .form-input:focus {
             border-color: #b6ff2e;
         }
+        /* Scroll reveal: only active when the browser allows motion and JS runs */
+        .js-motion .reveal {
+            opacity: 0;
+        }
+        .js-motion .reveal.in {
+            opacity: 1;
+            animation: revealUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+            animation-delay: var(--reveal-delay, 0ms);
+        }
+        @keyframes revealUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .js-motion .reveal,
+            .js-motion .reveal.in {
+                opacity: 1;
+                animation: none;
+            }
+            .card:hover {
+                transform: none;
+            }
+        }
     </style>
+    <script>
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.documentElement.classList.add('js-motion');
+        }
+    </script>
 </head>
 <body>
 
@@ -440,20 +433,25 @@
     <section id="top" class="hero-section">
         <div class="wrap hero-wrap hero-grid">
             <div class="hero-content">
-                <h1 class="hero-h" style="font-size:56px;font-weight:800;line-height:1.05;letter-spacing:-1.4px;color:#f4f5f2">
-                    Every squad.<br>Every player.<br>One registry.
+                <span class="eyebrow reveal">CRICKET REGISTRY</span>
+                <h1 class="hero-h reveal" style="margin:24px 0 0;font-size:56px;font-weight:800;line-height:1.1;letter-spacing:-1.1px;color:#f4f5f2">
+                    The Ultimate Cricket Team &amp; Player <span style="color:#b6ff2e">Registry</span>
                 </h1>
-                <p style="margin:24px 0 0;max-width:520px;font-size:19px;color:#a1a1a8">
-                    Look up team lineups, player profiles and full rosters for the cricket world.
+                <p class="reveal" style="margin:24px 0 0;max-width:520px;font-size:19px;color:#a1a1a8">
+                    Your all-in-one digital hub to explore cricket teams, discover detailed player profiles, and track complete squad rosters.
                 </p>
-                <div class="hero-actions" style="margin-top:40px;display:flex;gap:16px;flex-wrap:wrap">
+                <div class="hero-actions reveal" style="margin-top:40px;display:flex;gap:16px;flex-wrap:wrap">
                     <a class="btn btn-p" href="signup.html" id="hero-reg-btn">Register Now</a>
                     <a class="btn btn-o" href="login.html" id="hero-login-btn">Login</a>
                 </div>
+                <p class="reveal" style="margin:24px 0 0;font-size:14px;color:#a1a1a8">
+                    Free to join. Sign up in seconds with your name and email.
+                </p>
             </div>
 
             <!-- Hero Visual Showcase: Three Cricket Heroes Silhouette -->
             <div class="hero-visual">
+                <div class="hero-glow" aria-hidden="true"></div>
                 <div class="hero-image-wrap">
                     <img 
                         src="Neon%20Cricket%20Heroes%20Poster.png" 
@@ -469,96 +467,91 @@
     </section>
 
     <!-- About Section -->
-    <section id="about" class="sec alt">
-        <div class="wrap about-grid">
-            <h2 class="h2">About the platform</h2>
-            <p>
-                A single database for cricket fans and team staff. Look up team lineups, read player profiles and follow full squad rosters without leaving one page.
+    <section id="about" style="padding:96px 24px;background:#121614">
+        <div style="max-width:780px;margin:0 auto;text-align:center">
+            <span class="eyebrow reveal">ABOUT</span>
+            <h2 class="h2 reveal">About the Platform</h2>
+            <p class="reveal" style="margin:24px 0 0;font-size:18px;color:#a1a1a8">
+                Welcome to the central database for cricket enthusiasts. Whether you are looking for specific team lineups, exploring player statistics, or just browsing the registry, our platform provides a seamless, premium experience to access the world of cricket all in one place.
             </p>
         </div>
     </section>
 
     <!-- What's Inside Section -->
-    <section id="inside" class="sec">
-        <div class="wrap inside-grid">
-            <div class="inside-lead">
-                <h2 class="h2">Everything in one registry</h2>
-                <p>Three directories behind one sign-in. Each row opens the full record.</p>
+    <section id="inside" style="padding:96px 24px">
+        <div class="wrap">
+            <div style="text-align:center;margin-bottom:64px">
+                <span class="eyebrow reveal">WHAT'S INSIDE</span>
+                <h2 class="h2 reveal">Everything in One Registry</h2>
             </div>
-            <ul class="inside-list">
-                <li>
+            <div class="grid3">
+                <div class="card reveal">
                     <div class="ico">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b6ff2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b6ff2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                             <circle cx="9" cy="7" r="4"></circle>
                             <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path>
                         </svg>
                     </div>
-                    <div>
-                        <h3>Teams directory</h3>
-                        <p>Home countries, head coaches and global rankings, with one click through to the complete squad roster.</p>
-                    </div>
-                </li>
-                <li>
+                    <h3>Teams Directory</h3>
+                    <p>Browse a comprehensive list of official cricket teams. View essential details like home countries, head coaches, global rankings, and click to reveal complete squad rosters.</p>
+                </div>
+                <div class="card reveal">
                     <div class="ico">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b6ff2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b6ff2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                             <circle cx="12" cy="7" r="4"></circle>
                         </svg>
                     </div>
-                    <div>
-                        <h3>Player profiles</h3>
-                        <p>Filter by batsman, bowler, all-rounder or wicket-keeper. Each profile lists nationality, playing style and team affiliation.</p>
-                    </div>
-                </li>
-                <li>
+                    <h3>Player Profiles</h3>
+                    <p>Dive deep into the details of your favorite cricketers. Filter the registry by Batsmen, Bowlers, All-Rounders, or Wicket-Keepers, and view individual profiles featuring nationalities, playing styles, and team affiliations.</p>
+                </div>
+                <div class="card reveal">
                     <div class="ico">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b6ff2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b6ff2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <rect x="3" y="3" width="7" height="9" rx="1"></rect>
                             <rect x="14" y="3" width="7" height="5" rx="1"></rect>
                             <rect x="14" y="12" width="7" height="9" rx="1"></rect>
                             <rect x="3" y="16" width="7" height="5" rx="1"></rect>
                         </svg>
                     </div>
-                    <div>
-                        <h3>Dashboard</h3>
-                        <p>Counts of registered teams, players, squads and series, taken from the live database every time you open it.</p>
-                    </div>
-                </li>
-            </ul>
+                    <h3>Interactive Dashboard</h3>
+                    <p>Get a bird's-eye view of the cricket world the moment you log in, featuring live counts of total registered teams and players at a single glance.</p>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- How It Works Section -->
-    <section id="how" class="sec alt">
+    <section id="how" style="padding:96px 24px;background:#121614">
         <div class="wrap">
-            <div class="how-head">
-                <h2 class="h2">How it works</h2>
-                <p>3 steps from signup to a full squad list.</p>
+            <div style="text-align:center;margin-bottom:64px">
+                <span class="eyebrow reveal">HOW IT WORKS</span>
+                <h2 class="h2 reveal">Three Simple Steps</h2>
             </div>
-            <ol class="steps">
-                <li>
-                    <span class="step-n">1</span>
-                    <h3>Create an account</h3>
-                    <p>Sign up free with your name and email.</p>
-                </li>
-                <li>
-                    <span class="step-n">2</span>
-                    <h3>Find a team</h3>
-                    <p>Search the directories by team name, country or coach.</p>
-                </li>
-                <li>
-                    <span class="step-n">3</span>
-                    <h3>Open the record</h3>
-                    <p>Open any team or player card for the full profile and roster.</p>
-                </li>
-            </ol>
+            <div class="grid3">
+                <div class="card reveal">
+                    <div class="num">01</div>
+                    <h3>Create an Account</h3>
+                    <p>Sign up for free in just a few seconds using your name and email.</p>
+                </div>
+                <div class="card reveal">
+                    <div class="num">02</div>
+                    <h3>Explore the Registry</h3>
+                    <p>Navigate through our beautifully designed, dark-themed directories to find teams and players.</p>
+                </div>
+                <div class="card reveal">
+                    <div class="num">03</div>
+                    <h3>Discover Details</h3>
+                    <p>Click on any team or player card to unlock full profiles, rosters, and specific cricketing details.</p>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- Call to Action Banner -->
     <section id="register" style="padding:96px 24px">
-        <div class="wrap" style="max-width:1000px;background:#b6ff2e;border-radius:20px;padding:64px 32px;text-align:center">
+        <div class="wrap reveal" style="max-width:1000px;background:#b6ff2e;border-radius:20px;padding:64px 32px;text-align:center">
             <h2 style="margin:0;font-size:40px;font-weight:800;line-height:1.2;letter-spacing:-0.4px;color:#0b0f0d">Create Your Free Account</h2>
             <p style="margin:16px auto 0;max-width:520px;font-size:18px;color:#2c3a0a">Sign up in just a few seconds using your name and email.</p>
             <div style="margin-top:32px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
@@ -648,6 +641,15 @@
                     contactModal.classList.add('active');
                 });
             }
+
+            // Open the contact form when arriving with #contact (for example from login/signup).
+            function openContactFromHash() {
+                if (contactModal && (location.hash === '#contact' || location.hash === '#contactFooterLink')) {
+                    contactModal.classList.add('active');
+                }
+            }
+            openContactFromHash();
+            window.addEventListener('hashchange', openContactFromHash);
 
             if (closeContactModal && contactModal) {
                 closeContactModal.addEventListener('click', () => {
@@ -782,6 +784,30 @@
             window.addEventListener('scroll', updateScrollSpy, { passive: true });
             // Initial call on page load
             updateScrollSpy();
+
+            // Scroll reveal: elements fade up once when they enter the viewport
+            const revealEls = document.querySelectorAll('.reveal');
+            if (document.documentElement.classList.contains('js-motion') && 'IntersectionObserver' in window && revealEls.length) {
+                // Stagger items in the same row so cards arrive one after another
+                document.querySelectorAll('.grid3, .hero-content').forEach(group => {
+                    group.querySelectorAll('.reveal').forEach((el, i) => {
+                        el.style.setProperty('--reveal-delay', (i * 90) + 'ms');
+                    });
+                });
+                const revealObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting && entry.intersectionRatio >= 0.15) {
+                            entry.target.classList.add('in');
+                        } else if (!entry.isIntersecting) {
+                            // Fully out of view: reset so the animation plays again next time
+                            entry.target.classList.remove('in');
+                        }
+                    });
+                }, { threshold: [0, 0.15], rootMargin: '0px 0px -40px 0px' });
+                revealEls.forEach(el => revealObserver.observe(el));
+            } else {
+                revealEls.forEach(el => el.classList.add('in'));
+            }
         });
     </script>
 </body>

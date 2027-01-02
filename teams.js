@@ -52,6 +52,8 @@ function authHeaders() {
 }
 function isAdmin() { const r = (getUser()?.role || '').toLowerCase(); return r === 'admin'; }
 
+window.CricketRefresh = () => { loadTeams(); };
+
 function teamCrestUrl(name) {
     if (!name) return '';
     const key = name.toLowerCase().trim();
@@ -175,7 +177,7 @@ function setupLocalFilePicker(fileInputId, textInputId, statusId, previewId) {
             const user = getUser();
             const res = await fetch('/api/upload', {
                 method: 'POST',
-                headers: { ...(user?.token ? { Authorization: 'Bearer ' + user.token } : {}) },
+                headers: { ...((user?.token || localStorage.getItem('cricketToken')) ? { Authorization: 'Bearer ' + (user?.token || localStorage.getItem('cricketToken')) } : {}) },
                 body: formData
             });
             const data = await res.json().catch(() => ({}));

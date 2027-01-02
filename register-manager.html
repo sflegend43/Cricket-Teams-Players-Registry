@@ -180,7 +180,7 @@
             })
             .then(r => r.json().then(data => ({ status: r.status, data })))
             .then(({ status, data }) => {
-                if (status === 200 && data.success) {
+                if ((status === 200 || status === 201) && data.success) {
                     localStorage.setItem('cricketToken', data.token);
                     localStorage.setItem('cricketUser', JSON.stringify(data.user));
                     window.location.href = 'index.html';

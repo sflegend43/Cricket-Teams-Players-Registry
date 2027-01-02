@@ -45,12 +45,13 @@ async function loadDashboardStats() {
             window.location.href = 'login.html';
             return;
         }
+        if (!res.ok) throw new Error('Stats request failed');
         if (res.ok) {
             const data = await res.json();
-            const players = data.players != null ? Number(data.players) : 251;
-            const teams = data.teams != null ? Number(data.teams) : 11;
-            const squads = data.squads != null ? Number(data.squads) : 10;
-            const series = data.series != null ? Number(data.series) : 4;
+            const players = data.players != null ? Number(data.players) : 0;
+            const teams = data.teams != null ? Number(data.teams) : 0;
+            const squads = data.squads != null ? Number(data.squads) : 0;
+            const series = data.series != null ? Number(data.series) : 0;
 
             // 1. Update KPI Card numbers
             setElText('stat-players', players);
@@ -88,7 +89,14 @@ async function loadDashboardStats() {
         }
     } catch (e) {
         console.error('Failed to load dashboard stats', e);
+        showStatsError();
     }
+}
+
+function showStatsError() {
+    ['stat-players', 'stat-teams', 'stat-squads', 'stat-series',
+     'leg-players', 'leg-teams', 'leg-squads', 'leg-series',
+     'val-players', 'val-teams', 'val-squads', 'val-series'].forEach(id => setElText(id, '—'));
 }
 
 function setElText(id, val) {
@@ -183,7 +191,7 @@ async function loadSquadsList() {
     listEl.innerHTML = '<div class="state"><div class="spinner" aria-hidden="true"></div><p>Loading squads...</p></div>';
 
     const userStr = localStorage.getItem('cricketUser');
-    const token = userStr ? JSON.parse(userStr).token : '';
+    const token = localStorage.getItem('cricketToken') || (userStr ? JSON.parse(userStr).token : '') || '';
 
     try {
         const res = await fetch('/api/squads', {
@@ -204,7 +212,7 @@ async function loadSquadsList() {
                 </div>
                 <div class="modal-meta-row">
                     <span>${esc(s.format || 'All-Format')} &bull; ${s.playerCount || 25} Players</span>
-                    <a href="teams.html" class="btn btn-sm btn-o" style="padding: 4px 10px; font-size: 11px;">View Roster &rarr;</a>
+                    <a href="roster.html?team=${encodeURIComponent(s.teamName || '')}" class="btn btn-sm btn-o" style="padding: 4px 10px; font-size: 11px;">View Roster &rarr;</a>
                 </div>
             </div>
         `).join('');
@@ -220,7 +228,7 @@ async function loadSeriesList() {
     listEl.innerHTML = '<div class="state"><div class="spinner" aria-hidden="true"></div><p>Loading series...</p></div>';
 
     const userStr = localStorage.getItem('cricketUser');
-    const token = userStr ? JSON.parse(userStr).token : '';
+    const token = localStorage.getItem('cricketToken') || (userStr ? JSON.parse(userStr).token : '') || '';
 
     try {
         const res = await fetch('/api/series', {
@@ -243,8 +251,8 @@ async function loadSeriesList() {
                     </div>
                     <p style="margin-top: 4px;">${esc(s.seriesType || 'Series')} &bull; ${s.teamsCount || 0} teams</p>
                     <div class="modal-meta-row">
-                        <span>${s.teamsCount || 0} Teams &bull; ${s.isFavorite ? 'Your series' : 'Series #' + s.seriesID}</span>
-                        <span style="color: var(--accent); font-weight: 600;">Enrolled</span>
+                        <span>${s.teamsCount || 0} Teams &bull; Series #${esc(String(s.seriesID))}</span>
+                        <span style="color: var(--accent); font-weight: 600;">${s.isFavorite ? 'Your team is enrolled' : ''}</span>
                     </div>
                 </div>
             `;
@@ -268,4 +276,13 @@ window.openSeriesModal = () => {
 window.openSquadsModal = () => {
     openModal('squadsModal');
     loadSquadsList();
+};
+
+// Live refresh hook for change polling (shell.js)
+window.CricketRefresh = () => {
+    loadDashboardStats();
+    const sm = document.getElementById('squadsModal');
+    if (sm && sm.classList.contains('active')) loadSquadsList();
+    const smr = document.getElementById('seriesModal');
+    if (smr && smr.classList.contains('active')) loadSeriesList();
 };

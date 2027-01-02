@@ -12,6 +12,17 @@ def resolve_db_path():
     if override:
         return override
     src_db = os.path.join(BASE_DIR, 'cricket_stats.db')
+    # Railway (or any host with a mounted disk): keep the database on the volume
+    # so logins, registrations and edits survive restarts and redeploys.
+    volume = os.environ.get('RAILWAY_VOLUME_MOUNT_PATH') or os.environ.get('DATA_DIR')
+    if volume:
+        os.makedirs(volume, exist_ok=True)
+        vol_db = os.path.join(volume, 'cricket_stats.db')
+        if not os.path.exists(vol_db) and os.path.exists(src_db):
+            part = f"{vol_db}.{os.getpid()}.tmp"
+            shutil.copy2(src_db, part)
+            os.replace(part, vol_db)
+        return vol_db
     if os.environ.get('VERCEL'):
         tmp_db = os.path.join(tempfile.gettempdir(), 'cricket_stats.db')
         if not os.path.exists(tmp_db) and os.path.exists(src_db):

@@ -365,7 +365,7 @@ def test_squad_validation_and_lock_guards(client):
         'season': '2026/27',
         'teams': ['Pakistan Cricket Team', 'Indian Cricket Team']
     }, headers=admin_headers)
-    assert res.status_code == 200
+    assert res.status_code == 201
     series_id = res.get_json()['seriesID']
 
     mgr_token = login_as(client, 'manager@pakistan.com', 'manager123')
@@ -423,7 +423,7 @@ def test_squad_section8_ui_flags_and_access(client):
         'season': '2026/27',
         'teams': ['Pakistan Cricket Team', 'Indian Cricket Team']
     }, headers=admin_headers)
-    assert res.status_code == 200
+    assert res.status_code == 201
     series_id = res.get_json()['seriesID']
 
     mgr_pk_token = login_as(client, 'manager@pakistan.com', 'manager123')

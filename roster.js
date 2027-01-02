@@ -170,6 +170,8 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ── Load Data ── */
+window.CricketRefresh = () => { loadRosterPage(); };
+
 async function loadRosterPage() {
     const rawTeamParam = getTeamParam();
     if (!rawTeamParam) {

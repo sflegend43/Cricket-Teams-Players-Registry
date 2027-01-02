@@ -50,7 +50,56 @@
         setTimeout(() => el.remove(), 3500);
     }
 
+    // Live change polling: refreshes the page data when the server reports a change.
+    function startChangePolling() {
+        const u = getUser();
+        const token = localStorage.getItem('cricketToken') || (u && u.token) || '';
+        if (!token) return;
+        let lastSeq = null;
+        let busy = false;
+
+        function canRefresh() {
+            if (document.hidden) return false;
+            if (document.querySelector('.modal-overlay.active')) return false;
+            const a = document.activeElement;
+            if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return false;
+            return typeof window.CricketRefresh === 'function';
+        }
+
+        async function poll() {
+            if (busy) return;
+            busy = true;
+            try {
+                const since = lastSeq == null ? 0 : lastSeq;
+                const res = await fetch('/api/changes?since=' + since, {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                if (!res.ok) return;
+                const head = parseInt(res.headers.get('X-Change-Seq') || '0', 10) || 0;
+                const events = await res.json().catch(() => []);
+                if (lastSeq == null) {
+                    lastSeq = head;
+                    return;
+                }
+                const maxSeq = Array.isArray(events) ? events.reduce((m, e) => Math.max(m, e.seq || 0), lastSeq) : lastSeq;
+                lastSeq = Math.max(head, maxSeq);
+                if (Array.isArray(events) && events.length && canRefresh()) {
+                    window.CricketRefresh();
+                }
+            } catch (e) {
+                // Polling is best-effort; ignore network errors.
+            } finally {
+                busy = false;
+            }
+        }
+
+        poll();
+        setInterval(poll, 8000);
+    }
+
     window.CricketShell = { getUser, logout, handleUnauthorized, esc, toast };
+
+    startChangePolling();
 
     if (!getUser()) window.location.href = 'landing.html';
 })();

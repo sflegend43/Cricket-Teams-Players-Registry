@@ -185,7 +185,7 @@ def update_me_profile():
     if {'role', 'teamName', 'status'} & data.keys():
         raise ApiError('role, teamName and status cannot be changed', 400)
 
-    fullname = str_field(data, 'fullname')
+    fullname = str_field(data, 'fullname') if 'fullname' in data else g.user['fullname']
     email = email_field(data) if data.get('email') else g.user['email']
     with write_txn() as conn:
         if 'preferredTeam' in data:
@@ -280,10 +280,13 @@ def update_branding_settings():
     site_name = data.get('siteName')
     if site_name is not None:
         site_name = str_field(data, 'siteName', required=True, max_len=60)
-    logo_path = data.get('logoPath')
-    if not site_name and not logo_path:
-        raise ApiError('siteName or logoPath is required', 400)
+    reset_logo = bool(data.get('resetLogo'))
+    if data.get('logoPath') is not None:
+        raise ApiError('Use the logo upload endpoint to change the logo path', 400)
+    if not site_name and not reset_logo:
+        raise ApiError('siteName or resetLogo is required', 400)
 
+    logo_path = None
     with write_txn() as conn:
         if site_name:
             conn.execute('''
@@ -293,8 +296,17 @@ def update_branding_settings():
             ''', (site_name, g.user['id']))
             record_audit(conn, g.user['id'], 'SETTINGS_UPDATE', 'siteName', site_name, request.remote_addr)
             record_change(conn, 'settings', 'siteName', 'updated')
+        if reset_logo:
+            logo_path = 'Neon Cricket Heroes Poster.png'
+            conn.execute('''
+                INSERT INTO app_settings (key, value, updatedBy, updated)
+                VALUES ('logoPath', ?, ?, datetime('now'))
+                ON CONFLICT(key) DO UPDATE SET value = excluded.value, updatedBy = excluded.updatedBy, updated = datetime('now')
+            ''', (logo_path, g.user['id']))
+            record_audit(conn, g.user['id'], 'SETTINGS_UPDATE', 'logoPath', logo_path, request.remote_addr)
+            record_change(conn, 'settings', 'logoPath', 'updated')
 
-    return jsonify({'success': True, 'siteName': site_name})
+    return jsonify({'success': True, 'siteName': site_name, 'logoPath': logo_path})
 
 @app.route('/api/admin/settings/logo', methods=['POST'])
 @access('admin')
@@ -370,16 +382,18 @@ def invite_manager():
 
         raw = secrets.token_urlsafe(32)
         # B10: Clock consistency using SQL datetime('now', '+3 days')
-        conn.execute('''
+        cursor = conn.execute('''
             INSERT INTO invitations (tokenHash, teamName, email, createdBy, expiresAt)
             VALUES (?, ?, ?, ?, datetime('now', '+3 days'))
         ''', (hash_token(raw), team_name, email, g.user['id']))
+        invite_id = cursor.lastrowid
 
         record_audit(conn, g.user['id'], 'MANAGER_INVITE', team_name, f'{team_name} / {email}', request.remote_addr)
         record_change(conn, 'managers', team_name, 'invited')
         # B23: Return 201
         return jsonify({
             'success': True,
+            'id': invite_id,
             'token': raw,
             'inviteLink': f'/register-manager.html?token={raw}',
             'teamName': team_name,
@@ -406,10 +420,41 @@ def revoke_invitation(invite_id):
         row = conn.execute("SELECT * FROM invitations WHERE id = ?", (invite_id,)).fetchone()
         if not row:
             raise ApiError('Invitation not found', 404)
+        if row['usedAt'] is not None:
+            raise ApiError('This invitation has already been used', 409)
+        if row['revokedAt'] is not None:
+            raise ApiError('This invitation has already been revoked', 409)
         conn.execute("UPDATE invitations SET revokedAt = datetime('now') WHERE id = ?", (invite_id,))
         record_audit(conn, g.user['id'], 'INVITE_REVOKE', row['teamName'], f"Revoked invite #{invite_id}", request.remote_addr)
         record_change(conn, 'managers', row['teamName'], 'invite_revoked')
     return jsonify({'success': True})
+
+@app.route('/api/admin/invitations/<int:invite_id>/regenerate', methods=['POST'])
+@access('admin')
+def regenerate_invitation(invite_id):
+    """Replace an open invitation with a fresh token and a new 3-day expiry."""
+    with write_txn() as conn:
+        row = conn.execute("SELECT * FROM invitations WHERE id = ?", (invite_id,)).fetchone()
+        if not row:
+            raise ApiError('Invitation not found', 404)
+        if row['usedAt'] is not None:
+            raise ApiError('This invitation has already been used', 409)
+        if row['revokedAt'] is not None:
+            raise ApiError('This invitation has been revoked', 409)
+        raw = secrets.token_urlsafe(32)
+        conn.execute('''
+            UPDATE invitations
+            SET tokenHash = ?, expiresAt = datetime('now', '+3 days')
+            WHERE id = ?
+        ''', (hash_token(raw), invite_id))
+        record_audit(conn, g.user['id'], 'INVITE_REGENERATE', row['teamName'], f"New link for invite #{invite_id}", request.remote_addr)
+        record_change(conn, 'managers', row['teamName'], 'invite_regenerated')
+    return jsonify({
+        'success': True,
+        'id': invite_id,
+        'token': raw,
+        'inviteLink': f'/register-manager.html?token={raw}'
+    })
 
 @app.route('/api/admin/managers/<int:manager_id>/revoke', methods=['POST'])
 @access('admin')
@@ -479,7 +524,7 @@ def validate_invitation(token):
         if not invite:
             return jsonify({'valid': False, 'error': 'Invalid invitation token'}), 404
 
-        now_str = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+        now_str = conn.execute("SELECT datetime('now') AS n").fetchone()['n']
         if invite['usedAt'] is not None:
             return jsonify({'valid': False, 'error': 'This invitation has already been used'}), 410
         if invite['revokedAt'] is not None:
@@ -534,6 +579,7 @@ def register_manager():
         conn.execute("UPDATE invitations SET usedBy = ? WHERE id = ?", (uid, inv['id']))
         raw_session = create_session(conn, uid, request.user_agent.string)
         record_change(conn, 'managers', inv['teamName'], 'registered')
+        record_audit(conn, uid, 'MANAGER_REGISTER', inv['teamName'], f"Manager account created for {inv['email']}", request.remote_addr)
         user_row = conn.execute("SELECT * FROM users WHERE id = ?", (uid,)).fetchone()
         return jsonify({'success': True, 'token': raw_session, 'user': public_user(dict(user_row))}), 201
 
@@ -600,8 +646,7 @@ def get_team_detail(name):
     with get_db() as conn:
         row = conn.execute("SELECT * FROM Team WHERE teamName = ? COLLATE NOCASE", (name,)).fetchone()
         if not row:
-            row = conn.execute("SELECT * FROM Team WHERE country = ? COLLATE NOCASE OR teamName LIKE ?",
-                               (name, f"%{name}%")).fetchone()
+            row = conn.execute("SELECT * FROM Team WHERE country = ? COLLATE NOCASE", (name,)).fetchone()
         if not row:
             raise ApiError('Team not found', 404)
         return jsonify(dict(row))
@@ -616,21 +661,53 @@ def update_team(name):
         canonical_name = existing['teamName']
 
         data = json_body()
-        country = str_field(data, 'country', required=False, max_len=100) or existing['country']
-        head_coach = str_field(data, 'headCoach', required=False, max_len=100) or existing['headCoach']
-        manager_name = str_field(data, 'managerName', required=False, max_len=100) or existing['managerName']
-        team_type = str_field(data, 'teamType', required=False, max_len=50) or existing['teamType'] or 'National'
-        team_logo = data.get('teamLogo', existing['teamLogo'])
-        country_logo = data.get('countryLogo', existing['countryLogo'])
+        def text_opt(key, default, allow_clear=False, max_len=100):
+            if key not in data:
+                return default
+            val = data[key]
+            if val is None:
+                return None if allow_clear else default
+            if not isinstance(val, str):
+                raise ApiError(f'{key} must be text', 400)
+            val = val.strip()
+            if len(val) > max_len:
+                raise ApiError(f'{key} is too long', 400)
+            if allow_clear:
+                return val or None
+            return val or default
 
-        conn.execute('''
-            UPDATE Team
-            SET country = ?, headCoach = ?, managerName = ?, teamType = ?, teamLogo = ?, countryLogo = ?
-            WHERE teamName = ?
-        ''', (country, head_coach, manager_name, team_type, team_logo, country_logo, canonical_name))
+        new_name = text_opt('teamName', canonical_name)
+        country = text_opt('country', existing['country'])
+        head_coach = text_opt('headCoach', existing['headCoach'], allow_clear=True)
+        manager_name = text_opt('managerName', existing['managerName'], allow_clear=True)
+        team_type = text_opt('teamType', existing['teamType'] or 'National', max_len=50)
+        team_logo = text_opt('teamLogo', existing['teamLogo'], allow_clear=True, max_len=255)
+        country_logo = text_opt('countryLogo', existing['countryLogo'], allow_clear=True, max_len=255)
+
+        if not new_name:
+            raise ApiError('teamName cannot be empty', 400)
+
+        if new_name != canonical_name:
+            if new_name.lower() != canonical_name.lower():
+                if conn.execute("SELECT 1 FROM Team WHERE teamName = ? COLLATE NOCASE", (new_name,)).fetchone():
+                    raise ApiError('A team with this name already exists', 409)
+            conn.execute('''
+                INSERT INTO Team (teamName, country, headCoach, managerName, teamType, teamLogo, countryLogo, flagPath)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            ''', (new_name, country, head_coach, manager_name, team_type, team_logo, country_logo, existing['flagPath']))
+            for table in ('Players', 'Squad', 'SeriesTeams', 'SeriesSquadPlayers', 'users', 'invitations', 'SquadSubmission'):
+                conn.execute(f"UPDATE {table} SET teamName = ? WHERE teamName = ? COLLATE NOCASE", (new_name, canonical_name))
+            conn.execute("DELETE FROM Team WHERE teamName = ?", (canonical_name,))
+            canonical_name = new_name
+        else:
+            conn.execute('''
+                UPDATE Team
+                SET country = ?, headCoach = ?, managerName = ?, teamType = ?, teamLogo = ?, countryLogo = ?
+                WHERE teamName = ?
+            ''', (country, head_coach, manager_name, team_type, team_logo, country_logo, canonical_name))
         record_audit(conn, g.user['id'], 'TEAM_UPDATE', canonical_name, 'Updated team details', request.remote_addr)
         record_change(conn, 'teams', canonical_name, 'updated')
-        return jsonify({'success': True})
+        return jsonify({'success': True, 'teamName': canonical_name})
 
 @app.route('/api/teams/<name>', methods=['DELETE'])
 @access('admin')
@@ -643,7 +720,8 @@ def delete_team(name):
 
         blockers = {
             'participates in a series': "SELECT 1 FROM SeriesTeams WHERE teamName = ? COLLATE NOCASE",
-            'has players assigned': "SELECT 1 FROM Squad WHERE teamName = ? COLLATE NOCASE",
+            'has players assigned': "SELECT 1 FROM Players WHERE teamName = ? COLLATE NOCASE",
+            'has squad records': "SELECT 1 FROM Squad WHERE teamName = ? COLLATE NOCASE",
             'has a manager account': "SELECT 1 FROM users WHERE teamName = ? COLLATE NOCASE",
             'has invitations': "SELECT 1 FROM invitations WHERE teamName = ? COLLATE NOCASE",
         }
@@ -704,10 +782,18 @@ def display_batting_pos(val):
     code = normalize_batting_pos(val)
     return BATTING_POSITION_LABELS.get(code, 'Middle Order')
 
+def optional_text(data, key, default):
+    val = data.get(key, default)
+    if val is None:
+        return default
+    if not isinstance(val, str):
+        raise ApiError(f'{key} must be text', 400)
+    return val.strip() or default
+
 PLAYER_EDITABLE = {
     'playerName', 'playerDOB', 'playerNationality', 'playerRole',
     'battingStyle', 'bowlingStyle', 'battingOrder', 'battingPosition',
-    'playerPic', 'teamName', 'country'
+    'playerPic', 'teamName'
 }
 
 def player_scope(user):
@@ -768,16 +854,19 @@ def create_player():
             team_row = conn.execute("SELECT country FROM Team WHERE teamName = ? COLLATE NOCASE", (target_team,)).fetchone()
             nationality = team_row['country'] if team_row else target_team
         else:
-            raw_team = data.get('teamName', '').strip() or None
+            raw_team = data.get('teamName')
+            if raw_team is not None and not isinstance(raw_team, str):
+                raise ApiError('teamName must be text', 400)
+            raw_team = (raw_team or '').strip() or None
             if raw_team:
                 t_row = conn.execute("SELECT teamName, country FROM Team WHERE teamName = ? COLLATE NOCASE", (raw_team,)).fetchone()
                 if not t_row:
                     raise ApiError('Target team not found', 404)
                 target_team = t_row['teamName']
-                nationality = data.get('playerNationality', t_row['country']).strip()
+                nationality = optional_text(data, 'playerNationality', t_row['country'])
             else:
                 target_team = None
-                nationality = data.get('playerNationality', 'International').strip()
+                nationality = optional_text(data, 'playerNationality', 'International')
 
         pid = data.get('playerID') or secrets.token_hex(4)
         raw_pos = data.get('battingPosition') or data.get('battingOrder')
@@ -832,10 +921,18 @@ def update_player(pid):
     data = json_body()
     fields = {k: data[k] for k in PLAYER_EDITABLE if k in data}
     if g.user['role'] == 'manager':
-        for forbidden in ('teamName', 'country', 'playerNationality'):
+        for forbidden in ('teamName', 'playerNationality'):
             fields.pop(forbidden, None)
     if not fields:
         raise ApiError('No editable fields supplied', 400)
+
+    for k, v in fields.items():
+        if k == 'teamName' and v is None:
+            continue
+        if not isinstance(v, str):
+            raise ApiError(f'{k} must be text', 400)
+    if fields.get('playerName') is not None and not fields['playerName'].strip():
+        raise ApiError('playerName cannot be empty', 400)
 
     raw_pos = fields.get('battingPosition') or fields.get('battingOrder')
     if raw_pos:
@@ -844,8 +941,28 @@ def update_player(pid):
         fields['battingOrder'] = display_batting_pos(pos_code)
 
     with write_txn() as conn:
-        if not conn.execute("SELECT 1 FROM Players WHERE playerID = ?", (pid,)).fetchone():
+        current_player = conn.execute("SELECT teamName FROM Players WHERE playerID = ?", (pid,)).fetchone()
+        if not current_player:
             raise ApiError('Player not found', 404)
+        if 'teamName' in fields:
+            new_team = fields['teamName'].strip() if isinstance(fields['teamName'], str) else ''
+            if not new_team:
+                fields['teamName'] = None
+            else:
+                team = conn.execute("SELECT teamName FROM Team WHERE teamName = ? COLLATE NOCASE", (new_team,)).fetchone()
+                if not team:
+                    raise ApiError('Target team not found', 404)
+                if (current_player['teamName'] or '').lower() != team['teamName'].lower():
+                    locked = conn.execute('''
+                        SELECT s.seriesName FROM SeriesSquadPlayers ssp
+                        JOIN Series s ON s.seriesID = ssp.seriesID
+                        JOIN SquadSubmission sub ON sub.seriesID = ssp.seriesID AND sub.teamName = ssp.teamName COLLATE NOCASE
+                        WHERE ssp.playerID = ? AND sub.status = 'final'
+                    ''', (pid,)).fetchone()
+                    if locked:
+                        raise ApiError(f'Player is locked in a finalized squad for "{locked["seriesName"]}"', 409)
+                    conn.execute("DELETE FROM SeriesSquadPlayers WHERE playerID = ?", (pid,))
+                fields['teamName'] = team['teamName']
         scope_sql, scope_args = player_scope(g.user)
         sets = ', '.join(f'{k} = ?' for k in fields)
         cur = conn.execute(f'UPDATE Players SET {sets} WHERE playerID = ? AND {scope_sql}',
@@ -881,18 +998,18 @@ def delete_player(pid):
 @app.route('/api/players/<pid>/portrait', methods=['POST'])
 @access('admin', 'manager')
 def upload_player_portrait(pid):
-    if 'file' not in request.files:
-        raise ApiError('No file uploaded', 400)
-    file = request.files['file']
-    if not file or file.filename == '':
-        raise ApiError('No file selected', 400)
-
     with get_db() as conn:
         player = conn.execute("SELECT * FROM Players WHERE playerID = ?", (pid,)).fetchone()
         if not player:
             raise ApiError('Player not found', 404)
         if g.user['role'] == 'manager' and (player['teamName'] or '').lower() != (g.user.get('teamName') or '').lower():
             raise ApiError('Unauthorized: you can only update portraits for your own team', 403)
+
+    if 'file' not in request.files:
+        raise ApiError('No file uploaded', 400)
+    file = request.files['file']
+    if not file or file.filename == '':
+        raise ApiError('No file selected', 400)
 
     try:
         path = process_and_save_image(file, kind='player_pic', filename_stem=player['playerName'])
@@ -1129,7 +1246,7 @@ def create_series():
 
         record_audit(conn, g.user['id'], 'SERIES_CREATE', series_id, f"Created series {series_name}", request.remote_addr)
         record_change(conn, 'series', series_id, 'created')
-        return jsonify({'success': True, 'seriesID': series_id})
+        return jsonify({'success': True, 'seriesID': series_id}), 201
 
 @app.route('/api/series/<int:series_id>', methods=['GET'])
 @access('fan', 'manager', 'admin')
@@ -1237,6 +1354,10 @@ def update_series(series_id):
             # Remove teams not in updated list
             for old_t in existing_teams:
                 if old_t.lower() not in [ct.lower() for ct in canonical_teams]:
+                    old_sub = conn.execute("SELECT status FROM SquadSubmission WHERE seriesID = ? AND teamName = ? COLLATE NOCASE",
+                                           (series_id, old_t)).fetchone()
+                    if old_sub and old_sub['status'] == 'final':
+                        raise ApiError(f'Cannot remove team "{old_t}": its squad is finalized', 409)
                     conn.execute("DELETE FROM SeriesSquadPlayers WHERE seriesID = ? AND teamName = ? COLLATE NOCASE", (series_id, old_t))
                     conn.execute("DELETE FROM SquadSubmission WHERE seriesID = ? AND teamName = ? COLLATE NOCASE", (series_id, old_t))
                     conn.execute("DELETE FROM SeriesTeams WHERE seriesID = ? AND teamName = ? COLLATE NOCASE", (series_id, old_t))
@@ -1411,12 +1532,7 @@ def events_stream():
 
     ticket_data = EVENT_TICKETS.pop(ticket, None)
     if not ticket_data or ticket_data['expiresAt'] < now:
-        user = getattr(g, 'user', None)
-        ticket_data = {
-            'userID': user['id'] if user else None,
-            'role': user['role'] if user else 'anonymous',
-            'teamName': user['teamName'] if user else None
-        }
+        return jsonify({'error': 'Invalid or expired stream ticket'}), 401
 
     user_id = ticket_data['userID']
     user_role = ticket_data['role']
@@ -1481,7 +1597,11 @@ def events_stream():
 @access('fan', 'manager', 'admin')
 def poll_changes():
     """Polling fallback for real-time propagation."""
-    since_seq = int(request.args.get('since', 0))
+    raw_since = request.args.get('since', '0')
+    try:
+        since_seq = int(raw_since)
+    except (TypeError, ValueError):
+        raise ApiError('since must be an integer', 400)
     user = getattr(g, 'user', None)
     user_role = user['role'] if user else 'anonymous'
     team_name = (user.get('teamName') or '').lower() if user else None
@@ -1517,7 +1637,10 @@ def poll_changes():
                     'key': r['entityKey'],
                     'action': r['action']
                 })
-        return jsonify(events)
+        max_row = conn.execute("SELECT MAX(seq) as m FROM change_log").fetchone()
+        resp = jsonify(events)
+        resp.headers['X-Change-Seq'] = str(max_row['m'] or 0)
+        return resp
 
 # -------------------------------------------------------------
 # Stats & Contact Endpoints
@@ -1528,7 +1651,7 @@ def stats_overview():
     with get_db() as conn:
         players = conn.execute("SELECT COUNT(*) as c FROM Players").fetchone()['c']
         teams = conn.execute("SELECT COUNT(*) as c FROM Team").fetchone()['c']
-        squads = conn.execute("SELECT COUNT(DISTINCT teamName) as c FROM Players WHERE teamName IS NOT NULL").fetchone()['c']
+        squads = conn.execute("SELECT COUNT(*) as c FROM Squad").fetchone()['c']
         series = conn.execute("SELECT COUNT(*) as c FROM Series").fetchone()['c']
         return jsonify({
             'players': players,
@@ -1592,13 +1715,13 @@ def serve_file(path):
         abort(404)
     if os.path.splitext(path)[1].lower() not in PUBLIC_ASSET_EXTENSIONS:
         abort(404)
+    if RUNTIME_UPLOAD_ROOT != BASE_DIR:
+        uploaded_candidate = os.path.join(RUNTIME_UPLOAD_ROOT, path)
+        if os.path.isfile(uploaded_candidate):
+            return send_from_directory(RUNTIME_UPLOAD_ROOT, path)
     base_candidate = os.path.join(BASE_DIR, path)
     if os.path.isfile(base_candidate):
         return send_from_directory(BASE_DIR, path)
-    if RUNTIME_UPLOAD_ROOT != BASE_DIR:
-        tmp_candidate = os.path.join(RUNTIME_UPLOAD_ROOT, path)
-        if os.path.isfile(tmp_candidate):
-            return send_from_directory(RUNTIME_UPLOAD_ROOT, path)
     abort(404)
 
 if __name__ == '__main__':

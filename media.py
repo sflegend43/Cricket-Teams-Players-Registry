@@ -6,7 +6,15 @@ from PIL import Image
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 IS_VERCEL = bool(os.environ.get('VERCEL'))
-RUNTIME_UPLOAD_ROOT = os.path.join(tempfile.gettempdir(), 'cricket_uploads') if IS_VERCEL else BASE_DIR
+VOLUME_DIR = os.environ.get('RAILWAY_VOLUME_MOUNT_PATH') or os.environ.get('DATA_DIR')
+if IS_VERCEL:
+    RUNTIME_UPLOAD_ROOT = os.path.join(tempfile.gettempdir(), 'cricket_uploads')
+elif VOLUME_DIR:
+    # Hosted with a persistent disk: uploaded images must live on the disk too.
+    RUNTIME_UPLOAD_ROOT = VOLUME_DIR
+    os.makedirs(RUNTIME_UPLOAD_ROOT, exist_ok=True)
+else:
+    RUNTIME_UPLOAD_ROOT = BASE_DIR
 UPLOAD_BASE = os.path.join(RUNTIME_UPLOAD_ROOT, 'images', 'uploads')
 PLAYER_PIC_DIR = os.path.join(RUNTIME_UPLOAD_ROOT, 'Players Pics')
 

@@ -210,14 +210,21 @@
 
                 // Update Avatar
                 const container = document.getElementById('avatar-container');
+                container.textContent = '';
                 if (u.avatarPath) {
-                    container.innerHTML = `<img src="${u.avatarPath}" alt="${u.fullname}">`;
+                    const img = document.createElement('img');
+                    img.src = u.avatarPath;
+                    img.alt = u.fullname || '';
+                    container.appendChild(img);
                 } else {
-                    container.innerHTML = `<span>${(u.fullname || 'U').charAt(0).toUpperCase()}</span>`;
+                    const initial = document.createElement('span');
+                    initial.textContent = (u.fullname || 'U').charAt(0).toUpperCase();
+                    container.appendChild(initial);
                 }
 
-                // Sync local storage
-                localStorage.setItem('cricketUser', JSON.stringify(u));
+                // Sync local storage and keep the session token
+                localStorage.setItem('cricketToken', token);
+                localStorage.setItem('cricketUser', JSON.stringify(Object.assign({}, u, { token: token })));
             })
             .catch(err => {
                 console.error(err);
